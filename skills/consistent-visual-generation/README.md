@@ -14,6 +14,7 @@ Keep a character looking like itself across dozens of generations (ChatGPT / GPT
 - **Folder and version convention** — version in every canonical filename, `history/` never deleted, current-version pointer in the library index
 - **Canon promotion** — what to do when the user approves a variant that diverges from the Bible (promote first, generate later)
 - **Browser ops** — operating ChatGPT via the user's logged-in browser (claude-in-chrome in Claude, Playwright MCP --extension in Devin and other agents): unsticking black frames, downloading at full size, uploading to Drive (synced-folder route for large batches), safe parallelism and rate-limit pacing
+- **Face metric** — `scripts/face_similarity.py`: OpenCV YuNet + SFace cosine similarity against the canonical face (same person at 0.363 or higher), with model download and SHA-256 verification, a crop grid and JSON output
 
 ## Quick Start
 
@@ -23,8 +24,15 @@ Keep a character looking like itself across dozens of generations (ChatGPT / GPT
 
 Existing character: attach the approved reference as Image 1, open the prompt with the style-reference header from section 3 of SKILL.md, and run every real test in a fresh chat.
 
+Score each generated face against the canonical one (the models download on first use):
+
+```bash
+python scripts/face_similarity.py measure --ref /path/to/canonical-face.jpg /path/to/test-*.png
+```
+
 ## See Also
 
 - [SKILL.md](SKILL.md) — Full skill (mental model, folder structure, prompt recipe, browser ops, canon promotion)
 - [interview.md](interview.md) — Interview rounds for a new character
 - [templates/character_bible_template.json](templates/character_bible_template.json) — Character Bible template
+- [scripts/face_similarity.py](scripts/face_similarity.py) — Face metric (setup, check, measure)

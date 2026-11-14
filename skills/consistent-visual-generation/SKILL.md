@@ -10,7 +10,10 @@ description: >-
   ChatGPT and upload it to Drive"), or when a generation drifted in style, color, hair, makeup or
   tattoos. Covers operating ChatGPT through the browser (unsticking the render, downloading,
   uploading to Drive), the folder convention and the version-in-filename convention, what to do when
-  the user approves a variant (canon promotion), and the lessons on calibrating subtle marks (stroke
+  the user approves a variant (canon promotion), a local face metric (OpenCV YuNet + SFace, the
+  bundled scripts/face_similarity.py downloads and verifies the models; use it when asked to
+  "score the face", "face similarity", "SFace", "YuNet", or when closing any round of character
+  images), and the lessons on calibrating subtle marks (stroke
   shape, intensity by comparison, never "glow" for something that does not emit light). The central
   lesson: describing style in a long text block makes ChatGPT refuse the request as an "edit", so
   style travels as a reference IMAGE, and that only works when the requested composition differs
@@ -282,9 +285,51 @@ Downloads land in the Chrome profile's default download folder in both modes.
 2. Fresh chat, style image attached, prompt inserted, sent.
 3. Download, build a side-by-side (old | previous version | new) with PIL, measure colorfulness
    (Hasler & Süsstrunk) and fine detail (FIND_EDGES) if the doubt is about style/color.
+   **Score the face** against the canonical face with `scripts/face_similarity.py` (section 5.1) and
+   record the score next to the run.
 4. Run the checklist. Missing element → fix the prompt → fresh chat.
 5. Approved: upload to Drive, move the previous one to `history/_vK`, record it in
    `canonical-versions-history.md` and in the lessons table.
+
+### 5.1 Face metric (YuNet + SFace)
+
+A facial-identity score computed locally with two OpenCV models: the **YuNet** detector finds the
+face (the largest one in the frame) and the **SFace** recognizer compares it with the canonical face
+by cosine similarity. **0.363 or higher = same person.** The script ships with this skill and
+downloads the models itself, verifying their SHA-256:
+
+```bash
+python scripts/face_similarity.py setup     # once per machine
+python scripts/face_similarity.py check     # exits 1 if a model is missing or a hash is wrong
+python scripts/face_similarity.py measure \
+    --ref /path/to/canonical-face.jpg /path/to/test-1.png /path/to/test-2.png \
+    --grid /path/to/faces.jpg --json /path/to/scores.json
+```
+
+| Model | File | SHA-256 | License |
+| --- | --- | --- | --- |
+| YuNet (detector) | `face_detection_yunet_2023mar.onnx` | `8f2383e4…2552fa4` | MIT |
+| SFace (recognizer) | `face_recognition_sface_2021dec.onnx` | `0ba9fbfa…87c34e79` | Apache-2.0 |
+
+Both come from [opencv/opencv_zoo](https://github.com/opencv/opencv_zoo); the full hashes are in the
+script. Requires `opencv-python` 4.8 or newer, `numpy` and `Pillow`.
+
+- The models live in `~/.cache/opencv-face` (or `$FACE_MODELS_DIR`). **Never in a session's temporary
+  folder:** that is how the recognizer once vanished and a whole round went unscored.
+- **"The model is not on this machine" is never a reason to skip the metric.** Run `setup`.
+- A low score is expected, and does not fail the image, with a profile view, sunglasses, a cap brim
+  over the forehead, a small face (under 64 px wide) or a face turned away. Look at the `--grid` crops
+  before concluding anything. With no face in the frame, record `null`.
+- Ranges observed on a photographic character: canonical face attached and a frontal selfie, 0.57 to
+  0.82; text only, no face attached, about 0.30. The user's own source photos scored against the
+  character's canon gave 0.06 to 0.35, which makes a handy leakage control: a generated face that
+  scores near the source's range may have borrowed the source's face.
+- Calibrated on photographs. For a painted character, use the score only to compare versions with
+  each other, not against the threshold.
+- Record it per run (for example `face_similarity` in the experiment's `run.json`), with three
+  decimals and one line explaining any score below 0.363 (profile, cap, small face, or real drift).
+- The metric complements the user's eye; it only measures facial identity. Mouth, hair, skin, body
+  and scene stay in the checklist.
 
 ## 6. When the user approves a variant (canon promotion)
 
