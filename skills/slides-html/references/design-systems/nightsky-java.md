@@ -1,6 +1,6 @@
 ---
 name: nightsky-java
-description: Deep-navy "night sky" tech-talk system extracted from a real 47-card conference deck (Java + AI architecture talk, 2026). Frosted dark cards floating over a navy starfield, Roboto 500/400, indigo accent for structure and amber for the one word that matters. Built for code-heavy Java/AI/architecture talks with tables, code blocks, diagrams and a running visual joke (a mascot that peeks into code slides).
+description: Deep-navy "night sky" tech-talk system extracted from a real 47-card conference deck (Java + AI architecture talk, 2026). Frosted dark cards floating over a navy starfield, Roboto 500/400, indigo accent for structure and amber for the one word that matters. Built for code-heavy Java/AI/architecture talks with tables, code blocks, diagrams and a running visual joke (a cast of characters anchored to code blocks: two cats, or a duck).
 scheme: dark
 formality: medium
 density: medium-high (speaker-led, but self-contained slides)
@@ -22,20 +22,19 @@ One dark frosted card per slide, floating on a navy starfield. Everything lives
 inside the card. Structure is indigo; emphasis is amber; danger is pink. Type is
 Roboto because the deck has to read from the back of a conference room and the
 hero of the slide is usually a code block or a table, not a headline. Photos and
-a mascot (in the source deck, the speaker's two cats) peek into corners of code
-slides as the recurring human touch that keeps 40 slides of Java from feeling
-like documentation.
+a cast member (in the bundled example cast, two cats) peeks from behind the
+edge of code slides as the recurring human touch that keeps 40 slides of Java
+from feeling like documentation.
 
 ## 2. Colors
 
 ```css
 :root {
   /* surfaces */
-  --bg-image: url("assets/bg-navy.png");        /* navy starfield, cover, fixed */
+  --bg-image: url("assets/bg-navy.jpg");   /* navy night sky: a smooth gradient, cover */
   --bg-fallback: #05061a;
   --card-bg: rgba(0, 0, 24, 0.75);               /* #000018bf */
   --card-border: rgba(230, 230, 230, 0.25);
-  --card-blur: blur(20px) saturate(170%);
   --surface: #0d0d25;                            /* code blocks, table bg */
   --surface-muted: #0f163e;
   --box-bg: #182567;                             /* solid boxes, callout note */
@@ -101,7 +100,7 @@ base 15.75px at a 1161px-wide card, scale ×1.65).
 | Body            | 26px   | 400    | 1.6         | dense slides, table cells               |
 | Small / caption | 21px   | 400    | 1.5         | captions, table meta, source lines      |
 | Eyebrow / label | 20px   | 400    | 1.2         | UPPERCASE, letter-spacing 0.08em, indigo |
-| Code            | 24px   | 400    | 1.5         | mono; 22px when the block is > 14 lines |
+| Code            | 24px   | 400    | 1.5         | mono; scaled to the room: 26 to 32px up to 16 lines, 22px tight for 17 to 22, 19px minimum (§4, Filling the card) |
 | Display formula | 64px   | 500    | 1.1         | amber, centered, mono or Roboto         |
 
 Headings never use letter-spacing tricks; the deck's character comes from the
@@ -116,7 +115,6 @@ card and the color rules, not from display type.
   border-radius: 16px;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  backdrop-filter: var(--card-blur);
   padding: 72px 80px;                             /* 48pt base × padding factor */
   display: flex; flex-direction: column; justify-content: center; gap: 32px;
 }
@@ -124,13 +122,51 @@ card and the color rules, not from display type.
 
 - Column gap: 48px. Grid gap between boxes: 24px.
 - Block rhythm: 26px between paragraphs (1× base), 40px before a new h3 group.
-- A slide is vertically centered inside the card unless it has a table or a code
-  block that fills the card, in which case the title sits at the top with 40px
-  below it.
+- A slide without a title bar (cover, section, shout, a single demo question) is
+  vertically centered inside the card. Every other slide is `.card.top`: the
+  title sits at the top and the body fills the height under it (see "Filling
+  the card" below).
 - Two-column widths used in the original: 62/38 (title + code tree), 50/50,
   55/45, 67/33 (table + notes), 79/21 and 83/17 (code + peeking cat), 16/84 (cat
   + code). Pick the ratio by what the wide column needs, never split 50/50 by
   default.
+
+### Filling the card
+
+A titled slide is a column: the title stays at the top (same place on every
+slide) and the body takes ALL the height left under it. Wrap the body in
+`.grow`; it centres its content in that space, and a child with `.fill`
+stretches to it.
+
+```html
+<div class="card top">
+  <h1 class="reveal">Title</h1>
+  <div class="grow reveal"> …body… </div>
+</div>
+```
+
+Then size the body to the room it has, not to a fixed scale:
+
+| Body | What fills the card |
+| --- | --- |
+| Code, up to 10 lines | `pre.code.s30` or `.s32` (check the longest line still fits) |
+| Code, 11 to 16 lines | `.s28` |
+| Code, 17 to 22 lines | `.s22 tight`, beside a column that stretches (`.cols.stretch` + `.steps.fill`) |
+| Table, 3 to 5 rows | `table.lg` |
+| Table, 6 to 7 rows | `table.xl` (short cells) or `table.lg`; `.compact` only from 9 rows up |
+| 4 to 6 boxes | `.grid-2x2.fill` / `.grid-2x3.fill` with `.box.lg` |
+| 2 lanes | `.cols.stretch` + `.lane.lg` |
+| Code + side panel | both columns the same height (`.cols.stretch`) |
+| One image or diagram | `img.diagram` inside `.grow` (it takes the height) |
+| Formula + table + note | `.grow` with a larger gap; the note is a `.callout.lg`, not a caption |
+
+Targets on the 1920×1080 stage: the body's content covers at least 75% of the
+height under the title, and what is left is split above and below it, never
+all below. Under 60% the slide reads as unfinished: enlarge the type, stretch
+the blocks, bring back the element the content refers to (the table, the
+diagram), or merge the slide with its neighbour. Minimums stay minimums (body
+26px, code 19px, table 23px). Ceilings that still look like a slide: code
+32px, table 32px, box text 36px.
 
 ## 5. Components
 
@@ -180,11 +216,32 @@ Centered amber text at 64px on its own line above a supporting table.
 Photo with `border-radius: 12px`, caption below in 21px `--caption` with an
 emoji lead ("🏍️ Moto Rider"). Three photos in a row for the "who I am" beat.
 
-**Peeking cat / mascot**
-A cut-out image anchored to a card corner, overlapping the code block edge by
-~40px, 260–320px tall, no border. Appears on code-heavy slides only, never on
-tables or diagrams. This is the deck's signature; keep it if the talk has a
-mascot, drop it (do not replace with clip-art) if it does not.
+**Cast: cats, duck, any character**
+A character is anchored to the **edge of a block**, never placed as a photo in
+a corner of the card: it peeks from behind the block with its paws over it, or
+stands on it. The component, the poses, the files that ship with the skill and
+the rules are in `references/cast.md`; read it before placing one.
+
+In this system the cast is the deck's signature and the standing members are
+the two example cats, Bruce and Mia (cut-outs: `peek over`, `peek right`,
+`peek left`). The duck (`duck-<theme>.svg`, a whole character: `perch`,
+`peek … whole`) is the alternative lead, for example for talks tied to a blog,
+a newsletter or a mentoring program. One cast per talk.
+
+```html
+<div class="peek-host reveal" style="width:78%">      <!-- the block the cat hides behind -->
+  <pre class="code">…</pre>
+  <img class="peek right" src="assets/cat-bruce-peek-right.webp" alt="Bruce peeking from behind the code">
+</div>
+```
+
+Sizes that fit this card: side cats 400–440px tall beside a code block at
+78% width; a cat on the top edge of a full-width block 200px wide when the
+title sits right above it (there are about 170px between the block and the
+card's top), up to 290px on a vertically centered slide; a perched duck
+170–250px wide. About one slide in six at most; never on tables, diagrams,
+screenshots or QR blocks. If the talk has no mascot, drop the cast (do not
+replace it with clip-art).
 
 **QR block**
 White rounded square (radius 12px, 20px padding) holding the QR, URL in amber
@@ -218,7 +275,7 @@ there so a reader with access to the deck can look the layout up.
 | 4  | Single code block             | h1 top, one code block filling the card (prompt anatomy, JSON, service class)               | 09 |
 | 5  | Solid-box grid                | h1 with amber word + 2×3 solid boxes (h4 + one line)                                        | 06 |
 | 6  | Comparison table              | h1 + table with one cyan highlighted row                                                    | 08 |
-| 7  | Code + peeking cat            | 79/21 or 83/17: code block left, mascot cut-out right overlapping the block                 | 10, 32 |
+| 7  | Code + cast member            | Code block at 78–83% width with a cut-out on its right or left edge, or a full-width block with a cat or a perched duck on its top edge (see `references/cast.md`) | 10, 32 |
 | 8  | Photo triptych                | h1 + 3 columns, each photo + emoji caption + one line                                        | 14 |
 | 9  | Two lanes                     | h1 + two outline boxes with side lines in the two lane colors, mono example under each      | 15 |
 | 10 | Code + numbered steps         | 56/44: code left, 3 vertical numbered steps right                                           | 16 |
@@ -253,10 +310,24 @@ closing QR.
 
 ## 7. Motion
 
-Subtle. Each slide's blocks fade up 20px over 1s with `cubic-bezier(0.22, 1, 0.36, 1)`
-and a 0.15s stagger. No
-parallax, no particles: the starfield is a static image and the blur does the
-depth. Honor `prefers-reduced-motion`.
+Subtle and cheap. Each slide's blocks fade up 12px over 0.5s with
+`cubic-bezier(0.22, 1, 0.36, 1)` and a 0.07s stagger; a cast member fades in
+over 0.6s while it settles the last few percent from behind its edge. Only
+`opacity` and `transform` are animated: the browser composites those without
+repainting. Not allowed in an entrance: animated `clip-path`, `filter`,
+`backdrop-filter`, `box-shadow`, or `width/height/top/left`; they are painted
+on the main thread every frame.
+
+The card has no `backdrop-filter`. Measured on a real conference deck (2026-11,
+1920×1080, slide change with a cast member): with a GPU the blur made no
+visible difference (about 144 frames per second with or without it), but on a
+browser drawing in software (no usable GPU, which is what a weak laptop or a
+remote session gets) it took the same slide change from about 120 frames per
+second to 38, with single frames of 200 ms. The background is a smooth
+gradient, so the blur showed nothing for that price. A system whose
+background has real detail may add it back, knowing the cost.
+
+No parallax, no particles. Honor `prefers-reduced-motion`.
 
 ## 8. Do / don't
 
@@ -264,6 +335,17 @@ depth. Honor `prefers-reduced-motion`.
   "left/right" image layouts where the image bleeds to the card edge.
 - Do keep code real and runnable-looking; comments in code explain the "why".
 - Do end tables and code blocks before the card padding; split rather than shrink.
+- Do give the body of every titled slide the height under the title (.grow) and size it to fill; a slide with its lower half empty is a bug, not a style.
+- Don't animate anything but opacity and transform.
+- Don't paint a whole box or lane in its accent colour. Three text roles get
+  three treatments: the title takes the colour, the description stays neutral
+  (white or body grey), and examples or literals go in mono chips under a thin
+  rule (`.eg` + `.chip`). If everything in the block is cyan, nobody can tell
+  the subtitle from the keywords.
+- Don't number blocks that are not a sequence; the boxes are enough.
+- Do centre a caption under the image it names.
+- Don't place a character as a photo or sticker in a corner; it touches the edge
+  of a block (see `references/cast.md`) or it is not on the slide.
 - Don't use gradients on text, glows, or neon; the palette is matte.
 - Don't introduce a second sans or a display font.
 - Don't use amber for decoration; if nothing on the slide deserves emphasis, use none.

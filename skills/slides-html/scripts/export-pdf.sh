@@ -331,14 +331,14 @@ for (let i = 0; i < slideCount; i++) {
 
   // Fail loudly instead of writing a blank page: if a .reveal is still
   // transparent, the screenshot would silently lose the slide's content.
-  const invisiveis = await page.evaluate((index) => {
+  const invisible = await page.evaluate((index) => {
     const cur = document.querySelectorAll('.slide')[index];
     if (!cur) return 0;
     return [...cur.querySelectorAll('.reveal')]
       .filter(el => parseFloat(getComputedStyle(el).opacity) < 0.99).length;
   }, i);
-  if (invisiveis > 0) {
-    console.error(`  ! slide ${i + 1}: ${invisiveis} bloco(s) ainda invisível(is) — a página sairia em branco`);
+  if (invisible > 0) {
+    console.error(`  ! slide ${i + 1}: ${invisible} block(s) still invisible — the page would come out blank`);
     process.exitCode = 1;
   }
 

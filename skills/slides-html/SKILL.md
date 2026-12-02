@@ -9,10 +9,14 @@ description: >-
   PPTX/PDF deck converted to HTML, a deck restyled ("make it look like my
   other deck", "in the nightsky style"), a design system extracted from an
   existing deck (colors, fonts, slide types) so future decks look the same, a
-  PDF or per-slide images exported from an HTML deck, or an HTML deck reviewed
-  or fixed (overflow, layout, fonts). Ships a working deck skeleton, the
-  nightsky-java design system and a PDF exporter — do not rewrite these from
-  scratch. Also triggers on the equivalent phrases in other languages.
+  PDF or per-slide images exported from an HTML deck, an HTML deck reviewed
+  or fixed (overflow, layout, fonts, a half-empty slide), or a cast of
+  characters placed on slides and integrated with the slide's own elements
+  ("put the cat on this slide", "add the duck mascot", "a character peeking
+  from behind the code"). Ships a working deck skeleton, the nightsky-java
+  design system, an example cast of characters (cut-outs and their
+  component), a layout-metrics pass and a PDF exporter — do not rewrite these
+  from scratch. Also triggers on the equivalent phrases in other languages.
 ---
 
 # slides-html
@@ -69,7 +73,8 @@ Generate three real title slides for this deck into `decks/<slug>/.previews/`
 (style-a/b/c.html): one from a design system in `references/design-systems/`,
 one safe preset from `references/style-presets.md`, one wildcard designed for
 the brief. Never print internal labels ("option A", "preview", template names)
-on the slide. Open them in the browser (§8) and ask which one, or "mix".
+on the slide. Show them to the user (§9: a hosted link when the reviewer is
+not at this machine) and ask which one, or "mix".
 
 Design-system slot first: an existing system means consistency across talks,
 which is what a speaker with a recurring audience needs more than novelty.
@@ -80,7 +85,20 @@ which is what a speaker with a recurring audience needs more than novelty.
    block marked `KEEP` (stage CSS, reveal animation, controller). Replace the
    `THEME` block and the `DESIGN SYSTEM` components with the chosen system's
    CSS. Copy the system's background/logo assets into `decks/<slug>/assets/`
-   (nightsky-java: `assets/nightsky-bg-navy.png` from this skill → `assets/bg-navy.png`).
+   (nightsky-java: `assets/nightsky-bg-navy.jpg` from this skill → `assets/bg-navy.jpg`).
+   When the talk has a cast (the example cats, the duck, another character),
+   copy the files it uses from `assets/mascots/` into `assets/` and place them
+   with the `CAST` component on the edge of a block, never as a photo in a
+   corner: read `references/cast.md` first.
+   Any image the deck needs that does not exist yet (a new pose, a new
+   character, section art, a cover illustration) follows
+   `references/visual-assets.md`: load the `consistent-visual-generation`
+   skill and generate from the character's library, never from a loose
+   prompt; diagrams and anything with words are drawn as SVG or HTML.
+   Images are sized for their slot at 2× (full-bleed 1920px wide, a column
+   photo 1200px) and saved as JPEG q82 or WebP; no PNG for photos or
+   gradients. The deck folder without its PDF stays under 4 MB, because
+   every image loads before the first slide shows.
 2. Write slides in outline order. Each `<section class="slide" data-label="…">`
    is one slide type from the system's table; put content blocks in `.reveal`
    for the staggered entrance. Comment each slide with `<!-- N. TYPE — title -->`.
@@ -89,13 +107,25 @@ which is what a speaker with a recurring audience needs more than novelty.
    Highlight tokens with the `pre.code` span classes.
 4. Speaker notes go in an HTML comment at the end of each slide
    (`<!-- notes: … -->`), never on the slide.
-5. Fit rule: nothing scrolls, nothing overflows the card, nothing overlaps. If
-   a code block does not fit at the system's minimum code size, split it into
-   two slides with the same title (the reference deck does this six times). If
-   a table has more than 8 rows, split or summarize.
+5. Fit and fill. Fit: nothing scrolls, nothing overflows the card, nothing
+   overlaps. If a code block does not fit at the system's minimum code size,
+   split it into two slides with the same title (the reference deck does this
+   six times). If a table has more than 8 rows, split or summarize.
+   Fill: nothing piles up at the top either. On a titled slide the body goes
+   inside `.grow` and is sized to the height it has (larger code size, `.lg`
+   tables and boxes, stretched columns): at least 75% of the height under the
+   title is covered and the rest is split above and below. The design system
+   file has the table of what fills the card for each kind of body. When the
+   deck comes from a PDF or PPTX, the source layout is the reference for
+   proportions: put every source page beside its HTML slide and fix each
+   slide where the HTML is emptier, smaller, in a different order, or missing
+   an element (a table or diagram that was an image in the source is redrawn
+   in HTML or SVG, never dropped).
 6. Verify in the browser (§8): every slide at 1920×1080, then one narrow
    viewport to confirm letterboxing. Check `scrollHeight <= clientHeight` on
-   every `.card` and that no two absolutely positioned panels intersect.
+   every `.card`, that no two absolutely positioned panels intersect, and that
+   no titled slide leaves more than 25% of the card's inner height empty under
+   its last block.
 7. Write `decks/<slug>/README.md`: talk, date, design system, source content
    path, and how to regenerate. If the decks root keeps an index README, add
    the deck to its table.
@@ -148,6 +178,11 @@ propose adding it to the system file so the next deck does not reinvent it.
 
 ## 8. Verifying in the browser
 
+This section is for your own checks. A local server is a tool for the check
+and is stopped when the check ends; a reviewer who is not at this machine
+never gets a `localhost` link (§9). Once a deck or draft is published, the
+same checks run against its hosted URL.
+
 Local files are often blocked in embedded browsers; serve the deck instead
 (`python -m http.server 8766 --directory $DECKS_ROOT`, then open
 `http://localhost:8766/decks/<slug>/index.html#<n>`).
@@ -160,14 +195,51 @@ Embedded preview panes and background browser tabs pause CSS transitions
 come back blank, which looks like a broken deck when it is not. Keep the
 screenshot folder out of version control.
 
-Verification is metrics first, pixels second. In one `browser_evaluate`,
-step through every slide (dispatch `keydown` ArrowRight, wait ~1.4s) and
-collect: `.card` `scrollHeight` vs `clientHeight`, elements whose rect leaves
-the 1920×1080 stage, minimum `.reveal` opacity (must reach 1), slide count.
+Verification is metrics first, pixels second. `scripts/deck-metrics.js` is
+that pass, ready to use: paste the function into one `browser_evaluate` on the
+open deck (1920×1080) and it walks every slide and returns only the slides
+with something to look at (overflow, off-stage elements, clipped code, fill
+under the title, lopsided content, wrapped chip rows, a character on the
+title, blocks that never became visible). Run it in every language the deck
+has. A row of items that must stay on one line and is not `.eg`, `.pills` or
+`.chips` gets `data-one-line`. What it collects: `.card` `scrollHeight` vs
+`clientHeight`, elements whose rect leaves the 1920×1080 stage, minimum
+`.reveal` opacity (must reach 1), slide count, the empty height under the
+last content block of each titled slide (flag above 25% of the card's inner
+height), every `pre` whose `scrollWidth > clientWidth` (clipped code), a cast
+member whose rect meets the title's text.
 Then screenshot the cover, the densest code slide, the table slide and the
 takeaways, and look at them. Navigating to `#n` on an already open page
 switches slides through `hashchange`; on a fresh load the controller reads the
 hash.
+
+When the deck was built from a PDF or PPTX, render the source pages
+(`pymupdf`) and build contact sheets, source page on the left and HTML slide
+on the right, four pairs per image, and read ALL of them: a slide can pass
+every metric and still be worse than its source.
+
+Motion check: after a slide change, `document.getAnimations()` lists only
+`opacity` and `transform` transitions plus the `peek-in` / `perch-in`
+keyframes. To look at an entrance, pause the animations and set
+`currentTime` (300, 380, 450, 1000 ms) instead of racing screenshots.
+
+## 9. Showing the work
+
+When the reviewer follows the work remotely (another machine, a phone), a
+`localhost` link is a link to nothing. Anything they should look at goes on a
+host they can reach, and they get that URL, with `#N` to open a given slide.
+
+- **Drafts** (style previews, component demos, half-built decks) go in a
+  drafts folder on whatever static host the user has (for example
+  `$DECKS_ROOT/decks/drafts/<slug>/`, published under `/drafts/<slug>/`), each
+  with its own `assets/`. Finished decks live in `$DECKS_ROOT/decks/<slug>/`.
+- **Confirm before saying "it's up"**: `curl` the URL with and without the
+  trailing slash, and one asset. CDNs cache assets for hours, so a replaced
+  image gets a new file name instead of overwriting the old one.
+- When a draft is approved, move it to the finished decks (or fold it into the
+  deck it was testing) and delete the draft.
+- An unlisted drafts folder is still the open web: nothing private goes in it
+  (client names, unpublished numbers, other people's material).
 
 ## Supporting files
 
@@ -175,11 +247,16 @@ hash.
 | ------------------------------------------------- | --------------------------------------------------------- | ------------------------------- |
 | `assets/deck-skeleton.html`                       | Working deck: stage CSS, controller, reveal, sample components (nightsky-java) | §3 always                       |
 | `assets/viewport-base.css`                        | The mandatory stage CSS on its own (already inside the skeleton) | fixing a foreign deck           |
-| `assets/nightsky-bg-navy.png`                     | Background image of the nightsky-java system              | §3 with nightsky-java           |
+| `assets/nightsky-bg-navy.jpg`                     | Background image of the nightsky-java system              | §3 with nightsky-java           |
+| `assets/mascots/` (`*.webp`, `*.svg`, `mascots.json`, `mascots.css`) | The example cast: cat cut-outs (Bruce, Mia), the duck in 12 themes plus an illustrated version, and their cut / foot lines | §3 when the talk has a cast |
+| `references/cast.md`                              | Characters anchored to blocks: poses (`peek`, `perch`), knobs, rules, adding a character | before placing any character    |
+| `scripts/add-mascot.py`                           | Register a new character image (trim, background removal, cut line, CSS rules) | adding a character              |
+| `references/visual-assets.md`                     | Making images for slides that stay consistent: route ladder (reuse, CSS, code-drawn, generate), character libraries, the slide-side brief, and how it combines with the `consistent-visual-generation` skill | before creating or generating any image for a deck |
 | `references/design-systems/README.md`             | What a design system file contains; how to extract one    | §2, §5                          |
 | `references/design-systems/nightsky-java.md`      | House style for code-heavy tech talks                     | §3 with nightsky-java           |
 | `references/style-presets.md`                     | 12 safe presets (fonts, palettes, signature elements)     | §2 safe slot                    |
 | `references/html-template.md`                     | Architecture notes, inline editing pattern, image pipeline | §3 when adding editing/images  |
 | `references/animation-patterns.md`                | Entrance/background/interactive effects by feeling        | §2 wildcard, §3 motion          |
 | `scripts/extract-pptx.py`                         | PPTX → JSON + images                                      | §4                              |
+| `scripts/deck-metrics.js`                         | One-pass layout check of every slide (in-page function for `browser_evaluate`) | §8, every verification |
 | `scripts/export-pdf.sh`                           | Deck → PDF via Playwright                                 | §7                              |

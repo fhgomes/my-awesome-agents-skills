@@ -38,12 +38,19 @@ reference_images: path glob of the rendered slides
    authored for the 1920×1080 stage, line-heights and notes. If the source used
    relative units, convert them (source base px × 1920 / source width).
 4. **Spacing and the card/canvas** — margins, paddings, gaps, column ratios
-   actually used, and the CSS for the slide container.
+   actually used, and the CSS for the slide container. Background images ship
+   as JPEG or WebP sized for 1920px, never a multi-megabyte PNG.
 5. **Components** — every reusable block with its CSS and when it is used:
-   boxes, labels, callouts, code, tables, steps, photos, mascots, QR.
+   boxes, labels, callouts, code, tables, steps, photos, the cast (characters
+   anchored to the edge of a block, see `references/cast.md`), QR. Include a
+   "filling the card" table: for each kind of body (code by line count,
+   tables by row count, box grids, lanes, a single diagram), the size or
+   variant that makes it cover at least 75% of the height under the title.
 6. **Slide types** — a table: number, name, layout recipe in one line, reference
    image. Add the sequence the source deck used if it is a good talk arc.
-7. **Motion** — entrance pattern, easing, what is deliberately absent.
+7. **Motion** — entrance pattern, easing, what is deliberately absent. Keep
+   entrances to `opacity` and `transform`, and note the measured cost of any
+   expensive effect the system keeps (`backdrop-filter`, `filter`).
 8. **Do / don't** — the eight or so rules that distinguish a faithful deck from
    a generic one.
 

@@ -2,6 +2,14 @@
 
 Use this reference when generating presentations. Match animations to the intended feeling.
 
+## Budget (applies to every pattern below)
+
+An entrance animates `opacity` and `transform`, nothing else, and is over in
+about half a second with a stagger under 0.1s. Patterns below that use
+`filter`, `clip-path`, `backdrop-filter`, `box-shadow` or canvas particles are
+for a wildcard style the user asked for by name; they repaint every frame, so
+keep them off any element larger than a title and never run two at once.
+
 ## Effect-to-Feeling Guide
 
 | Feeling | Animations | Visual Cues |

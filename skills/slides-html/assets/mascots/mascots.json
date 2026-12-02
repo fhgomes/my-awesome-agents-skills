@@ -1,0 +1,161 @@
+{
+  "cat-bruce-peek-over": {
+    "kind": "cutout",
+    "file": "cat-bruce-peek-over.webp",
+    "cut_edge": "bottom",
+    "cut": 0.9359,
+    "pose": "peek over",
+    "w": 840,
+    "h": 723,
+    "ratio": 1.1619,
+    "note": "Bruce, black cat (bundled example cast)"
+  },
+  "cat-mia-peek-over": {
+    "kind": "cutout",
+    "file": "cat-mia-peek-over.webp",
+    "cut_edge": "bottom",
+    "cut": 0.9494,
+    "pose": "peek over",
+    "w": 840,
+    "h": 653,
+    "ratio": 1.2873,
+    "note": "Mia, tuxedo cat (bundled example cast)"
+  },
+  "cat-bruce-peek-right": {
+    "kind": "cutout",
+    "file": "cat-bruce-peek-right.webp",
+    "cut_edge": "left",
+    "cut": 0.0364,
+    "pose": "peek right",
+    "w": 616,
+    "h": 960,
+    "ratio": 0.6414,
+    "note": "Bruce, black cat (bundled example cast)"
+  },
+  "cat-mia-peek-right": {
+    "kind": "cutout",
+    "file": "cat-mia-peek-right.webp",
+    "cut_edge": "left",
+    "cut": 0.091,
+    "pose": "peek right",
+    "w": 592,
+    "h": 960,
+    "ratio": 0.6169,
+    "note": "Mia, tuxedo cat (bundled example cast)"
+  },
+  "cat-mia-peek-left": {
+    "kind": "cutout",
+    "file": "cat-mia-peek-left.webp",
+    "cut_edge": "right",
+    "cut": 0.9214,
+    "pose": "peek left",
+    "w": 545,
+    "h": 960,
+    "ratio": 0.5678,
+    "note": "Mia, tuxedo cat (bundled example cast)"
+  },
+  "cat-bruce-peek-left": {
+    "kind": "cutout",
+    "file": "cat-bruce-peek-left.webp",
+    "cut_edge": "right",
+    "cut": 0.9636,
+    "pose": "peek left",
+    "w": 616,
+    "h": 960,
+    "ratio": 0.6414,
+    "note": "Bruce, black cat (bundled example cast); mirror of cat-bruce-peek-right"
+  },
+  "duck-architecture": {
+    "kind": "whole",
+    "note": "The duck, vector line v1, theme architecture (bundled example cast)",
+    "file": "duck-architecture.svg",
+    "ratio": 0.8828,
+    "foot": 0.9621
+  },
+  "duck-base": {
+    "kind": "whole",
+    "note": "The duck, vector line v1, theme base (bundled example cast)",
+    "file": "duck-base.svg",
+    "ratio": 1.006,
+    "foot": 0.9591
+  },
+  "duck-career": {
+    "kind": "whole",
+    "note": "The duck, vector line v1, theme career (bundled example cast)",
+    "file": "duck-career.svg",
+    "ratio": 1.4062,
+    "foot": 0.9591
+  },
+  "duck-community": {
+    "kind": "whole",
+    "note": "The duck, vector line v1, theme community (bundled example cast)",
+    "file": "duck-community.svg",
+    "ratio": 1.5805,
+    "foot": 0.9591
+  },
+  "duck-conversation": {
+    "kind": "whole",
+    "note": "The duck, vector line v1, theme conversation (bundled example cast)",
+    "file": "duck-conversation.svg",
+    "ratio": 1.0361,
+    "foot": 0.9591
+  },
+  "duck-ai": {
+    "kind": "whole",
+    "note": "The duck, vector line v1, theme AI (bundled example cast)",
+    "file": "duck-ai.svg",
+    "ratio": 1.2518,
+    "foot": 0.96
+  },
+  "duck-java": {
+    "kind": "whole",
+    "note": "The duck, vector line v1, theme Java (bundled example cast)",
+    "file": "duck-java.svg",
+    "ratio": 0.9507,
+    "foot": 0.9591
+  },
+  "duck-newsletter": {
+    "kind": "whole",
+    "note": "The duck, vector line v1, theme newsletter (bundled example cast)",
+    "file": "duck-newsletter.svg",
+    "ratio": 1.0974,
+    "foot": 0.9591
+  },
+  "duck-talk": {
+    "kind": "whole",
+    "note": "The duck, vector line v1, theme talk (bundled example cast)",
+    "file": "duck-talk.svg",
+    "ratio": 1.4555,
+    "foot": 0.9591
+  },
+  "duck-rag": {
+    "kind": "whole",
+    "note": "The duck, vector line v1, theme RAG (bundled example cast)",
+    "file": "duck-rag.svg",
+    "ratio": 1.274,
+    "foot": 0.9591
+  },
+  "duck-recruiting": {
+    "kind": "whole",
+    "note": "The duck, vector line v1, theme recruiting (bundled example cast)",
+    "file": "duck-recruiting.svg",
+    "ratio": 0.9507,
+    "foot": 0.9591
+  },
+  "duck-security": {
+    "kind": "whole",
+    "note": "The duck, vector line v1, theme security (bundled example cast)",
+    "file": "duck-security.svg",
+    "ratio": 0.8561,
+    "foot": 0.9632
+  },
+  "duck-security-illustrated": {
+    "kind": "whole",
+    "note": "The duck, illustrated raster version (security theme; bundled example cast)",
+    "foot": 1.0,
+    "file": "duck-security-illustrated.webp",
+    "w": 725,
+    "h": 900,
+    "ratio": 0.8056
+  }
+}

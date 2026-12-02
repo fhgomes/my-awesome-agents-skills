@@ -18,10 +18,9 @@
 :root {
   --stage-bg: #000;                 /* letterbox color outside the stage */
   --slide-bg: #05061a;              /* fallback under the background image */
-  --bg-image: url("assets/bg-navy.png");
+  --bg-image: url("assets/bg-navy.jpg");
   --card-bg: rgba(0, 0, 24, 0.75);
   --card-border: rgba(230, 230, 230, 0.25);
-  --card-blur: blur(20px) saturate(170%);
   --surface: #0d0d25;
   --surface-muted: #0f163e;
   --box-bg: #182567;
@@ -69,24 +68,32 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 /* =============================================================
    KEEP — entrance animation (blocks fade up on the active slide)
    ============================================================= */
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity 1s var(--ease-out), transform 1s var(--ease-out); }
+/* Light on purpose: opacity + a short translate only (both composited, no repaint), half a second, tight stagger. */
+.reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); }
 .slide.visible .reveal { opacity: 1; transform: translateY(0); }
-.reveal:nth-child(2) { transition-delay: .15s; } .reveal:nth-child(3) { transition-delay: .30s; }
-.reveal:nth-child(4) { transition-delay: .45s; } .reveal:nth-child(5) { transition-delay: .60s; }
-.reveal:nth-child(6) { transition-delay: .75s; }
+.reveal:nth-child(2) { transition-delay: .07s; } .reveal:nth-child(3) { transition-delay: .14s; }
+.reveal:nth-child(4) { transition-delay: .21s; } .reveal:nth-child(5) { transition-delay: .28s; }
+.reveal:nth-child(6) { transition-delay: .35s; }
 
 /* =============================================================
    KEEP — deck chrome (outside the design system)
    ============================================================= */
 .deck-controls { font: 500 14px/1 system-ui, sans-serif; color: rgba(255,255,255,.55); letter-spacing: .04em; opacity: 0; transition: opacity .4s; user-select: none; }
 .deck-controls.show { opacity: 1; }
+.deck-nav { position: fixed; bottom: 14px; z-index: 1000; width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
+            background: rgba(0,0,24,.7); color: #fff; font: 500 28px/1 system-ui, sans-serif; display: grid; place-items: center; cursor: pointer;
+            opacity: 0; transition: opacity .4s; user-select: none; -webkit-tap-highlight-color: transparent; }
+.deck-nav.prev { left: 14px; } .deck-nav.next { right: 14px; }
+.deck-nav.show { opacity: 1; }
+@media (pointer: coarse) { .deck-nav { opacity: 1; width: 64px; height: 64px; } }
+@media print { .deck-nav { display: none !important; } }
 
 /* =============================================================
    DESIGN SYSTEM — components (example: nightsky-java; replace)
    ============================================================= */
 .slide { background: var(--slide-bg) var(--bg-image) center / cover no-repeat; font-family: var(--font-body); color: var(--body); }
 .card { position: absolute; inset: 40px; border-radius: 16px; background: var(--card-bg); border: 1px solid var(--card-border);
-        backdrop-filter: var(--card-blur); -webkit-backdrop-filter: var(--card-blur);
+        /* no backdrop-filter: the nightsky background is a smooth gradient, so a blur over it costs a filter pass on the whole card and shows nothing */
         padding: 72px 80px; display: flex; flex-direction: column; justify-content: center; gap: 32px; overflow: hidden; }
 .card.top { justify-content: flex-start; }
 h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 500; color: var(--heading); line-height: 1.25; }
@@ -103,9 +110,15 @@ blockquote + .caption { margin-top: 12px; }
 .display { font-size: 64px; font-weight: 500; line-height: 1.1; color: var(--amber); }
 .box { background: var(--box-bg); border: 1px solid var(--box-border); border-radius: 12px; padding: 24px 28px; }
 .box p { font-size: 26px; }
-.lane { background: var(--surface-muted); border: 1px solid var(--box-border); border-left: 6px solid var(--accent); border-radius: 12px; padding: 24px 28px; }
+.lane { background: var(--surface-muted); border: 1px solid var(--box-border); border-left: 6px solid var(--accent); border-radius: 12px; padding: 24px 28px; color: var(--body); }   /* the colour class paints the side line, not the text */
 .lane.cyan { border-left-color: var(--cyan); } .lane.amber { border-left-color: var(--amber); }
 .lane.violet { border-left-color: var(--violet); } .lane.pink { border-left-color: var(--pink); }
+/* examples / literals inside a box or lane: a thin rule, a small label, mono chips. Third text role, third treatment. */
+.chip { padding: 11px 18px; border-radius: 8px; border: 1px solid var(--box-border); background: var(--surface); color: var(--body); white-space: nowrap; font: 400 25px/1 var(--font-mono); }
+.eg { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 24px; border-top: 1px solid var(--box-border); }
+.eg .l { font-size: 21px; text-transform: uppercase; letter-spacing: .08em; color: var(--body-muted); margin-right: 4px; }
+.lane.cyan .eg .chip { border-color: rgba(6, 182, 212, .6); color: #67e8f9; }
+.lane.amber .eg .chip { border-color: rgba(245, 158, 11, .6); color: #fbbf24; }
 .callout { background: var(--box-bg); border-radius: 12px; padding: 24px 28px; display: flex; gap: 20px; align-items: flex-start; }
 .callout::before { content: "💬"; font-size: 28px; line-height: 1.3; }
 pre.code { background: var(--surface); border-radius: 12px; padding: 26px 32px; font: 400 24px/1.5 var(--font-mono); color: #e6edf3; white-space: pre; overflow: hidden; }
@@ -119,8 +132,114 @@ tr.hl td { background: var(--cyan); color: #04202a; }
 .pill.cyan { background: var(--cyan); color: #04202a; }
 .step { display: grid; grid-template-columns: 56px 1fr; gap: 20px; align-items: stretch; }
 .step .n { width: 56px; height: 56px; border-radius: 12px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 26px; font-weight: 500; }
-.mascot { position: absolute; right: 60px; bottom: 60px; height: 300px; }
+/* ===== CAST: characters anchored to the EDGE of a block (never a photo in a corner) =====
+   .peek-host = the block (code, box, callout, or one word of a title).
+   cut-out (cats): image with one straight cut; `.peek over|right|left` puts the cut on the edge, paws over the block.
+   whole character (ducks, any transparent PNG/SVG): `.perch` stands it on the top edge;
+   `.peek over|right|left whole` hides the rest behind the edge (--show = fraction left visible).
+   Knobs on the img: --at (position along the edge), --size (px), --peek-delay, and class `flip` to mirror.
+   Per-file --cut / --foot rules come from assets/mascots/mascots.css (scripts/add-mascot.py). */
+.peek-host { position: relative; }
+span.peek-host { display: inline-block; }
+span.peek-host > .peek.over { --tuck: .2em; }                   /* a word as host: sink to the cap height so the paws lie on the letters */
+.peek, .perch { position: absolute; z-index: 3; max-width: none; max-height: none; pointer-events: none; user-select: none;
+                --fx: 1; filter: drop-shadow(0 8px 12px rgba(0, 0, 10, .5)); }
+.peek.flip, .perch.flip { --fx: -1; }
+.peek { --tuck: 3px; --nudge: 7%; transform: var(--tf); }
+.peek.right, .peek.left { --h: min(var(--size, 440px), 94%); }   /* never taller than the block it hides behind */
+.peek.over  { --off: calc((1 - var(--cut)) * 100% + var(--tuck));
+              bottom: 100%; left: var(--at, 80%); width: var(--size, 250px); height: auto;
+              --tf: translate(-50%, var(--off)) scaleX(var(--fx));
+              --tf-in: translate(-50%, calc(var(--off) + var(--nudge))) scaleX(var(--fx));
+              --clip-edge: inset(-40px -40px var(--off) -40px); }
+.peek.right { --off: calc(var(--cut) * 100% + var(--tuck));
+              left: 100%; top: clamp(var(--h) / 2, var(--at, 50%), 100% - var(--h) / 2); height: var(--h); width: auto;
+              --tf: translate(calc(-1 * var(--off)), -50%) scaleX(var(--fx));
+              --tf-in: translate(calc(-1 * var(--off) - var(--nudge)), -50%) scaleX(var(--fx));
+              --clip-edge: inset(-40px -40px -40px var(--off)); }
+.peek.left  { --off: calc((1 - var(--cut)) * 100% + var(--tuck));
+              right: 100%; top: clamp(var(--h) / 2, var(--at, 50%), 100% - var(--h) / 2); height: var(--h); width: auto;
+              --tf: translate(var(--off), -50%) scaleX(var(--fx));
+              --tf-in: translate(calc(var(--off) + var(--nudge)), -50%) scaleX(var(--fx));
+              --clip-edge: inset(-40px var(--off) -40px -40px); }
+/* whole character behind an edge: clipped on the edge by a STATIC clip-path (never animated), so it only fades in */
+.peek.whole { --tuck: 0px; --nudge: 0%; clip-path: var(--clip-edge); }
+.peek.over.whole  { --cut: var(--show, .55); }
+.peek.right.whole { --cut: calc(1 - var(--show, .5)); }
+.peek.left.whole  { --cut: var(--show, .5); }
+/* a mirrored image has its local left and right swapped, so the side clips swap too */
+.peek.right.flip { --clip-edge: inset(-40px var(--off) -40px -40px); }
+.peek.left.flip  { --clip-edge: inset(-40px -40px -40px var(--off)); }
+/* whole character standing on the top edge of the block */
+.perch { --sink: calc((1 - var(--foot, 1)) * 100%); bottom: 100%; left: var(--at, 85%); width: var(--size, 170px); height: auto;
+         transform-origin: 50% 100%; transform: translate(-50%, var(--sink)) scaleX(var(--fx)); }
+/* Entrance, light on purpose: the character fades in while it settles the last few percent from behind the edge
+   (a perched one comes down 26px). Only opacity and transform change, so the browser composites the frames without
+   repainting. Keep it that way: no animated clip-path, filter or size here (those are painted on the main thread). */
+.slide.visible .peek  { animation: peek-in .6s var(--ease-out) var(--peek-delay, .3s) backwards; }
+.slide.visible .perch { animation: perch-in .6s var(--ease-out) var(--peek-delay, .3s) backwards; }
+@keyframes peek-in  { from { opacity: 0; transform: var(--tf-in); } to { opacity: 1; transform: var(--tf); } }
+@keyframes perch-in { from { opacity: 0; transform: translate(-50%, calc(var(--sink) - 26px)) scaleX(var(--fx)); }
+                      to   { opacity: 1; transform: translate(-50%, var(--sink)) scaleX(var(--fx)); } }
+@media print { .peek, .perch { animation: none !important; } }
+/* per-file rules: paste the current assets/mascots/mascots.css below when the cast changes */
+.peek[src*="cat-bruce-peek-left."] { --cut: .964; }
+.peek[src*="cat-bruce-peek-over."] { --cut: .936; }
+.peek[src*="cat-bruce-peek-right."] { --cut: .036; }
+.peek[src*="cat-mia-peek-left."] { --cut: .921; }
+.peek[src*="cat-mia-peek-over."] { --cut: .949; }
+.peek[src*="cat-mia-peek-right."] { --cut: .091; }
+.perch[src*="duck-ai."] { --foot: .960; }
+.perch[src*="duck-architecture."] { --foot: .962; }
+.perch[src*="duck-base."] { --foot: .959; }
+.perch[src*="duck-career."] { --foot: .959; }
+.perch[src*="duck-community."] { --foot: .959; }
+.perch[src*="duck-conversation."] { --foot: .959; }
+.perch[src*="duck-java."] { --foot: .959; }
+.perch[src*="duck-newsletter."] { --foot: .959; }
+.perch[src*="duck-rag."] { --foot: .959; }
+.perch[src*="duck-recruiting."] { --foot: .959; }
+.perch[src*="duck-security."] { --foot: .963; }
+.perch[src*="duck-security-illustrated."] { --foot: 1; }
+.perch[src*="duck-talk."] { --foot: .959; }
 .qr { background: #fff; border-radius: 12px; padding: 20px; display: inline-block; }
+/* ----- filling the card: titled-slide body, large variants, sizes that fill ----- */
+b, strong { font-weight:700; color:var(--heading); }
+/* Body of a titled slide: it owns ALL the height left under the title and centres (or stretches) its content there,
+   so a slide never ends up with everything piled at the top and the lower half empty. */
+.card.top > .grow { flex:1 1 0; min-height:0; display:flex; flex-direction:column; justify-content:center; gap:30px; }
+.grow > .fill { flex:1 1 0; min-height:0; }
+.grow > img.diagram { flex:1 1 0; min-height:0; width:100%; object-fit:contain; }
+.stack { display:flex; flex-direction:column; gap:26px; }
+.cols.stretch { align-items:stretch; }
+.grid-2x3.fill,.grid-2x2.fill { grid-auto-rows:1fr; gap:26px; }
+/* Large variant: for blocks that ARE the slide (few items, lots of room). */
+.lg.box, .lg.lane { padding:30px 40px; display:flex; flex-direction:column; justify-content:center; gap:10px; }
+.lg h3 { font-size:40px; } .lg h4 { font-size:35px; } .lg p, .lg li { font-size:29px; line-height:1.45; }
+.lg p.mono { font-family:var(--font-mono); font-size:26px; }
+.callout.lg { padding:32px 38px; gap:22px; } .callout.lg p { font-size:32px; } .callout.lg::before { font-size:32px; }
+pre.code.s22 { font-size:22px; } pre.code.s20 { font-size:20px; line-height:1.45; } pre.code.s19 { font-size:19px; line-height:1.45; }
+pre.code.s26 { font-size:26px; padding:28px 34px; } pre.code.s28 { font-size:28px; padding:28px 34px; }
+pre.code.s30 { font-size:30px; padding:28px 36px; } pre.code.s32 { font-size:32px; padding:30px 38px; }
+pre.code.tight { line-height:1.4; }
+table.lg { font-size:29px; } table.lg th { font-size:21px; padding:18px 28px; }
+table.lg td { padding:22px 28px; vertical-align:middle; line-height:1.4; } table.lg.dense td { padding:16px 28px; } table.lg td.mono, table.lg th.mono { font-size:26px; }
+table.xl { font-size:32px; } table.xl th { font-size:22px; padding:20px 32px; }
+table.xl td { padding:27px 32px; vertical-align:middle; } table.xl td.mono { font-size:30px; }
+tr.out td { color:var(--body-muted); text-decoration:line-through; } tr.out td:last-child { text-decoration:none; }
+table.lg .pill { font-size:21px; padding:7px 16px; } table.xl .pill { font-size:23px; padding:8px 18px; }
+.steps.fill { display:flex; flex-direction:column; gap:20px; }
+.steps.fill .step { flex:1 1 0; grid-template-columns:64px 1fr; align-items:stretch; }
+.steps.fill .step .n { width:64px; height:64px; font-size:30px; align-self:center; }
+/* numbered point: tall pill + heading + text */
+.point { display:grid; grid-template-columns:88px 1fr; gap:28px; align-items:stretch; }
+.point .n { border-radius:44px; background:var(--box-bg); border:1px solid var(--box-border); color:#fff; display:grid; place-items:center; font-size:36px; font-weight:500; }
+.point h3 { font-size:38px; } .point p { font-size:30px; line-height:1.5; margin-top:10px; }
+.point > div { padding:14px 0; }
+ul.clean { list-style:none; display:flex; flex-direction:column; gap:14px; }
+ul.clean li { padding-left:30px; position:relative; font-size:27px; line-height:1.45; }
+ul.clean li::before { content:"▸"; position:absolute; left:0; color:var(--accent); }
+ul.clean.lg li { font-size:32px; padding-left:38px; }
 </style>
 </head>
 <body>
@@ -143,17 +262,27 @@ tr.hl td { background: var(--cyan); color: #04202a; }
       </div>
     </section>
 
-    <!-- ===== 2. CONTENT (title + body) ===== -->
+    <!-- ===== 2. CONTENT (title + body that fills the card) ===== -->
     <section class="slide" data-label="Concept">
       <div class="card top">
         <h1 class="reveal">Slide title with <span class="amber">one</span> emphasized word</h1>
-        <p class="reveal">Body text at 32px. Keep to two or three lines; split the slide if it grows.</p>
+        <div class="grow">
+          <p class="reveal">Body text at 32px. Keep to two or three lines; split the slide if it grows.</p>
+          <div class="grid-2x2 fill reveal">
+            <div class="box lg"><h3>Box title</h3><p>The body sits in <b>.grow</b>: it owns all the height under the title.</p></div>
+            <div class="box lg"><h3>Box title</h3><p>With <b>.fill</b> the grid stretches to that height.</p></div>
+            <div class="box lg"><h3>Box title</h3><p>Four to six boxes: <b>.box.lg</b> in a <b>.grid-2x2.fill</b>.</p></div>
+            <div class="box lg"><h3>Box title</h3><p>Nothing piles up at the top; the lower half is never empty.</p></div>
+          </div>
+        </div>
       </div>
     </section>
 
   </main>
 </div>
 <div class="deck-controls" id="deckControls">1 / 2 · ← → · F fullscreen · P print</div>
+<button class="deck-nav prev" id="navPrev" type="button" aria-label="Previous slide" title="Previous slide (←)">‹</button>
+<button class="deck-nav next" id="navNext" type="button" aria-label="Next slide" title="Next slide (→)">›</button>
 
 <script>
 /* =============================================================
@@ -173,8 +302,20 @@ class SlidePresentation {
     const fromHash = () => { const n = parseInt((location.hash || '').replace('#', ''), 10); return Number.isFinite(n) && n > 0 ? n - 1 : 0; };
     this.show(fromHash());
     window.addEventListener('hashchange', () => { if (fromHash() !== this.i) this.go(fromHash()); });
-    let hide; const peek = () => { this.controls.classList.add('show'); clearTimeout(hide); hide = setTimeout(() => this.controls.classList.remove('show'), 1800); };
+    const navs = [document.getElementById('navPrev'), document.getElementById('navNext')];
+    let hide; const peek = () => { this.controls.classList.add('show'); navs.forEach(n => n.classList.add('show')); clearTimeout(hide); hide = setTimeout(() => { this.controls.classList.remove('show'); navs.forEach(n => n.classList.remove('show')); }, 2500); };
     window.addEventListener('mousemove', peek); peek();
+    navs[0].addEventListener('click', e => { e.stopPropagation(); this.go(this.i - 1); });
+    navs[1].addEventListener('click', e => { e.stopPropagation(); this.go(this.i + 1); });
+    ['touchstart', 'touchend'].forEach(ev => navs.forEach(n => n.addEventListener(ev, e => e.stopPropagation())));
+    /* mouse: a click on the left third goes back, anywhere else goes on (touch is handled in touch()) */
+    let lastPointer = 'mouse';
+    window.addEventListener('pointerdown', e => { lastPointer = e.pointerType; }, { passive: true });
+    this.stage.addEventListener('click', e => {
+      if (lastPointer !== 'mouse' || e.target.closest('a, button, input, textarea, [data-no-nav]')) return;
+      const r = this.stage.getBoundingClientRect();
+      this.go(this.i + ((e.clientX - r.left) / r.width < 0.33 ? -1 : 1));
+    });
   }
   scale() {
     const f = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
@@ -195,7 +336,7 @@ class SlidePresentation {
   touch() {
     let x0 = null;
     window.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-    window.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) this.go(this.i + (dx < 0 ? 1 : -1)); else this.go(this.i + 1); x0 = null; }, { passive: true });
+    window.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; const t = e.changedTouches[0]; if (Math.abs(dx) > 40) this.go(this.i + (dx < 0 ? 1 : -1)); else if (!e.target.closest('a, button, input, textarea, [data-no-nav]')) this.go(this.i + (t.clientX / window.innerWidth < 0.33 ? -1 : 1)); x0 = null; }, { passive: true });   /* tap: left third goes back, the rest goes on */
   }
   go(n) { this.show(Math.max(0, Math.min(n, this.slides.length - 1))); }
   show(n) {
