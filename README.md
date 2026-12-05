@@ -49,14 +49,18 @@ openclaw/        # OpenClaw-specific agents, guides, and areas — each self-con
 | Skill | Description |
 |-------|-------------|
 | [andela-profile](skills/andela-profile/SKILL.md) | Fill in or rewrite an Andela talent profile from the user's CV through the logged-in browser — field map and limits, markdown rules per field, automatic skill extraction, site-specific automation traps (Enter submits from the skills box, checkbox ignores programmatic input), reload-and-verify |
+| [award-search](skills/award-search/SKILL.md) | Miles and points redemptions and whether they are worth it — seats.aero MCP (cached, Smiles and Azul), read-only recipes for Smiles, Azul Fidelidade and LATAM Pass, value per 1,000 miles against both the cash flight and the cheapest real alternative (often the bus) and against the cost of acquiring the miles; ships `miles_value.py` |
+| [bus-search](skills/bus-search/SKILL.md) | Intercity bus fares, Brazil first — Buser agent pages over plain HTTP, carrier sites in the user's browser at human pace, marketplaces by deep link, ANTT seat-class normalization (compare sleeper with sleeper), overnight bus as a saved hotel night, passenger rules; notes for Flix, Busbud, Omio, Distribusion |
 | [companion-map](skills/companion-map/SKILL.md) | Map the companion repositories of a system (back end, front end, E2E tests, the services they call) into one cross-linked harness: one card per repo with evidence, an index with the call graph, and a "Companions" router in each repo's AGENTS.md, with a worked multi-repo example |
 | [config-guardian](skills/config-guardian/SKILL.md) | Safe OpenClaw config updates — backup, validate, diff, rollback |
 | [consistent-visual-generation](skills/consistent-visual-generation/SKILL.md) | Consistent AI character/persona generation — Character Bible, canonical references, 6-round interview, file/version conventions, canon promotion, calibration of subtle identity cues, a local face metric (OpenCV YuNet + SFace) with a bundled script, and layered graphic artifacts (banners, posters, stories) — Brand Bible + Layout Spec + content rendered to PNG and layered PSD with an automated checklist |
 | [event-radar](skills/event-radar/SKILL.md) | Map tech events and CFPs by area (Java, AI, cloud, security…) and region (BR, LatAm, US/CA, EU, online) over N months — plain-HTTP scraping of public calendars (developers.events, confs.tech, javaconferences.org, Café Bugado), CFP deadline verification on Sessionize/PaperCall, acceptance-chance heuristic, HTML panel, and a playbook for parallel per-region research agents (PT-BR) |
+| [flight-search](skills/flight-search/SKILL.md) | Cash airfares by source as of 2026 — Kiwi and Skiplagged MCP servers (Skiplagged for date calendars), fli, SerpApi, Travelpayouts cached calendars, Google Flights `?q=` links and a logged-in browser fallback; what died in 2026 (Amadeus Self-Service, Google Flights calendar endpoints); door-to-door comparison with airport transfers and bags |
 | [ghost-blog-ops](skills/ghost-blog-ops/SKILL.md) | Run, maintain and evolve a self-hosted Ghost blog — theme dev/deploy (gscan, zip-name trap, two custom-settings tables), Admin API from behind Cloudflare (stdlib JWT, `?source=html`, `updated_at` lock, theme upload), MySQL fallbacks, custom pages and HTML-card safe edits, native-Members lead magnets, draft-only review loop |
 | [ghost-seo-install](skills/ghost-seo-install/SKILL.md) | Ghost CMS SEO without code injection — the theme becomes the "plugin" (Google/Bing/Meta verification, GA4, Pixel as Admin fields), read-only audit script, social cover generator, MySQL fallback for settings the Admin API refuses; backup + prove-on-served-HTML guardrails |
 | [google-seo-data](skills/google-seo-data/SKILL.md) | Search Console + GA4 from the terminal via a service account — verify, add property, share ownership, submit sitemap, top queries/pages, URL inspection, traffic by page/source/country; one-time setup guide and how to read the numbers into a decision |
 | [harness-engineer](skills/harness-engineer/SKILL.md) | Identify a repo deeply and harvest its patterns, conventions, and business rules into an AI harness — router AGENTS.md + vendor files + routed guides so any coding agent works with more context and quality. Also available in [Claude skill format](claude/skills/harness-engineer/) (SKILL.md + on-demand references) |
+| [lodging-search](skills/lodging-search/SKILL.md) | Lodging quotes for exact dates and guests — Booking.com, Expedia and trivago official MCP servers, Airbnb via community MCP, library or the user's browser (room totals, month availability from day labels, past stays), Google Hotels, low-confidence routes for Decolar/Hostelworld/Vrbo, and split stays across two listings when the favourite is blocked |
 | [magic-questionnaire](skills/magic-questionnaire/SKILL.md) | One-question-per-screen qualification wizards that feel like a diagnosis — discovery before questions, pain-ladder answers with label + sub-label, a reaction per answer and one "problem / solution" block, scored routing to honest endings (fit / early / not-a-fit) with a read-back, single-accent UI contract and accessibility; ships a JSON config, a validator that proves every route is reachable, and a dependency-free HTML demo |
 | [media-transcription](skills/media-transcription/SKILL.md) | Audio/video transcription — faster-whisper large-v3 on GPU (local) or YouTube transcript (remote), with environment detection, fail-fast, and a quality/QA playbook |
 | [mood-avatar-rotation](skills/mood-avatar-rotation/SKILL.md) | Turn a character's canonical references into a mood-based Discord avatar rotation — Haar face detection validated by an eye cascade, hand-checked overrides, zoom by framing, contact-sheet check, a mood -> roles manifest built from library tags, and a no-repeat daily switch (busy day -> focus, Monday -> briefing) that also accepts a `reference_id` |
@@ -67,6 +71,7 @@ openclaw/        # OpenClaw-specific agents, guides, and areas — each self-con
 | [reverse-trace](skills/reverse-trace/SKILL.md) | Trace backwards from one final integration call (SOAP/REST client, query, publish) through services, endpoints, jobs and workflow steps to the front-end screens and the tests, grade each path covered / happy-path / not-covered, and turn the result into a test plan, with a worked example |
 | [slides-html](skills/slides-html/SKILL.md) | HTML slide decks as one self-contained file on a fixed 1920×1080 stage (never reflows), generated from reusable design-system files (palette with accent rules, type scale in stage px, components, 30 slide recipes in the bundled `nightsky-java` system) — style round with real previews, PPTX/PDF import, Playwright PDF/PNG export, a one-pass layout check of every slide (overflow and fill), and a bundled cast of characters (two cats, a duck in 12 themes) anchored to the slide's own blocks |
 | [test-engineer](skills/test-engineer/SKILL.md) | Test engineering specialist — picks the layer (integration-first, mocks for pure logic), demands red-then-green with pasted output, refuses weakened assertions / `@Disabled` / `.only`, 403-never-404 ownership probes, fake-coverage greps, review checklist |
+| [trip-planner](skills/trip-planner/SKILL.md) | Orchestrates the travel kit: intake, calendar check, scenarios (stay straight vs go and return N times vs short stay vs split stay), parallel fan-out to the search skills, quote normalization, and `trip_costs.py` for transport + lodging = total, cost per night, marginal cost per extra night and the break-even nightly price; never books |
 | [video-editing](skills/video-editing/SKILL.md) | CLI video editing with ffmpeg — frame-accurate cuts, 9:16/1:1/4:5 formats, CapCut-style word-level captions, xfade catalog, zoom+flash+whoosh transitions, color grading, runtime GPU/NVENC detection, with a [parameterized example pipeline](skills/video-editing/examples/interview-clip-pipeline/) |
 
 ## Legacy modernization kit
@@ -84,6 +89,21 @@ SOAP to REST, or one client library to another). Use them in this order:
    compare the data field by field before any caller is switched.
 
 Each skill works on its own; together they cover map, trace and proof.
+
+## Travel planning kit
+
+Five skills for planning and pricing a trip without booking anything. `trip-planner` asks the
+questions, checks the calendar, builds the scenarios and fans the searches out in parallel; the four
+search skills each return the same quote record, so their results can be compared directly.
+
+1. [trip-planner](skills/trip-planner/) — scenarios, normalization, cost tables and the break-even
+   line (`scripts/trip_costs.py`).
+2. [lodging-search](skills/lodging-search/) — official MCP servers first, Airbnb and split stays.
+3. [bus-search](skills/bus-search/) — intercity bus, Brazil first, seat classes compared like with like.
+4. [flight-search](skills/flight-search/) — cash fares and flexible-date calendars.
+5. [award-search](skills/award-search/) — miles and points, valued against the real alternative.
+
+Each skill works on its own; together they answer "is it cheaper to stay, to go twice, or to fly?".
 
 ## Security
 

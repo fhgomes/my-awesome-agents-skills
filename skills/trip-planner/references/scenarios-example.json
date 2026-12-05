@@ -1,0 +1,53 @@
+{
+  "currency": "BRL",
+  "pax": 2,
+  "scenarios": [
+    {
+      "name": "1. Stay straight",
+      "transport": [
+        {"label": "Night bus out (sleeper bed)", "per_person": 320.00, "overnight": true},
+        {"label": "Night bus back (sleeper bed)", "per_person": 350.00, "overnight": true}
+      ],
+      "lodging_options": [
+        {"name": "Studio A", "segments": [
+          {"label": "Studio A", "from": "2027-03-05", "to": "2027-03-22", "total": 2100}
+        ]},
+        {"name": "Loft B", "segments": [
+          {"label": "Loft B", "from": "2027-03-05", "to": "2027-03-22", "total": 2650}
+        ]},
+        {"name": "Split: Loft B, then Room C", "segments": [
+          {"label": "Loft B", "from": "2027-03-05", "to": "2027-03-15", "total": 1650},
+          {"label": "Room C", "from": "2027-03-15", "to": "2027-03-22", "total": 720}
+        ]}
+      ]
+    },
+    {
+      "name": "2. Go and return twice",
+      "gaps_expected": true,
+      "transport": [
+        {"label": "Night bus out #1", "per_person": 320.00, "overnight": true},
+        {"label": "Night bus back #1", "per_person": 340.00, "overnight": true},
+        {"label": "Night bus out #2", "per_person": 350.00, "overnight": true},
+        {"label": "Night bus back #2", "per_person": 350.00, "overnight": true}
+      ],
+      "lodging_options": [
+        {"name": "Studio A both times", "segments": [
+          {"label": "Studio A", "from": "2027-03-05", "to": "2027-03-08", "total": 430},
+          {"label": "Studio A", "from": "2027-03-17", "to": "2027-03-22", "total": 690}
+        ]}
+      ]
+    },
+    {
+      "name": "3. Short stay only",
+      "transport": [
+        {"label": "Night bus out", "per_person": 350.00, "overnight": true},
+        {"label": "Night bus back", "per_person": 350.00, "overnight": true}
+      ],
+      "lodging_options": [
+        {"name": "Studio A", "segments": [
+          {"label": "Studio A", "from": "2027-03-15", "to": "2027-03-22", "total": 880}
+        ]}
+      ]
+    }
+  ]
+}
