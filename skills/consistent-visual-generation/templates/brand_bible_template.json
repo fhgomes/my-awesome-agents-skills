@@ -1,0 +1,134 @@
+{
+  "_meta": {
+    "brand": "<brand>",
+    "version": "1",
+    "created": "<YYYY-MM-DD>",
+    "purpose": "<which pieces this brand produces and where they are published>",
+    "rule": "The Brand Bible rules. A reference artwork is not a source of tokens.",
+    "derived_from": [
+      "<reference artwork that was measured, or 'brand interview'>"
+    ],
+    "derivation_notes": "<how each token was obtained: measured (region median), given by the designer, inferred (font by width fitting)>",
+    "default_theme": "light",
+    "supersedes": null,
+    "_doc": "Only 'tokens', 'themes' and 'fonts' are read by layout_render.py. The rest is a rule for whoever designs and for the AI plate prompt. Token keys use dots; a value can be an alias {other.token}. A theme = only the overrides."
+  },
+  "identity": {
+    "essence": "<one sentence: what the brand is>",
+    "visual_translation": [
+      "<how that becomes shape, color, type and space: concrete, not adjectives>"
+    ],
+    "never": [
+      "<gradient on the accent>",
+      "<heavy shadow>",
+      "<photo of a person generated or retouched by AI>"
+    ]
+  },
+  "tokens": {
+    "color.page": "#F4F5F7",
+    "color.surface": "#FFFFFF",
+    "color.ink": "#111418",
+    "color.accent": "#2457F5",
+    "color.highlight": "#FFC233",
+    "color.cta.button": "{color.accent}",
+    "color.cta.label": "#FFFFFF",
+    "color.decor.solid": "{color.accent}",
+    "color.decor.line": "{color.highlight}",
+    "font.display": "Roboto Condensed",
+    "font.body": "Roboto",
+    "radius.card": 16,
+    "radius.button": 12,
+    "stroke.ring": 8,
+    "stroke.decor": 3,
+    "asset.logo": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22120%22%3E%3Crect%20width%3D%22400%22%20height%3D%22120%22%20rx%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23888%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%2212%208%22/%3E%3Ctext%20x%3D%22200%22%20y%3D%2276%22%20font-family%3D%22Arial%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23888%22%3ELOGO%3C/text%3E%3C/svg%3E"
+  },
+  "themes": {
+    "light": {},
+    "dark": {
+      "color.page": "#14171C",
+      "color.surface": "#232830",
+      "color.ink": "#E6E8EB",
+      "color.accent": "#5B8CFF"
+    }
+  },
+  "fonts": [
+    {
+      "family": "Roboto Condensed",
+      "source": "google",
+      "weights": [
+        400,
+        700,
+        800
+      ]
+    },
+    {
+      "family": "Roboto",
+      "source": "google",
+      "weights": [
+        400,
+        500,
+        700
+      ]
+    },
+    {
+      "family": "<Licensed font>",
+      "source": "file",
+      "files": {
+        "400": "../assets/fonts/<file>-Regular.woff2"
+      },
+      "_doc": "example; delete it if unused"
+    }
+  ],
+  "type_scale": {
+    "title": {
+      "font": "{font.display}",
+      "weight": 800,
+      "size": 96,
+      "lineHeight": 1.0
+    },
+    "body": {
+      "font": "{font.body}",
+      "weight": 400,
+      "size": 28,
+      "lineHeight": 1.3
+    },
+    "minimum_px": 20
+  },
+  "logo": {
+    "file": "{asset.logo}",
+    "clear_space": "<>",
+    "min_width_px": 200,
+    "placement": "<>",
+    "never": [
+      "recolor",
+      "stretch",
+      "shadow",
+      "over a photo"
+    ]
+  },
+  "photo_treatment": {
+    "people": "Real photo, cut out with a mask, never generated or retouched by AI. Background removal: rembg/BiRefNet + a face score before and after.",
+    "plates": "<what may come from AI: background, setting, illustration; no text, logo or people>"
+  },
+  "motifs": [
+    {
+      "id": "<shape>",
+      "what": "<description: size, where, color by token, whether it bleeds>"
+    }
+  ],
+  "ai_plate": {
+    "allowed_layers": [
+      "<ids of the layers that may come from AI>"
+    ],
+    "prompt_rules": [
+      "One scene sentence.",
+      "No text, no letters, no logos, no people.",
+      "Say where to leave empty space.",
+      "One plate per format."
+    ]
+  },
+  "voice": {
+    "cta": "<>",
+    "dates": "<>"
+  }
+}

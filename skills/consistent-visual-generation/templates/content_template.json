@@ -1,0 +1,38 @@
+{
+  "_meta": {
+    "piece": "<piece>",
+    "event": "<event name, date>",
+    "layouts": [
+      "layout_spec_template.json"
+    ],
+    "theme": "light",
+    "source": "<where the text came from: organizer's email, website, form>",
+    "notes": [
+      "<divergence found between sources, and what was decided>"
+    ],
+    "_doc": "Exact, proofread text BEFORE the render. \\n breaks a line. Image paths relative to this file. One list per repeat."
+  },
+  "slots": {
+    "title": "Example Community\nMeetup",
+    "speakers": [
+      {
+        "name": "Speaker Name One",
+        "talk": "Title of the first talk",
+        "photo": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22200%22%20height%3D%22200%22%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22%23C9CED6%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2278%22%20r%3D%2238%22%20fill%3D%22%239AA3AF%22/%3E%3Cpath%20d%3D%22M28%20200c6-46%2038-70%2072-70s66%2024%2072%2070z%22%20fill%3D%22%239AA3AF%22/%3E%3C/svg%3E"
+      },
+      {
+        "name": "Speaker Name Two",
+        "talk": "Title of the second talk",
+        "photo": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22200%22%20height%3D%22200%22%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22%23C9CED6%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2278%22%20r%3D%2238%22%20fill%3D%22%239AA3AF%22/%3E%3Cpath%20d%3D%22M28%20200c6-46%2038-70%2072-70s66%2024%2072%2070z%22%20fill%3D%22%239AA3AF%22/%3E%3C/svg%3E"
+      },
+      {
+        "name": "Speaker Name Three",
+        "talk": "Title of the third talk",
+        "photo": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22200%22%20height%3D%22200%22%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22%23C9CED6%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2278%22%20r%3D%2238%22%20fill%3D%22%239AA3AF%22/%3E%3Cpath%20d%3D%22M28%20200c6-46%2038-70%2072-70s66%2024%2072%2070z%22%20fill%3D%22%239AA3AF%22/%3E%3C/svg%3E"
+      }
+    ],
+    "date": "December 9, 7 pm",
+    "venue": "Example Auditorium, Example City",
+    "cta_label": "REGISTER NOW"
+  }
+}

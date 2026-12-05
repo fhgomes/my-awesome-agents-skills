@@ -3,7 +3,12 @@ name: consistent-visual-generation
 description: >-
   Procedure for generating CONSISTENT characters, avatars and visual assets with generative AI
   (ChatGPT / GPT Image 2 today; Nano Banana, Midjourney, Flux as alternatives), using a Character
-  Bible, canonical references, a checklist and side-by-side comparison. Use WHENEVER the user asks to
+  Bible, canonical references, a checklist and side-by-side comparison. Also covers GRAPHIC
+  ARTIFACTS (banner, poster, story, card and event promo art) described in layers like a PSD — Brand
+  Bible + Layout Spec + content — and rendered to PNG and a layered PSD by scripts/layout_render.py,
+  with AI only on the text-free plate ("make the event banner", "story version", "dark version",
+  "reproduce this artwork", "describe it in layers", "layered PSD", "swap the speakers and render it
+  again"); read graphic-artifacts.md. Use WHENEVER the user asks to
   create or maintain a character/avatar/mascot with a stable visual identity ("create an avatar for
   me", "keep the style", "canonical reference", "character sheet", "it came out too photorealistic",
   "it drifted from the reference", "character consistency", "style reference", "generate it in
@@ -24,8 +29,13 @@ description: >-
 
 This skill is the portable version of the method: it works for any character, in any repository.
 
-## 0. Two modes
+## 0. Three modes
 
+- **Graphic artifact** (banner, poster, story, event card, promo art, "reproduce this artwork", "I
+  want the PSD"): read `graphic-artifacts.md` (same folder). The piece becomes three files — Brand
+  Bible, layered Layout Spec and content — and comes out of `scripts/layout_render.py` as a PNG, a
+  layered PSD and a checklist report. The image generator only makes the plate, with no text, no logo
+  and no people.
 - **New character** (no Character Bible yet): enter **interview mode**, described in `interview.md`
   (same folder as this skill). Six short rounds of questions with the structured question tool (AskUserQuestion in Claude, ask_user_question in Devin), references read
   before round 1, and at the end the files generated from `templates/character_bible_template.json`.
@@ -354,3 +364,15 @@ is a change of canon. Before generating anything after an "approved", stop and d
 
 Warning sign in the conversation: if the user says "approved" and your next action is to generate an
 image without having touched the Bible, you are probably about to generate from the wrong canon.
+
+## 7. Files in this skill
+
+- `interview.md`: interview mode for a new character.
+- `templates/character_bible_template.json`: the Character Bible the interview fills in.
+- `scripts/face_similarity.py`: the face metric (section 5.1).
+- `graphic-artifacts.md`: the graphic-artifact method: mental model, Layout Spec vocabulary, cycle,
+  decomposition mode, brand interview, AI plate prompt, piece checklist.
+- `templates/brand_bible_template.json`, `templates/layout_spec_template.json`,
+  `templates/content_template.json`: they render as they are, in both themes.
+- `scripts/layout_render.py` (render + checklist + PSD; `compare` against a reference) and
+  `scripts/layout_probe.py` (measures a finished artwork: colors, blocks, text lines, font, circles).
