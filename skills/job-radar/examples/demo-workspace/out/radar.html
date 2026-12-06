@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Job radar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* job-radar mini-app: one file, data injected by build_radar.py at the DATA placeholder. Fonts are optional (system fallback). */
+:root{
+  --bg:#f3f5f4;--surface:#fff;--line:#d9dfdc;--fg:#17201d;--muted:#5b6762;
+  --accent:#0d6b62;--accent-soft:#e1f0ed;--hi:#a6560f;--hi-soft:#fbeedd;--b:#3d4fa8;--b-soft:#e6e9f8;
+  --n:#55615c;--n-soft:#eaeeec;--p:#7a3f9c;--p-soft:#f1e6f7;--good:#1f7a3a;--warn:#9a6a00;--bad:#a3322a;
+  --f-display:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111715;--surface:#18201d;--line:#2b3632;--fg:#e4ebe8;--muted:#97a49f;--accent:#5cc4b6;--accent-soft:#16302c;--hi:#f0a35a;--hi-soft:#3a2a17;--b:#9aa8f0;--b-soft:#232846;--n:#aab5b0;--n-soft:#252d2a;--p:#cf9be8;--p-soft:#32213d;--good:#6fcf8a;--warn:#e2b54a;--bad:#ef8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111715;--surface:#18201d;--line:#2b3632;--fg:#e4ebe8;--muted:#97a49f;--accent:#5cc4b6;--accent-soft:#16302c;--hi:#f0a35a;--hi-soft:#3a2a17;--b:#9aa8f0;--b-soft:#232846;--n:#aab5b0;--n-soft:#252d2a;--p:#cf9be8;--p-soft:#32213d;--good:#6fcf8a;--warn:#e2b54a;--bad:#ef8a80;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.45;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:8px;z-index:20;background:var(--surface);padding:6px 10px;border:1px solid var(--accent)}
+.wrap{max-width:1280px;margin:0 auto;padding-block:24px 60px;display:flex;flex-direction:column;gap:16px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(24px,4vw,36px);letter-spacing:-.02em;margin:0}
+.sub{color:var(--muted);margin:4px 0 0;max-width:80ch}
+.hright{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.stamp{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-align:right}
+.tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.tbtn{font:600 12.5px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 10px;border-radius:6px;cursor:pointer}
+.tbtn.primary{border-color:var(--accent);color:var(--accent)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line)}
+nav.tabs a{font:600 14px var(--f-display);text-decoration:none;color:var(--muted);padding:9px 14px;border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;margin-bottom:-1px}
+nav.tabs a[aria-current="page"]{color:var(--fg);background:var(--surface);border-color:var(--line)}
+nav.tabs a span{font:500 12px var(--f-mono);color:var(--muted);margin-left:6px}
+.view{display:flex;flex-direction:column;gap:14px}
+[hidden]{display:none!important}
+.stats{display:flex;flex-wrap:wrap;border:1px solid var(--line);background:var(--surface);border-radius:6px;overflow:hidden}
+.stat{flex:1 1 120px;padding:11px 14px;border:0;border-right:1px solid var(--line);min-width:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.stat:hover{background:var(--bg)}.stat[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 0 -3px 0 var(--accent)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--f-display);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.stat.good b{color:var(--good)}.stat.hi b{color:var(--hi)}.stat.p b{color:var(--p)}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-bottom:1px solid var(--line)}
+.group{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.group>label,.group>.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-right:2px}
+.chip{font:500 12.5px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:5px 10px;border-radius:99px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+input[type=search],select,textarea,input[type=text]{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+input[type=search]{width:220px;max-width:100%}
+.count{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-left:auto}
+.list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden}
+.row{display:grid;grid-template-columns:56px minmax(0,2.4fr) minmax(0,1.5fr) minmax(0,1fr) 170px;gap:14px;padding:14px 16px;border-top:1px solid var(--line);align-items:start}
+.row:first-child{border-top:0}.row.st-discarded,.row.st-rejected{opacity:.5}.row>div{min-width:0}
+.score{font:700 20px var(--f-display);font-variant-numeric:tabular-nums;text-align:center;line-height:1;padding:8px 0 6px;border:1px solid var(--line);border-radius:6px;cursor:help}
+.score small{display:block;font:500 9.5px var(--f-mono);color:var(--muted);margin-top:4px}
+.score.s-a{color:var(--good);border-color:currentColor}.score.s-b{color:var(--accent)}.score.s-c{color:var(--muted)}
+.title{font-family:var(--f-display);font-weight:700;font-size:15.5px;line-height:1.3;text-decoration:none;color:var(--fg)}
+.title:hover{color:var(--accent);text-decoration:underline}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:12.5px;color:var(--muted);align-items:center}
+.pill{font:600 10.5px var(--f-body);text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:4px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pf{background:var(--hi-soft);color:var(--hi)}.pp{background:var(--p-soft);color:var(--p)}.pn{background:var(--n-soft);color:var(--n)}.pb{background:var(--b-soft);color:var(--b)}
+.v-strong{background:var(--good);color:var(--surface)}.v-good{background:var(--accent-soft);color:var(--accent)}.v-weak{background:var(--hi-soft);color:var(--hi)}.v-no{background:var(--n-soft);color:var(--bad)}.v-unread,.v-none{background:var(--n-soft);color:var(--n)}
+.bd{font:500 11px var(--f-mono);padding:2px 6px;border-radius:4px;border:1px solid var(--line);white-space:nowrap}
+.bd.ok{color:var(--good);border-color:currentColor}.bd.w{color:var(--warn);border-color:currentColor}.bd.x{color:var(--bad);border-color:currentColor}.bd.i{color:var(--p);border-color:currentColor}
+.note{margin-top:6px;font-size:12.5px;background:var(--accent-soft);padding:4px 8px;border-radius:4px;display:inline-block}
+.note.h{background:var(--hi-soft)}
+.why{margin-top:7px;font-size:13px;max-width:72ch}
+.cg{margin-top:4px;font-size:12.5px;color:var(--muted)}.cg b{color:var(--good);font-weight:600}.cg.gap b{color:var(--bad)}
+details.sb{margin-top:6px;font-size:12px;color:var(--muted)}details.sb summary{cursor:pointer;width:max-content}
+details.sb ul{margin:4px 0 0;padding-left:18px;font-family:var(--f-mono)}
+.co{font-weight:600}.co button,.co span{color:var(--fg);font:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.co button:hover{color:var(--accent);text-decoration:underline}
+.small{font-size:12.5px;color:var(--muted);margin-top:3px}
+.links{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:5px;font-size:12.5px}
+.links button{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font:400 11.5px var(--f-mono);background:var(--bg);border:1px solid var(--line);padding:1px 6px;border-radius:3px}
+.tag.core{border-color:var(--accent);color:var(--accent);font-weight:500}
+.act{display:flex;flex-direction:column;gap:6px}
+.btn{display:block;text-align:center;font:600 12.5px var(--f-body);text-decoration:none;padding:6px 8px;border-radius:5px;border:1px solid var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--surface)}
+.act select,.act textarea,.act input{font-size:12.5px;padding:4px 6px;width:100%}
+.act textarea{resize:vertical;min-height:30px}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+.more{align-self:center;font:600 13px var(--f-body);padding:8px 18px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.cofilter{font:500 12.5px var(--f-body);border:1px solid var(--accent);background:var(--accent-soft);color:var(--fg);padding:4px 10px;border-radius:99px;cursor:pointer}
+details.co-card{border-top:1px solid var(--line)}details.co-card:first-child{border-top:0}
+details.co-card>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2.4fr) auto;gap:14px;padding:13px 16px;align-items:center}
+details.co-card>summary::-webkit-details-marker{display:none}
+details.co-card[open]>summary{background:var(--accent-soft)}
+.only{padding:10px 16px;background:var(--hi-soft);border-bottom:1px solid var(--line);font-size:13px}
+.only button{font:inherit;color:var(--accent);background:none;border:0;padding:0;margin-left:8px;cursor:pointer;text-decoration:underline}
+.co-name{font:700 16px var(--f-display)}.co-seg{font-size:12.5px;color:var(--muted)}
+.co-what{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+details.co-card[open] .co-what{display:none}
+.co-chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+.co-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;padding:8px 16px 20px}
+.co-body section{min-width:0}.co-body .wide{grid-column:1/-1}
+.co-body h4{font:600 11px var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 4px}
+.co-body p{margin:0;max-width:70ch}.co-body ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.chk{background:var(--hi-soft);color:var(--hi);font:600 11px var(--f-body);padding:1px 5px;border-radius:3px;white-space:nowrap}
+.cojobs{border-top:1px solid var(--line);padding:12px 16px}.cojobs h4{margin:0 0 6px;font:600 11px var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.cojobs li{margin:4px 0}
+.prose{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.prose h3{font:700 16px var(--f-display);margin:10px 0 0}.prose h4{font:600 13px var(--f-display);margin:6px 0 0}
+.prose p,.prose li{max-width:90ch;margin:0}.prose ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.prose table{border-collapse:collapse;font-size:13px}
+.prose td,.prose th{border-bottom:1px solid var(--line);padding:5px 14px 5px 0;text-align:left;vertical-align:top}
+.prose th{font:600 11px var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.tblwrap{overflow-x:auto}code{font-family:var(--f-mono);font-size:12px}
+dialog{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);max-width:min(720px,94vw);width:100%;padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog textarea{width:100%;min-height:240px;font:12px var(--f-mono)}
+dialog .row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+footer{font-size:12.5px;color:var(--muted);max-width:90ch}
+@media (max-width:980px){.row{grid-template-columns:52px minmax(0,1fr) minmax(0,1fr)}.row .tags{grid-column:2/-1}.act{grid-column:2/-1;flex-direction:row;flex-wrap:wrap}.act>*{flex:1 1 140px}
+ details.co-card>summary{grid-template-columns:minmax(0,1fr)}.co-chips{justify-content:flex-start}.co-body{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.row{grid-template-columns:44px minmax(0,1fr);padding:12px}.row>div:nth-child(n+3){grid-column:2}.stat{flex-basis:45%;border-bottom:1px solid var(--line)}.count{margin-left:0}.stamp,.hright{text-align:left;align-items:flex-start}input[type=search]{width:100%}.filters{position:static}}
+@media (prefers-reduced-motion:no-preference){.row{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<div class="wrap">
+  <header>
+    <div><h1 id="h1">Job radar</h1><p class="sub" id="sub"></p></div>
+    <div class="hright"><div class="stamp" id="stamp"></div>
+      <div class="tools"><button type="button" class="tbtn primary" id="b-export"></button><button type="button" class="tbtn" id="b-import"></button><button type="button" class="tbtn" id="b-theme"></button></div></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main" tabindex="-1">
+  <div class="view" id="v-jobs">
+    <section class="stats" id="stats"></section>
+    <section class="filters" id="jfilters">
+      <div class="group" id="f-fam"><span class="lbl" data-t="f_family"></span></div>
+      <div class="group" id="f-wm"><span class="lbl" data-t="f_wm"></span></div>
+      <div class="group" id="f-verdict"><span class="lbl" data-t="f_verdict"></span></div>
+      <div class="group" id="f-only"><span class="lbl" data-t="f_only"></span></div>
+      <div class="group"><label for="q" data-t="f_search"></label><input type="search" id="q"></div>
+      <div class="group"><label for="sort" data-t="f_sort"></label><select id="sort"></select></div>
+      <div class="group"><label for="fst" data-t="f_status"></label><select id="fst"></select></div>
+      <span id="cofilter"></span>
+      <span class="count" id="count" aria-live="polite"></span>
+    </section>
+    <section class="list" id="list"></section>
+    <button class="more" id="more" type="button" hidden></button>
+  </div>
+  <div class="view" id="v-companies" hidden>
+    <section class="filters">
+      <div class="group" id="c-origin"><span class="lbl" data-t="c_origin"></span></div>
+      <div class="group" id="c-only"><span class="lbl" data-t="f_only"></span></div>
+      <div class="group"><label for="cq" data-t="f_search"></label><input type="search" id="cq"></div>
+      <div class="group"><label for="csort" data-t="f_sort"></label><select id="csort"></select></div>
+      <span class="count" id="ccount" aria-live="polite"></span>
+    </section>
+    <section class="list" id="clist"></section>
+  </div>
+  <div class="view" id="v-method" hidden><section class="prose" id="method"></section></div>
+  <div class="view" id="v-profile" hidden><section class="prose" id="profile"></section></div>
+  </main>
+  <footer><p id="foot"></p></footer>
+</div>
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <h2 id="dlg-h" style="margin:0 0 6px;font:700 18px var(--f-display)"></h2>
+  <p id="dlg-p" class="small"></p>
+  <textarea id="dlg-t" spellcheck="false" aria-labelledby="dlg-h"></textarea>
+  <div class="row2" id="dlg-actions"></div>
+</dialog>
+<script>
+const D={"meta":{"generated":"2026-12-06T20:49:20-03:00","today":"2026-12-06","language":"en","alias":"candidate-demo","schema_version":1,"counts":{"collected":31,"duplicates":2,"final":24,"eligible":23,"read":19,"ok":11,"companies":4},"sources":[{"source":"greenhouse","file":"greenhouse-20261201.json","jobs":8},{"source":"himalayas","file":"himalayas-20261203.json","jobs":8},{"source":"linkedin","file":"linkedin-20261202.json","jobs":15}]},"profile_summary":{"alias":"candidate-demo","language":"en","mode":"mentee","signed_off":"2026-12-02","as_of":"2026-12-01","families":[{"id":"staff","label":"Staff Software Engineer","titles":["Staff Software Engineer","Staff Engineer","Senior Staff Engineer","Principal Engineer","Staff Backend Engineer"],"weight":28,"purpose":"target","requires_core_stack":false},{"id":"devrel","label":"Developer Advocate","titles":["Developer Advocate","Developer Relations Engineer"],"weight":30,"purpose":"target","requires_core_stack":true},{"id":"fde","label":"Forward Deployed Engineer","titles":["Forward Deployed Engineer","Applied AI Engineer"],"weight":26,"purpose":"target","requires_core_stack":false},{"id":"tech_lead","label":"Tech Lead","titles":["Tech Lead","Lead Software Engineer"],"weight":14,"purpose":"target","requires_core_stack":false},{"id":"practice_senior","label":"Senior Backend Engineer","titles":["Senior Backend Engineer"],"weight":6,"purpose":"practice","requires_core_stack":false}],"hold":[{"company":"WaitCo"}],"min_level":"staff","level_exceptions":["devrel","fde","tech_lead"],"location":{"city":"Belo Horizonte","region":"MG","country":"BR"},"metro_area":["belo horizonte","contagem","nova lima","betim"],"work_model_points":{"remote":18,"hybrid":10,"unknown":9,"onsite":3},"hybrid_onsite_only_in_metro":true,"floors":[{"currency":"BRL","amount":30000},{"currency":"USD","amount":7000}],"regimes_accepted":["clt","pj","contractor"],"hire_regions_ok":["BR","LATAM","Americas","Global"],"stack":{"core":["Python"],"adjacent":["Go","TypeScript"],"not_primary":[".NET","Ruby","PHP","Java"]},"ai_accepted":["applied"],"domains":[{"name":"logistics","level":"deep"},{"name":"payments","level":"some"}],"languages":[{"lang":"pt","level":"native"},{"lang":"en","level":"C1"},{"lang":"es","level":"none"}],"connections":["Python is the center of the work","deep domain: logistics","applied AI (agents, RAG, tool protocols)","public technical content on a topic the candidate masters","staff scope: cross-team architecture"],"does_not_have":["model training or fine-tuning, ML research","heavy data engineering (Spark, warehouse pipelines)"],"prefer":["ExemploAI"]},"jk":{"A":"alt_ids","t":"title","c":"company","k":"company_key","u":"url","au":"apply_url","so":"source","l":"location","w":"work_model","sa":"salary","sm":"salary_month","p":"posted","tg":"tags","ap":"applicants","r":"role","d":"dossier","rd":"read","v":"verdict","vb":"verdict_by","s":"stack","e":"eligible","y":"why","cn":"connects","g":"gaps","br":"beyond_rubric","ur":"unread_reason","rc":"recommendation","sc":"score","bl":"below","f":"far","lb":"lang_block","ll":"level_low","gi":"gig","cs":"consultancy","ns":"nostack","pr":"practice","vi":"via","hi":"hist","ho":"hold","co":"cond","st":"status","n":"note","re":"reason"},"jobs":[{"id":"hm-rotalog-93","t":"Principal Engineer","c":"RotaLog","k":"rotalog","u":"https://himalayas.app/x/93","so":"Himalayas","l":"Remote - Brazil","w":"remote","sa":{"currency":"BRL","min":38000,"max":46000,"period":"month","text":"BRL 38000-46000/month"},"sm":["BRL",38000,46000],"p":"2026-12-02","tg":["Python","Go"],"r":"staff","d":1,"rd":true,"v":"strong","s":"central","ai":"applied","e":"yes","y":"Principal role in logistics with Python and applied AI: the center of your profile.","cn":["Python at the center","deep domain: logistics","applied AI for routing"],"rc":"apply_now","sc":100,"sb":"role +28|stack +15|ai +12|model +18|dossier +7|domain logistics +6|recent +4|fit +10","ok":1},{"id":"gh-exemploai-1001","A":["li-0000000101"],"t":"Staff Software Engineer, Python","c":"ExemploAI","k":"exemploai","u":"https://boards.greenhouse.io/exemploai/jobs/1001","au":"https://boards.greenhouse.io/exemploai/jobs/1001?gh_jid=1001","so":"Greenhouse + LinkedIn","l":"Remote - LATAM","w":"remote","sa":{"currency":"USD","min":9000,"max":12000,"period":"month","text":"USD 9000-12000/month"},"sm":["USD",9000,12000],"p":"2026-11-28","tg":["Python","LLM","AWS"],"r":"staff","d":1,"rd":true,"v":"strong","s":"central","ai":"applied","e":"yes","y":"The job puts Python at the center, with applied AI for logistics, your domain. The staff level and cross-team scope match what you do today.","cn":["Python is the main language","applied AI (agents, RAG, MCP)","products for logistics"],"rc":"apply_now","sc":100,"sb":"role +28|stack +15|ai +12|model +18|global +8|dossier +7|prefer +5|domain logistics +6|recent +4|fit +10=113","ok":1,"st":"saved","n":"talk to the recruiter first"},{"id":"li-0000000102","A":["hm-nuvemdev-77"],"t":"Developer Advocate","c":"NuvemDev","k":"nuvemdev","u":"https://www.linkedin.com/jobs/view/0000000102/","au":"https://jobs.lever.co/nuvemdev/abc-123?lever-source=linkedin","so":"LinkedIn + Himalayas","l":"Remote - Global","w":"remote","sa":{"currency":"USD","min":110000,"max":140000,"period":"year","text":"USD 110000-140000/year"},"sm":["USD",9167,11667],"p":"2026-11-26","tg":["Python","DevRel"],"r":"devrel","d":1,"rd":true,"v":"strong","s":"central","ai":"applied","e":"yes","y":"DevRel for the Python ecosystem, with talks and technical writing, which you already do.","cn":["Python technical advocacy","applied AI"],"rc":"apply_now","sc":100,"sb":"role +30|stack +15|ai +12|model +18|global +8|dossier +7|recent +4|fit +10=104","ok":1},{"id":"li-0000000108","t":"Principal Engineer","c":"WaitCo","k":"waitco","u":"https://www.linkedin.com/jobs/view/0000000108/","so":"LinkedIn","l":"Remote - Brazil","w":"remote","p":"2026-11-18","r":"staff","rd":true,"v":"strong","s":"central","ai":"applied","e":"yes","y":"Strong match; you asked to wait for an insider contact first.","cn":["Python at the center","applied AI"],"rc":"apply_now","sc":85,"sb":"role +28|stack +15|ai +12|model +18|recent +2|fit +10","ok":1,"ho":"On hold: talking to an insider first"},{"id":"hm-cargonet-92","t":"Staff Platform Engineer","c":"CargoNet","k":"cargonet","u":"https://himalayas.app/x/92","so":"Himalayas","l":"Remote - Brazil","w":"remote","p":"2026-12-05","r":"staff","s":"core","ai":"none","e":"yes","sc":71,"sb":"role +28|stack +15|model +18|domain logistics +6|recent +4","ok":0},{"id":"gh-exemploai-1002","t":"Forward Deployed Engineer","c":"ExemploAI","k":"exemploai","u":"https://boards.greenhouse.io/exemploai/jobs/1002","so":"Greenhouse","l":"Remote - Brazil","w":"remote","p":"2026-11-20","tg":["Python","LLM"],"r":"fde","d":1,"rd":true,"v":"weak","s":"central","ai":"applied","e":"yes","y":"FDE role with Python and applied AI. The posting asks for 3 years of LLMs in production.","g":["3+ years building LLM apps in production (you have 1 year(s))"],"rc":"adjust_then_apply","sc":68,"sb":"role +26|stack +15|ai +12|model +18|global +8|dossier +7|prefer +5|recent +2|fit -25","ok":0},{"id":"hm-exemplopay-31","t":"Staff Engineer, Ledger","c":"ExemploPay","k":"exemplopay","u":"https://himalayas.app/x/31","au":"https://careers.exemplopay.example/vaga?id=31","so":"Himalayas","l":"Brazil","w":"remote","p":"2026-11-12","tg":["Python","Payments"],"r":"staff","d":1,"rd":true,"v":"good","vb":"you","s":"accepted","ai":"none","e":"yes","y":"I know the ledger team; worth a conversation.","cn":["payments"],"rc":"skip","sc":68,"sb":"role +28|stack +10|model +18|dossier +7|domain payments +3|recent +2","ok":1},{"id":"gh-exemplopay-2001","t":"Staff Backend Engineer (Python)","c":"ExemploPay","k":"exemplopay","u":"https://boards.greenhouse.io/exemplopay/jobs/2001","so":"Greenhouse","l":"Belo Horizonte, MG","w":"hybrid","sa":{"currency":"BRL","min":35000,"max":42000,"period":"month","text":"BRL 35000-42000/month"},"sm":["BRL",35000,42000],"p":"2026-12-01","tg":["Python","Kafka","Payments"],"r":"staff","d":1,"rd":true,"v":"good","s":"central","ai":"none","e":"yes","y":"Python at the center and payments, with an office in Belo Horizonte. Kafka is listed as nice to have.","cn":["Python at the center","payments domain"],"g":["Kafka in production (nice to have)"],"rc":"apply_now","sc":67,"sb":"role +28|stack +15|model +10|dossier +7|domain payments +3|recent +4","ok":1},{"id":"gh-bigco-5001","t":"Forward Deployed Engineer","c":"BigCo","k":"bigco","u":"https://boards.greenhouse.io/bigco/jobs/5001","so":"Greenhouse","l":"São Paulo, SP","w":"hybrid","sa":{"currency":"BRL","min":48000,"max":55000,"period":"month","text":"BRL 48000-55000/month"},"sm":["BRL",48000,55000],"p":"2026-11-29","tg":["Python","LLM"],"r":"fde","rd":true,"v":"good","s":"accepted","ai":"applied","e":"yes","y":"FDE with applied AI at a company on your exception list. Worth it if the floor and talks conditions are met.","cn":["applied AI","talks are valued"],"g":["TypeScript on the customer's front end"],"rc":"adjust_then_apply","sc":67,"sb":"role +26|stack +10|ai +12|model +15|recent +4","ok":1,"co":"Hybrid outside Belo Horizonte only counts from BRL 45k and if the company supports external talks."},{"id":"li-0000000109","t":"Staff Software Engineer","c":"ProcCo","k":"procco","u":"https://www.linkedin.com/jobs/view/0000000109/","so":"LinkedIn","l":"Brazil","w":"remote","p":"2026-11-15","r":"staff","rd":true,"v":"good","s":"central","ai":"none","e":"yes","y":"You are already in process here.","cn":["Python at the center"],"sc":63,"sb":"role +28|stack +15|model +18|recent +2","ok":1,"hi":"In process: technical interview","st":"applied"},{"id":"hm-exemplopay-32","t":"Staff Engineer, Ledger (Contagem)","c":"ExemploPay","k":"exemplopay","u":"https://himalayas.app/x/32","au":"https://careers.exemplopay.example/vaga?id=32","so":"Himalayas","l":"Contagem, MG","w":"hybrid","p":"2026-12-04","tg":["Payments"],"r":"staff","d":1,"s":"similar","ai":"none","e":"yes","sc":62,"sb":"role +28|stack +10|model +10|dossier +7|domain payments +3|recent +4","ok":0},{"id":"hm-poolco-91","t":"Staff Python Engineer","c":"PoolCo","k":"poolco","u":"https://himalayas.app/x/91","so":"Himalayas","l":"LATAM","w":"remote","p":"2026-12-01","tg":["Python","talent-pool","via:Jobgether"],"r":"staff","s":"core","ai":"none","e":"yes","sc":58,"sb":"role +28|stack +15|model +18|global +8|recent +4|gig -15","ok":0,"gi":1,"vi":"Jobgether"},{"id":"li-0000000114","t":"Applied AI Engineer","c":"CargoNet","k":"cargonet","u":"https://www.linkedin.com/jobs/view/0000000114/","so":"LinkedIn","l":"Remote - Brazil","w":"remote","p":"2026-11-21","r":"fde","v":"unread","s":"none","ai":"core","e":"yes","ur":"challenge: verification page on the first request; no original posting found","sc":58,"sb":"role +26|ai +12|model +18|recent +2","ok":0},{"id":"li-0000000105","t":"Staff Engineer","c":"Strong Consult","k":"strong-consult","u":"https://www.linkedin.com/jobs/view/0000000105/","so":"LinkedIn","l":"Brazil","w":"remote","p":"2026-11-27","r":"staff","rd":true,"v":"good","s":"central","ai":"none","e":"yes","y":"Strong-brand consultancy, Python and staff scope.","cn":["Python at the center","staff scope"],"rc":"apply_now","sc":57,"sb":"role +28|stack +15|model +18|recent +4|consultancy strong -8","ok":1,"cs":1},{"id":"li-0000000106","t":"Staff Python Engineer","c":"GigCo","k":"gigco","u":"https://www.linkedin.com/jobs/view/0000000106/","so":"LinkedIn","l":"Remote","w":"remote","p":"2026-12-02","r":"staff","rd":true,"v":"good","s":"central","ai":"none","e":"yes","y":"Intermediary platform.","rc":"skip","sc":50,"sb":"role +28|stack +15|model +18|recent +4|gig -15","ok":0,"gi":1},{"id":"li-0000000112","t":"Tech Lead Python","c":"RotaLog","k":"rotalog","u":"https://www.linkedin.com/jobs/view/0000000112/","so":"LinkedIn","l":"Contagem, MG","w":"onsite","p":"2026-12-03","r":"tech_lead","d":1,"rd":true,"v":"good","s":"central","ai":"none","e":"yes","y":"Python tech lead in logistics, on-site in Contagem, inside your metro area.","cn":["Python at the center","logistics"],"br":"downgraded from strong to good because it is on-site","rc":"apply_now","sc":49,"sb":"role +14|stack +15|model +3|dossier +7|domain logistics +6|recent +4","ok":1},{"id":"gh-exemplopay-2002","t":"Senior Backend Engineer","c":"ExemploPay","k":"exemplopay","u":"https://boards.greenhouse.io/exemplopay/jobs/2002","so":"Greenhouse","l":"Belo Horizonte, MG","w":"hybrid","p":"2026-12-05","tg":["Python"],"r":"practice_senior","d":1,"rd":true,"v":"good","s":"central","ai":"none","e":"yes","y":"Senior Python job, good practice for the same company's interview loop.","cn":["Python at the center"],"rc":"practice","sc":42,"sb":"role +6|stack +15|model +10|dossier +7|recent +4","ok":1,"pr":1},{"id":"gh-lowpayco-4001","t":"Staff Software Engineer","c":"LowPayCo","k":"lowpayco","u":"https://boards.greenhouse.io/lowpayco/jobs/4001","so":"Greenhouse","l":"Remote - Brazil","w":"remote","sa":{"currency":"BRL","min":18000,"max":22000,"period":"month","text":"BRL 18000-22000/month"},"sm":["BRL",18000,22000],"p":"2026-11-25","tg":["Python"],"r":"staff","rd":true,"v":"good","s":"central","ai":"none","e":"yes","y":"Remote Python, but the posted range is below your floor.","rc":"skip","sc":35,"sb":"role +28|stack +15|model +18|recent +4|below -30","ok":0,"bl":1},{"id":"li-0000000113","t":"Staff Engineer","c":"RemoteUS Co","k":"remoteus","u":"https://www.linkedin.com/jobs/view/0000000113/","so":"LinkedIn","l":"Remote - United States","w":"remote","p":"2026-11-30","r":"staff","rd":true,"v":"good","s":"central","ai":"none","e":"no","y":"Hires in the US only.","g":["US work authorization"],"rc":"skip","sc":25,"sb":"role +28|stack +15|model +18|recent +4|eligible -40","ok":0},{"id":"hm-openroles-94","t":"Staff Engineer","c":"OpenRoles","k":"openroles","u":"https://himalayas.app/x/94","so":"Himalayas","l":"Remote - LATAM","w":"remote","p":"2026-11-19","r":"staff","s":"none","ai":"none","e":"yes","sc":21,"sb":"role +28|model +18|global +8|recent +2|unread_no_core_stack -35","ok":0,"ns":1},{"id":"li-0000000110","t":"Staff Engineer, Platform","c":"LatamTech","k":"latamtech","u":"https://www.linkedin.com/jobs/view/0000000110/","so":"LinkedIn","l":"Remote - LATAM","w":"remote","p":"2026-11-24","r":"staff","rd":true,"v":"good","s":"central","ai":"none","e":"yes","y":"Python and payments, but it requires fluent Spanish.","rc":"skip","sc":16,"sb":"role +28|stack +15|model +18|global +8|domain payments +3|recent +4|lang_block -60","ok":0,"lb":["es"]},{"id":"gh-spcorp-3001","t":"Staff Engineer","c":"SPCorp","k":"spcorp","u":"https://boards.greenhouse.io/spcorp/jobs/3001","so":"Greenhouse","l":"São Paulo, SP","w":"hybrid","p":"2026-11-30","tg":["Python","Go"],"r":"staff","rd":true,"v":"strong","s":"central","ai":"none","e":"yes","y":"Strong match on content, but it is hybrid in São Paulo.","cn":["Python at the center","staff scope"],"rc":"skip","sc":7,"sb":"role +28|stack +15|model +10|recent +4|fit +10|far -60","ok":0,"f":1,"st":"discarded","re":"hybrid in São Paulo, too far"},{"id":"li-0000000104","t":"Staff Engineer","c":"Consult A","k":"consult-a","u":"https://www.linkedin.com/jobs/view/0000000104/","so":"LinkedIn","l":"Remote - Brazil","w":"remote","p":"2026-11-27","r":"staff","rd":true,"v":"good","s":"central","ai":"none","e":"yes","y":"Remote Python, staffed at a client.","sc":5,"sb":"role +28|stack +15|model +18|recent +4|consultancy other -60","ok":0,"cs":2},{"id":"li-0000000103","t":"Developer Advocate (.NET)","c":"DotNetCo","k":"dotnetco","u":"https://www.linkedin.com/jobs/view/0000000103/","so":"LinkedIn","l":"Remote - Brazil","w":"remote","p":"2026-11-22","r":"devrel","rd":true,"v":"no","s":"no","ai":"none","e":"yes","y":"DevRel in a stack that is not yours.","rc":"skip","sc":0,"sb":"role +30|model +18|recent +4|fit -60=-8","ok":0}],"companies":[{"name":"ExemploPay","key":"exemplopay","site":"https://exemplopay.example","careers_url":"https://careers.exemplopay.example","ats":"greenhouse","hq":"Belo Horizonte, BR","size":"1000+","origin":"BR","segment":"Payments","what":"Acquiring and ledger for retail.","why_fit":"Python and payments, with an office in Belo Horizonte.","stack":["Python","Kafka"],"stack_presence":"strong","remote_policy":"Hybrid in Belo Horizonte, 2 days a week.","hiring_signal":"9 open jobs on 2026-12-01","red_flags":["Risk team restructuring in 2026-09 [check before citing]"],"confidence":"medium","n":4,"n_ok":3,"top":68},{"name":"RotaLog","key":"rotalog","origin":"BR","segment":"Logistics","what":"Fleet routing.","stack":["Python","Go"],"stack_presence":"some","confidence":"low","n":2,"n_ok":2,"top":100},{"name":"ExemploAI","key":"exemploai","site":"https://exemploai.example","careers_url":"https://exemploai.example/careers","ats":"greenhouse","hq":"Lisboa, PT","size":"200-500","origin":"global","segment":"Applied AI for logistics","what":"Agents and RAG for logistics operations.","why_fit":"Python at the center, applied AI and your domain.","stack":["Python","Go","AWS"],"stack_presence":"strong","ai":"Agents in production since 2025.","remote_policy":"Remote; hires in Latin America through an EOR.","hiring_signal":"14 open jobs on 2026-12-01","news":[{"date":"2026-11-10","title":"ExemploAI announces a Series B round [check before citing]","url":"https://news.example/exemploai-b"}],"engineering_brand":"Engineering blog and talks at Python conferences.","people":[{"name":"Pat Example","title":"VP of Engineering","why":"leads the area these jobs are in","url":"https://exemploai.example/team"}],"salary_signals":"USD ranges in the posting.","confidence":"high","sources":["https://exemploai.example/careers","https://news.example/exemploai-b"],"n":2,"n_ok":1,"top":100},{"name":"NuvemDev","key":"nuvemdev","origin":"global","segment":"Developer tools","what":"Deployment platform for Python apps.","stack":["Python"],"stack_presence":"strong","engineering_brand":"DevRel program with 6 people.","confidence":"medium","n":1,"n_ok":1,"top":100},{"name":"WaitCo","key":"waitco","stub":1,"n":1,"n_ok":1,"top":85},{"name":"BigCo","key":"bigco","stub":1,"n":1,"n_ok":1,"top":67},{"name":"ProcCo","key":"procco","stub":1,"n":1,"n_ok":1,"top":63},{"name":"Strong Consult","key":"strong-consult","stub":1,"n":1,"n_ok":1,"top":57},{"name":"CargoNet","key":"cargonet","stub":1,"n":2,"n_ok":0,"top":71},{"name":"PoolCo","key":"poolco","stub":1,"n":1,"n_ok":0,"top":58},{"name":"GigCo","key":"gigco","stub":1,"n":1,"n_ok":0,"top":50},{"name":"LowPayCo","key":"lowpayco","stub":1,"n":1,"n_ok":0,"top":35},{"name":"RemoteUS Co","key":"remoteus","stub":1,"n":0,"n_ok":0,"top":25},{"name":"OpenRoles","key":"openroles","stub":1,"n":1,"n_ok":0,"top":21},{"name":"LatamTech","key":"latamtech","stub":1,"n":1,"n_ok":0,"top":16},{"name":"SPCorp","key":"spcorp","stub":1,"n":1,"n_ok":0,"top":7},{"name":"Consult A","key":"consult-a","stub":1,"n":1,"n_ok":0,"top":5},{"name":"DotNetCo","key":"dotnetco","stub":1,"n":1,"n_ok":0,"top":0}],"method":"<h3>Where the postings came from<\/h3><div class=\"tblwrap\"><table><tr><th>Source<\/th><th>File<\/th><th>Collected<\/th><th>Jobs<\/th><\/tr><tr><td>greenhouse<\/td><td><code>greenhouse-20261201.json<\/code><\/td><td>2026-12-01<\/td><td>8<\/td><\/tr><tr><td>himalayas<\/td><td><code>himalayas-20261203.json<\/code><\/td><td>2026-12-03<\/td><td>8<\/td><\/tr><tr><td>linkedin<\/td><td><code>linkedin-20261202.json<\/code><\/td><td>2026-12-02<\/td><td>15<\/td><\/tr><\/table><\/div><p>Company career pages checked: 6 (5 with a matching job)<\/p><h3>Sources checked<\/h3><div class=\"tblwrap\"><table><tr><th>Source<\/th><th>Verdict<\/th><th>Note<\/th><\/tr><tr><td><a href=\"https://himalayas.app/jobs\" target=\"_blank\" rel=\"noopener\">Himalayas<\/a><\/td><td>worth<\/td><td>country filter works<\/td><\/tr><tr><td><a href=\"https://board.example/jobs\" target=\"_blank\" rel=\"noopener\">Exemplo Board<\/a><\/td><td>blocked<\/td><td>bot challenge<\/td><\/tr><tr><td><a href=\"https://www.linkedin.com/jobs/search/\" target=\"_blank\" rel=\"noopener\">LinkedIn guest search<\/a><\/td><td>worth<\/td><td>public guest API; no external apply link<\/td><\/tr><\/table><\/div><h3>Not covered<\/h3><ul><li>ExemploCargo: careers page has no public ATS<\/li><li>Exemplo Board (challenge page)<\/li><\/ul><h3>Company research coverage<\/h3><p>Web searches used: 3<\/p><h4>Waiting for your logged-in browser<\/h4><ul><li><b>RotaLog<\/b> · <a href=\"https://reviews.example/rotalog\" target=\"_blank\" rel=\"noopener\">https://reviews.example/rotalog<\/a> — 403 Security check<\/li><\/ul><h4>Shallow dossiers (to redo)<\/h4><p>RotaLog<\/p><h4>Not covered<\/h4><ul><li>RotaLog: newsroom 404, no news found<\/li><\/ul><h3>From collection to the radar<\/h3><div class=\"tblwrap\"><table><tr><td>31<\/td><td>postings collected<\/td><\/tr><tr><td>0<\/td><td>without title, company or URL<\/td><\/tr><tr><td>1<\/td><td>marked closed by the source<\/td><\/tr><tr><td>2<\/td><td>merged as duplicates<\/td><\/tr><tr><td>1<\/td><td>dropped by you (overrides)<\/td><\/tr><tr><td>1<\/td><td>outside your target titles<\/td><\/tr><tr><td>1<\/td><td>companies on your avoid list<\/td><\/tr><tr><td>1<\/td><td>closed when the analyst opened them<\/td><\/tr><tr><td>24<\/td><td>in the radar<\/td><\/tr><tr><td>23<\/td><td>accept where you live<\/td><\/tr><tr><td>19<\/td><td>read against the CV<\/td><\/tr><tr><td>5<\/td><td>not read yet or posting did not open<\/td><\/tr><tr><td>11<\/td><td>match and pass every rule<\/td><\/tr><\/table><\/div><h3>How each posting was read<\/h3><p>An analyst read the whole posting against the CV and the rubric (rubric.md) and gave a verdict. Connects and gaps come only from what the posting says. Your own verdicts (overrides) win.<\/p><ul><li><b>strong match<\/b>: two or more connections and no mandatory requirement missing<\/li><li><b>match<\/b>: one strong connection; gaps you can work around<\/li><li><b>weak match<\/b>: tangential, or one mandatory requirement missing<\/li><li><b>no match<\/b>: no connection, or the center of the job is outside what you do<\/li><li><b>posting not opened<\/b>: the posting did not open (login, challenge, 404)<\/li><\/ul><h4>Connections that count<\/h4><ul><li>Python is the center of the work<\/li><li>deep domain: logistics<\/li><li>applied AI (agents, RAG, tool protocols)<\/li><li>public technical content on a topic the candidate masters<\/li><li>staff scope: cross-team architecture<\/li><\/ul><h3>How the score is computed (0-100)<\/h3><div class=\"tblwrap\"><table><tr><th>Component<\/th><th>Rule<\/th><th>Points<\/th><\/tr><tr><td><code>role<\/code><\/td><td>family weight from your profile (no family: role_unmatched)<\/td><td>staff 28, devrel 30, fde 26, tech_lead 14, practice_senior 6; role_unmatched 6<\/td><\/tr><tr><td><code>stack<\/code><\/td><td>read: central / accepted / no · unread guess: core / similar / adjacent / none<\/td><td>central 15 / accepted 10 / no 0 / core 15 / similar 10 / adjacent 8 / none 0<\/td><\/tr><tr><td><code>ai<\/code><\/td><td>read: a kind you accept · unread guess: core / some<\/td><td>12 · 12 / 7<\/td><\/tr><tr><td><code>model<\/code><\/td><td>remote / hybrid / unknown / on-site (a work-model exception uses its own points)<\/td><td>remote 18 / hybrid 10 / unknown 9 / onsite 3; hybrid = 15<\/td><\/tr><tr><td><code>global<\/code><\/td><td>global company<\/td><td>+8<\/td><\/tr><tr><td><code>dossier<\/code><\/td><td>company has a dossier<\/td><td>+7<\/td><\/tr><tr><td><code>prefer<\/code><\/td><td>on your prefer list<\/td><td>+5<\/td><\/tr><tr><td><code>domain<\/code><\/td><td>your domains (deep / other levels)<\/td><td>deep +6 / other +3<\/td><\/tr><tr><td><code>recent<\/code><\/td><td>posted recently (from the build date)<\/td><td>≤14d +4 / ≤30d +2<\/td><\/tr><tr><td><code>eligible<\/code><\/td><td>yes / likely / unclear / no<\/td><td>yes 0 / likely -4 / unclear -10 / no -40<\/td><\/tr><tr><td><code>gig<\/code><\/td><td>gig or talent-pool platform<\/td><td>-15<\/td><\/tr><tr><td><code>consultancy<\/code><\/td><td>strong brand / other<\/td><td>-8 / -60<\/td><\/tr><tr><td><code>below<\/code><\/td><td>posted range tops below your floor<\/td><td>-30<\/td><\/tr><tr><td><code>lang_block<\/code><\/td><td>requires a language you do not speak<\/td><td>-60<\/td><\/tr><tr><td><code>unread_no_core_stack<\/code><\/td><td>not read yet and no core stack in the text (provisional)<\/td><td>-35<\/td><\/tr><tr><td><code>fit<\/code><\/td><td>strong / strong with gaps / good / weak / no / unread<\/td><td>strong +10 / strong_with_gaps +4 / good +0 / weak -25 / no -60 / unread +0<\/td><\/tr><tr><td><code>far<\/code><\/td><td>hybrid or on-site outside your metro<\/td><td>-60<\/td><\/tr><tr><td><code>level_low<\/code><\/td><td>level below target<\/td><td>-40<\/td><\/tr><\/table><\/div><h3>Hard rules: a job that breaks one is never marked as a match<\/h3><ul><li>does not accept where you live<\/li><li>posted range tops below your floor<\/li><li>hybrid or on-site outside your metro area (unless a work-model exception matches)<\/li><li>requires a language you marked as none<\/li><li>level below your target (except families in level_exceptions)<\/li><li>gig or talent-pool platform<\/li><li>consultancy without a strong brand<\/li><li>Removed before scoring: closed when opened, titles outside your target, companies on your avoid list, ids you dropped<\/li><\/ul><h3>What the data does not guarantee<\/h3><ul><li>0 jobs with unknown work model<\/li><li>18 jobs without a posted salary<\/li><li>5 jobs not read against the CV<\/li><li>1 verdicts where the analyst applied something stricter than the rubric (see the job)<\/li><li>0 jobs whose eligibility is unclear<\/li><\/ul><p>Scores are relative: they rank, they do not promise an interview. Facts about a company come from pages read on the collection date; check before quoting them.<\/p>"};
+/* jobs ship with short keys to keep the file small; D.jk maps them back (short -> field name) */
+if(D.jk)D.jobs=D.jobs.map(o=>{const j={};for(const k in o)j[D.jk[k]||k]=o[k];return j});
+const LG=D.meta.language==="pt-BR"?"pt-BR":"en";
+const TX={
+"en":{title:"Job radar",tabs:{jobs:"Jobs",companies:"Companies",method:"Method",profile:"Profile"},skip:"Skip to content",
+ sub:"Postings read against the CV and ranked by your rules. Decide here; export your decisions for the next build.",
+ stamp:(m)=>`generated ${m.generated.slice(0,16).replace("T"," ")} · reference date ${m.today}`,
+ counts:(c)=>`${c.final} jobs · ${c.read} read · ${c.ok} match · ${c.companies} dossiers`,
+ f_family:"Family",f_wm:"Work model",f_verdict:"Reading",f_only:"Only",f_search:"Search",f_sort:"Sort",f_status:"Status",c_origin:"Origin",
+ search_ph:"title, company, stack, city…",csearch_ph:"company, segment, person…",
+ sort:{score:"Score",date:"Most recent",company:"Company"},csort:{jobs:"Matching jobs",name:"Name"},
+ st_filter:{hide:"Hide discarded",all:"All",active:"In my pipeline",none:"No status yet"},
+ only:{ok:"Match and pass my rules",elig:"Accept where I live",fresh:"New (14 days)",sal:"With salary",doss:"With dossier",clean:"No consultancy or intermediary",unread:"Not read yet"},
+ conly:{doss:"With dossier",jobs:"With jobs",ok:"With matching jobs"},corigin:{local:"Local",global:"Global"},
+ stat:{all:"eligible jobs",ok:"match and pass your rules",strong:"strong match",remote:"remote",pipe:"in your pipeline"},
+ clear:"Clear the filters",filter_by:"Filter by: ",
+ count:(a,b)=>`${a} of ${b}`,more:(n)=>`Show ${n} more`,empty:"No job with these filters. Turn one of the filters off.",cempty:"No company with these filters.",
+ verdict:{strong:"Strong match",good:"Match",weak:"Weak match",no:"No match",unread:"Posting did not open",none:"Not read yet"},
+ rec:{apply_now:"Apply now",adjust_then_apply:"Adjust, then apply",skip:"Skip",practice:"Practice"},
+ wm:{remote:"Remote",hybrid:"Hybrid",onsite:"On-site",unknown:"Work model unknown"},
+ stack:{central:"{s} central",accepted:"{s} accepted",no:"Other main stack",core:"{s} (keywords)",similar:"{s} mentioned",adjacent:"Similar stack"},
+ ai:{applied:"Applied AI",ml_platform:"ML platform",models:"Models / research",data:"Data",core:"AI (keywords)",some:"AI mentioned"},
+ elig:{likely:"Likely eligible",unclear:"Eligibility unclear",no:"Not eligible where you live"},
+ flag:{below:"below your floor",far:"outside your metro area",lang:"requires {l}",level_low:"level below target",nostack:"no core stack in the text (provisional)",gig:"intermediary / talent pool",cons1:"consultancy (strong brand)",cons2:"consultancy",practice:"practice",via:"via {v}",you:"your verdict"},
+ connects:"Connects",gaps:"Gaps",beyond:"Analyst went beyond the rubric: ",unread_reason:"Not opened: ",
+ sb:"How the score was computed",sbparts:{role:"role",stack:"stack",ai:"AI",model:"work model",global:"global company",dossier:"dossier",prefer:"preferred company",domain:"domain",recent:"recent",eligible:"eligibility",gig:"intermediary",consultancy:"consultancy",below:"below floor",lang_block:"language",unread_no_core_stack:"no core stack (unread)",fit:"reading",far:"far",level_low:"level"},
+ apply:"Apply",posting:"Posting",dossier:"Dossier",source:"source: ",status_lbl:"Status",note_ph:"your note",reason_ph:"why (helps tune the rules)",
+ status:{"":"— status —",saved:"Saved",applied:"Applied",interviewing:"Interviewing",offer:"Offer",rejected:"Rejected",discarded:"Discarded"},
+ days:(d)=>d<=0?"today":d+"d",co_jobs:(n)=>`${n} job${n>1?"s":""}`,co_ok:(n)=>`${n} match`,shallow:"shallow research",nodoss:"no dossier yet",
+ sec:{what:"What they do",why_fit:"Why it fits you",ai:"AI",remote_policy:"Remote and where they hire",hiring_signal:"Hiring signal",stack:"Stack",engineering_brand:"Engineering brand",salary_signals:"Salary signals",red_flags:"Red flags",people:"Who to look for",news:"News",sources:"Sources"},
+ presence:{strong:"stack: strong",some:"stack: some",weak:"stack: weak",none:"stack: none",unknown:"stack: unknown"},
+ see_jobs:(n)=>`See the ${n} job${n>1?"s":""} in the radar`,careers:"Careers page",site:"Site",only_one:"Showing only",all_cos:"See all companies",jobs_here:"Jobs at this company",
+ cofilter:"Company: ",chk:"check before citing",
+ export:"Export decisions",import:"Import",theme:{auto:"Theme: auto",light:"Theme: light",dark:"Theme: dark"},
+ exp_h:"Your decisions (overrides.json shape)",exp_p:"Give this JSON to the agent: it merges status, notes and reasons into overrides.json and rebuilds. Your decisions stay in this browser too.",
+ imp_h:"Import decisions",imp_p:"Paste a JSON with status / notes / reasons (the export format), or pick a file.",
+ copy:"Copy",copied:"Copied",download:"Download (for local files)",close:"Close",apply_imp:"Import",imp_ok:(n)=>`Imported ${n} decisions.`,imp_bad:"This is not valid JSON in the overrides shape.",
+ foot:"Status and notes are saved only in this browser (per profile alias) until you export them. Scores rank; they do not promise an interview.",
+ p:{who:"Profile",mode:"Mode",as_of:"Profile date",signed:"Approved by the candidate",fam:"Target families",fam_cols:["Family","Titles","Weight","Purpose"],level:"Target level",exc:"Families that pass any level",loc:"Location",metro:"Metro area (hybrid / on-site only here)",wm:"Work model points",floors:"Floors (monthly unless noted)",regimes:"Regimes accepted",regions:"Hiring regions accepted",stack:"Stack",core:"core",adjacent:"adjacent",not_primary:"not as main stack",ai:"AI kinds accepted",domains:"Domains",langs:"Languages",conn:"Connections that count",dnh:"Does not have",prefer:"Preferred companies",hold:"On hold",req_core:"needs core stack",purpose:{target:"target",practice:"practice"}}},
+"pt-BR":{title:"Radar de vagas",tabs:{jobs:"Vagas",companies:"Empresas",method:"Método",profile:"Perfil"},skip:"Pular para o conteúdo",
+ sub:"Anúncios lidos contra o CV e ordenados pelas suas regras. Decida aqui; exporte as suas decisões para o próximo build.",
+ stamp:(m)=>`gerado em ${m.generated.slice(0,16).replace("T"," ")} · data de referência ${m.today}`,
+ counts:(c)=>`${c.final} vagas · ${c.read} lidas · ${c.ok} casam · ${c.companies} dossiês`,
+ f_family:"Família",f_wm:"Modelo",f_verdict:"Leitura",f_only:"Só",f_search:"Busca",f_sort:"Ordem",f_status:"Status",c_origin:"Origem",
+ search_ph:"título, empresa, stack, cidade…",csearch_ph:"empresa, segmento, pessoa…",
+ sort:{score:"Pontuação",date:"Mais recentes",company:"Empresa"},csort:{jobs:"Vagas que casam",name:"Nome"},
+ st_filter:{hide:"Ocultar descartadas",all:"Todos",active:"No meu funil",none:"Sem status"},
+ only:{ok:"Casam e passam nas regras",elig:"Aceitam onde moro",fresh:"Novas (14 dias)",sal:"Com salário",doss:"Com dossiê",clean:"Sem consultoria nem intermediário",unread:"Ainda não lidas"},
+ conly:{doss:"Com dossiê",jobs:"Com vagas",ok:"Com vagas que casam"},corigin:{local:"Nacional",global:"Global"},
+ stat:{all:"vagas que aceitam onde você mora",ok:"casam e passam nas suas regras",strong:"casam forte",remote:"remotas",pipe:"no seu funil"},
+ clear:"Limpar os filtros",filter_by:"Filtrar por: ",
+ count:(a,b)=>`${a} de ${b}`,more:(n)=>`Mostrar mais ${n}`,empty:"Nenhuma vaga com esses filtros. Desligue um dos filtros.",cempty:"Nenhuma empresa com esses filtros.",
+ verdict:{strong:"Casa forte",good:"Casa",weak:"Casa pouco",no:"Não casa",unread:"Anúncio não abriu",none:"Ainda não lida"},
+ rec:{apply_now:"Aplicar já",adjust_then_apply:"Ajustar e aplicar",skip:"Pular",practice:"Treino"},
+ wm:{remote:"Remoto",hybrid:"Híbrido",onsite:"Presencial",unknown:"Modelo não informado"},
+ stack:{central:"{s} central",accepted:"{s} aceita",no:"Outra stack principal",core:"{s} (palavra-chave)",similar:"{s} citado",adjacent:"Stack similar"},
+ ai:{applied:"IA aplicada",ml_platform:"Plataforma de ML",models:"Modelos / pesquisa",data:"Dados",core:"IA (palavra-chave)",some:"IA citada"},
+ elig:{likely:"Provável que aceite",unclear:"Elegibilidade a confirmar",no:"Não aceita onde você mora"},
+ flag:{below:"abaixo do piso",far:"fora da sua região",lang:"pede {l}",level_low:"nível abaixo do alvo",nostack:"sem a sua stack no texto (provisório)",gig:"intermediário / banco de talentos",cons1:"consultoria (marca forte)",cons2:"consultoria",practice:"treino",via:"via {v}",you:"veredito seu"},
+ connects:"Conecta",gaps:"Falta",beyond:"O analista foi além da régua: ",unread_reason:"Não abriu: ",
+ sb:"Como a nota foi calculada",sbparts:{role:"papel",stack:"stack",ai:"IA",model:"modelo",global:"empresa global",dossier:"dossiê",prefer:"empresa preferida",domain:"domínio",recent:"recente",eligible:"elegibilidade",gig:"intermediário",consultancy:"consultoria",below:"abaixo do piso",lang_block:"idioma",unread_no_core_stack:"sem stack (não lida)",fit:"leitura",far:"longe",level_low:"nível"},
+ apply:"Candidatar",posting:"Anúncio",dossier:"Dossiê",source:"fonte: ",status_lbl:"Status",note_ph:"sua nota",reason_ph:"por quê (ajuda a calibrar as regras)",
+ status:{"":"— status —",saved:"Salva",applied:"Aplicada",interviewing:"Em entrevistas",offer:"Oferta",rejected:"Recusada",discarded:"Descartada"},
+ days:(d)=>d<=0?"hoje":d+"d",co_jobs:(n)=>`${n} vaga${n>1?"s":""}`,co_ok:(n)=>`${n} casa${n>1?"m":""}`,shallow:"pesquisa rasa",nodoss:"sem dossiê ainda",
+ sec:{what:"O que faz",why_fit:"Por que casa com você",ai:"IA",remote_policy:"Remoto e onde contrata",hiring_signal:"Sinal de contratação",stack:"Stack",engineering_brand:"Marca de engenharia",salary_signals:"Sinais de salário",red_flags:"Alertas",people:"Quem procurar",news:"Notícias",sources:"Fontes"},
+ presence:{strong:"stack: forte",some:"stack: alguma",weak:"stack: pouca",none:"stack: nenhuma",unknown:"stack: não confirmada"},
+ see_jobs:(n)=>`Ver as ${n} vaga${n>1?"s":""} no radar`,careers:"Página de carreiras",site:"Site",only_one:"Mostrando só",all_cos:"Ver todas as empresas",jobs_here:"Vagas nesta empresa",
+ cofilter:"Empresa: ",chk:"conferir antes de citar",
+ export:"Exportar decisões",import:"Importar",theme:{auto:"Tema: automático",light:"Tema: claro",dark:"Tema: escuro"},
+ exp_h:"Suas decisões (formato do overrides.json)",exp_p:"Entregue este JSON ao agente: ele junta status, notas e motivos no overrides.json e refaz o radar. As decisões também ficam neste navegador.",
+ imp_h:"Importar decisões",imp_p:"Cole um JSON com status / notes / reasons (o formato da exportação) ou escolha um arquivo.",
+ copy:"Copiar",copied:"Copiado",download:"Baixar (para arquivo local)",close:"Fechar",apply_imp:"Importar",imp_ok:(n)=>`${n} decisões importadas.`,imp_bad:"Isto não é um JSON válido no formato do overrides.",
+ foot:"Status e notas ficam só neste navegador (por apelido do perfil) até você exportar. A nota ordena; não promete entrevista.",
+ p:{who:"Perfil",mode:"Modo",as_of:"Data do perfil",signed:"Aprovado pelo candidato",fam:"Famílias-alvo",fam_cols:["Família","Títulos","Peso","Propósito"],level:"Nível-alvo",exc:"Famílias que passam em qualquer nível",loc:"Localização",metro:"Região metropolitana (híbrido / presencial só aqui)",wm:"Pontos por modelo",floors:"Pisos (mensais, salvo indicação)",regimes:"Regimes aceitos",regions:"Regiões de contratação aceitas",stack:"Stack",core:"núcleo",adjacent:"similar",not_primary:"não como principal",ai:"Tipos de IA aceitos",domains:"Domínios",langs:"Idiomas",conn:"Conexões que contam",dnh:"Não tem",prefer:"Empresas preferidas",hold:"Em espera",req_core:"exige a stack",purpose:{target:"alvo",practice:"treino"}}}};
+const L=TX[LG];
+const LANGN={es:{en:"Spanish","pt-BR":"espanhol"},en:{en:"English","pt-BR":"inglês"},pt:{en:"Portuguese","pt-BR":"português"},fr:{en:"French","pt-BR":"francês"},de:{en:"German","pt-BR":"alemão"},it:{en:"Italian","pt-BR":"italiano"},nl:{en:"Dutch","pt-BR":"holandês"},pl:{en:"Polish","pt-BR":"polonês"},ja:{en:"Japanese","pt-BR":"japonês"},zh:{en:"Chinese","pt-BR":"chinês"},ko:{en:"Korean","pt-BR":"coreano"}};
+const STATUSES=["saved","applied","interviewing","offer","rejected","discarded"],ACTIVE=new Set(["saved","applied","interviewing","offer"]);
+const PS=D.profile_summary||{},FAM=Object.fromEntries((PS.families||[]).map(f=>[f.id,f]));
+const CORE=((PS.stack||{}).core||[]).join("/")||"stack";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url=u=>/^https?:\/\//i.test(u||"")?esc(u):"";
+const link=(u,t)=>url(u)?`<a href="${url(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
+const chk=s=>esc(s).replace(/\[(check before citing|conferir antes de citar)\]/gi,()=>`<span class="chk">${L.chk}</span>`);
+const TODAY=new Date((D.meta.today||new Date().toISOString().slice(0,10))+"T00:00:00");
+const ageOf=d=>d?Math.round((TODAY-new Date(d.slice(0,10)+"T00:00:00"))/864e5):null;
+const fmtd=d=>{const p=d.slice(0,10).split("-");return p[2]+"/"+p[1]};
+const CO=Object.fromEntries(D.companies.map(c=>[c.key,c]));
+document.documentElement.lang=LG;document.title=L.title+(D.meta.alias?" — "+D.meta.alias:"");
+
+/* ---------- browser state: status / notes / reasons per profile alias ---------- */
+const KEY="job-radar:"+(D.meta.alias||"default");
+let ST={status:{},notes:{},reasons:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&typeof x==="object")ST={status:x.status||{},notes:x.notes||{},reasons:x.reasons||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const ids=j=>[j.id].concat(j.alt_ids||[]);
+function local(kind,j){for(const i of ids(j))if(Object.prototype.hasOwnProperty.call(ST[kind],i))return ST[kind][i];return undefined}
+const stOf=j=>{const v=local("status",j);return v!==undefined?v:(j.status||"")};
+const noteOf=j=>{const v=local("notes",j);return v!==undefined?v:(j.note||"")};
+const reasonOf=j=>{const v=local("reasons",j);return v!==undefined?v:(j.reason||"")};
+function setLocal(kind,j,v){for(const i of j.alt_ids||[])delete ST[kind][i];ST[kind][j.id]=v;save()}
+
+/* ---------- theme ---------- */
+const TK="job-radar:theme";let theme="auto";try{theme=localStorage.getItem(TK)||"auto"}catch(e){}
+function applyTheme(){if(theme==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",theme);$("#b-theme").textContent=L.theme[theme]}
+$("#b-theme").onclick=()=>{theme={auto:"light",light:"dark",dark:"auto"}[theme];try{localStorage.setItem(TK,theme)}catch(e){}applyTheme()};
+
+/* ---------- static labels ---------- */
+$("#h1").textContent=L.title+(D.meta.alias?" · "+D.meta.alias:"");
+$("#sub").textContent=L.sub;$("#skip").textContent=L.skip;
+$("#stamp").innerHTML=esc(L.stamp(D.meta))+"<br>"+esc(L.counts(D.meta.counts||{}));
+$("#foot").textContent=L.foot;$("#b-export").textContent=L.export;$("#b-import").textContent=L.import;
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=L[e.dataset.t]);
+$("#q").placeholder=L.search_ph;$("#cq").placeholder=L.csearch_ph;
+const opt=(m,sel)=>Object.entries(m).map(([k,v])=>`<option value="${k}"${k===sel?" selected":""}>${esc(v)}</option>`).join("");
+$("#sort").innerHTML=opt(L.sort,"score");$("#csort").innerHTML=opt(L.csort,"jobs");
+$("#fst").innerHTML=opt(L.st_filter,"hide")+STATUSES.map(s=>`<option value="${s}">${esc(L.status[s])}</option>`).join("");
+const VIEWS=["jobs","companies","method","profile"];
+$("#tabs").innerHTML=VIEWS.map(v=>`<a href="#${v}" data-v="${v}">${esc(L.tabs[v])}<span id="n-${v}"></span></a>`).join("");
+
+function chips(el,map,set,cb){Object.entries(map).forEach(([k,v])=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=v;b._set=set;b._k=k;b.setAttribute("aria-pressed",String(set.has(k)));b.onclick=()=>{set.has(k)?set.delete(k):set.add(k);b.setAttribute("aria-pressed",String(set.has(k)));cb()};el.appendChild(b)})}
+const syncChips=sel=>document.querySelectorAll(sel+" .chip").forEach(b=>b.setAttribute("aria-pressed",String(b._set.has(b._k))));
+
+/* ---------- jobs ---------- */
+const S={fam:new Set(),wm:new Set(),verdict:new Set(),only:new Set(["ok","elig"]),q:"",sort:"score",st:"hide",co:"",limit:60};
+const famMap=Object.fromEntries((PS.families||[]).map(f=>[f.id,f.label||f.id]));
+if(D.jobs.some(j=>!FAM[j.role]))famMap.other=LG==="pt-BR"?"Outras":"Other";
+chips($("#f-fam"),famMap,S.fam,rj);chips($("#f-wm"),L.wm,S.wm,rj);
+chips($("#f-verdict"),L.verdict,S.verdict,rj);chips($("#f-only"),L.only,S.only,rj);
+function rj(){S.limit=60;jobStats();renderJobs()}
+const isOk=j=>j.ok||ACTIVE.has(stOf(j));   /* the "match" filter keeps whatever you put in your pipeline */
+function jobStats(){
+ const el=D.jobs.filter(j=>j.eligible!=="no"),n=f=>el.filter(f).length;
+ const fams=(PS.families||[]).slice().sort((a,b)=>b.weight-a.weight).slice(0,3);
+ const pressedAll=!S.fam.size&&!S.wm.size&&!S.verdict.size&&!S.q&&!S.co&&S.only.size===1&&S.only.has("elig");
+ const items=[["","all","",el.length,L.stat.all,pressedAll],["good","only","ok",n(j=>j.ok),L.stat.ok,S.only.has("ok")],
+  ["good","verdict","strong",n(j=>j.verdict==="strong"),L.stat.strong,S.verdict.has("strong")]]
+  .concat(fams.map((f,i)=>[i===0?"hi":"p","fam",f.id,n(j=>j.role===f.id),f.label||f.id,S.fam.has(f.id)]))
+  .concat([["","wm","remote",n(j=>j.work_model==="remote"),L.stat.remote,S.wm.has("remote")],["","st","active",D.jobs.filter(j=>ACTIVE.has(stOf(j))).length,L.stat.pipe,S.st==="active"]]);
+ $("#stats").innerHTML=items.map(([c,g,k,v,l,p])=>`<button type="button" class="stat ${c}" data-g="${g}" data-k="${esc(k)}" aria-pressed="${p}" title="${esc(g==="all"?L.clear:L.filter_by+l)}"><b>${v}</b><span>${esc(l)}</span></button>`).join("");
+ $("#n-jobs").textContent=el.length;
+}
+$("#stats").addEventListener("click",e=>{const b=e.target.closest("button.stat");if(!b)return;const g=b.dataset.g,k=b.dataset.k;
+ if(g==="all"){S.fam.clear();S.wm.clear();S.verdict.clear();S.only.clear();S.only.add("elig");S.q="";S.co="";$("#q").value="";S.st="hide";$("#fst").value="hide"}
+ else if(g==="st"){S.st=S.st==="active"?"hide":"active";$("#fst").value=S.st}
+ else S[g].has(k)?S[g].delete(k):S[g].add(k);
+ syncChips("#jfilters");rj()});
+function jobMatch(j){const x=S.only,q=S.q.toLowerCase(),s=stOf(j);
+ if(S.co&&j.company_key!==S.co)return false;
+ if(S.fam.size&&!S.fam.has(FAM[j.role]?j.role:"other"))return false;
+ if(S.wm.size&&!S.wm.has(j.work_model))return false;
+ if(S.verdict.size&&!S.verdict.has(j.verdict||"none"))return false;
+ if(x.has("ok")&&!isOk(j))return false;
+ if(x.has("elig")&&j.eligible==="no")return false;
+ if(x.has("fresh")&&!(j.posted&&ageOf(j.posted)<=14))return false;
+ if(x.has("sal")&&!j.salary_month&&!(j.salary&&j.salary.text))return false;
+ if(x.has("doss")&&!j.dossier)return false;
+ if(x.has("clean")&&(j.gig||j.consultancy))return false;
+ if(x.has("unread")&&j.read)return false;
+ if(S.st==="hide"){if(s==="discarded")return false}else if(S.st==="active"){if(!ACTIVE.has(s))return false}
+ else if(S.st==="none"){if(s)return false}else if(S.st&&S.st!=="all"&&s!==S.st)return false;
+ if(q&&![j.title,j.company,(j.tags||[]).join(" "),j.location,j.why,(j.connects||[]).join(" "),j.hist,j.hold,noteOf(j)].join(" ").toLowerCase().includes(q))return false;
+ return true}
+const money=v=>v>=1000?(Math.round(v/100)/10+"k").replace(".0k","k"):String(v);
+function salTxt(j){if(j.salary_month){const[c,lo,hi]=j.salary_month;return `${c} ${lo===hi?money(hi):money(lo)+"–"+money(hi)}/${LG==="pt-BR"?"mês":"mo"}`}return j.salary&&j.salary.text?j.salary.text:""}
+/* breakdown: radar data ships the compact `sb` ("role +28|domain logistics +6|...", "=104" only when clamped; the
+   value of role/stack/ai/model/eligible/fit comes from the job's own field). jobs-final.json style
+   `score_breakdown` ("role staff +28 · b −N = total") is still understood */
+const SBF={role:"role",stack:"stack",ai:"ai",model:"work_model",eligible:"eligible",fit:"verdict"};
+function sbParse(j){const cmp=j.sb!==undefined,s=String(cmp?j.sb:(j.score_breakdown||""));let txt=s,tot="";
+ if(cmp){const i=s.lastIndexOf("=");if(i>=0){txt=s.slice(0,i);tot=s.slice(i+1)+" → "+j.score}else tot=String(j.score)}
+ else{const i=s.lastIndexOf(" = ");if(i>=0){txt=s.slice(0,i);tot=s.slice(i+3)}}
+ return {parts:txt.split(cmp?"|":" · ").filter(Boolean).map(p=>{if(cmp){const k=p.split(" ")[0];if(SBF[k]&&p.split(" ").length===2)p=k+" "+(j[SBF[k]]||"?")+" "+p.split(" ")[1]}return p}).map(p=>{const m=p.match(/^(\S+)(?: (.+?))? ([+−-]\d+)$/);return m?{k:m[1],v:m[2]||"",p:m[3].replace("−","-")}:{k:p,v:"",p:""}}),total:tot}}
+function sbLabel(x){let v=x.v;if(x.k==="role")v=(FAM[v]||{}).label||v;else if(x.k==="fit")v=L.verdict[v]||v;else if(x.k==="model")v=L.wm[v]||v;else if(x.k==="stack")v=(L.stack[v]||v).replace("{s}",CORE);else if(x.k==="ai")v=L.ai[v]||v;else if(x.k==="eligible")v=v;
+ return (L.sbparts[x.k]||x.k)+(v?" ("+v+")":"")}
+function sbText(j){const b=sbParse(j);return b.parts.map(x=>sbLabel(x)+" "+x.p).join(" · ")+(b.total?" = "+b.total:"")}
+function rowHTML(j){
+ const s=stOf(j),c=CO[j.company_key],age=j.posted?ageOf(j.posted):null,sc=j.score>=75?"s-a":j.score>=55?"s-b":"s-c";
+ const v=j.verdict||"none",fam=FAM[j.role],b=sbParse(j);
+ const pills=[`<span class="pill v-${v}">${esc(L.verdict[v])}</span>`,`<span class="pill ${fam?"pf":"pn"}">${esc(fam?fam.label:famMap.other||j.role)}</span>`];
+ if(j.recommendation)pills.push(`<span class="pill pb">${esc(L.rec[j.recommendation]||j.recommendation)}</span>`);
+ if(j.practice)pills.push(`<span class="pill pp">${esc(L.flag.practice)}</span>`);
+ const st=j.stack&&L.stack[j.stack];if(st)pills.push(`<span class="bd ${j.stack==="no"?"x":j.stack==="central"||j.stack==="core"?"ok":"w"}">${esc(st.replace("{s}",CORE))}</span>`);
+ if(j.ai&&L.ai[j.ai])pills.push(`<span class="bd ${["applied","core","some"].includes(j.ai)?"i":"w"}">${esc(L.ai[j.ai])}</span>`);
+ if(j.eligible&&L.elig[j.eligible])pills.push(`<span class="bd ${j.eligible==="no"?"x":"w"}">${esc(L.elig[j.eligible])}</span>`);
+ if(j.gig)pills.push(`<span class="bd w">${esc(L.flag.gig)}</span>`);if(j.consultancy)pills.push(`<span class="bd ${j.consultancy===2?"x":"w"}">${esc(L.flag["cons"+j.consultancy])}</span>`);
+ if(j.verdict_by)pills.push(`<span class="bd i">${esc(L.flag.you)}</span>`);
+ const sal=salTxt(j);
+ const meta=[`<span>${esc(j.location||"")}${j.location?" · ":""}${esc(L.wm[j.work_model]||j.work_model)}</span>`];
+ if(j.posted)meta.push(`<span title="${esc(j.posted)}">${fmtd(j.posted)} · ${L.days(age)}</span>`);
+ if(sal)meta.push(`<span><b>${esc(sal)}</b></span>`);
+ if(j.below)meta.push(`<span class="bd x">${esc(L.flag.below)}</span>`);if(j.far)meta.push(`<span class="bd x">${esc(L.flag.far)}</span>`);
+ if(j.lang_block)meta.push(`<span class="bd x">${esc(L.flag.lang.replace("{l}",j.lang_block.map(c=>(LANGN[c]||{})[LG]||c).join(", ")))}</span>`);
+ if(j.level_low)meta.push(`<span class="bd x">${esc(L.flag.level_low)}</span>`);if(j.nostack)meta.push(`<span class="bd x">${esc(L.flag.nostack)}</span>`);
+ if(j.applicants)meta.push(`<span>${esc(j.applicants)}</span>`);if(j.via)meta.push(`<span>${esc(L.flag.via.replace("{v}",j.via))}</span>`);
+ const apply=url(j.apply_url)||url(j.url),tags=(j.tags||[]).filter(t=>!/^via:|^talent-pool$/i.test(t));
+ const coreRx=new RegExp("^("+((PS.stack||{}).core||[]).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")$","i");
+ const showR=s==="discarded"||s==="rejected"||reasonOf(j);
+ return `<article class="row st-${s||"none"}">
+  <div><div class="score ${sc}" title="${esc(sbText(j))}">${j.score}<small>pts</small></div></div>
+  <div><a class="title" href="${url(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
+   <div class="meta">${pills.join("")}</div><div class="meta">${meta.join("")}</div>
+   ${j.hist?`<div class="note h">${esc(j.hist)}</div> `:""}${j.hold?`<div class="note h">${esc(j.hold)}</div> `:""}${j.cond?`<div class="note h">${esc(j.cond)}</div>`:""}
+   ${j.why?`<div class="why">${esc(j.why)}</div>`:""}
+   ${(j.connects||[]).length?`<div class="cg"><b>${L.connects}:</b> ${j.connects.map(esc).join(" · ")}</div>`:""}
+   ${(j.gaps||[]).length?`<div class="cg gap"><b>${L.gaps}:</b> ${j.gaps.map(esc).join(" · ")}</div>`:""}
+   ${j.beyond_rubric?`<div class="cg">${esc(L.beyond+j.beyond_rubric)}</div>`:""}${j.unread_reason?`<div class="cg">${esc(L.unread_reason+j.unread_reason)}</div>`:""}
+   <details class="sb"><summary>${esc(L.sb)}: ${j.score}</summary><ul>${b.parts.map(x=>`<li>${esc(sbLabel(x))} ${esc(x.p)}</li>`).join("")}</ul>${b.total?`<div>= ${esc(b.total)}</div>`:""}</details></div>
+  <div><div class="co">${`<button type="button" data-co="${esc(j.company_key)}">${esc(j.company)}</button>`}</div>
+   <div class="small">${esc(c&&c.segment||"")}</div>
+   <div class="links">${c&&!c.stub?`<button type="button" data-co="${esc(j.company_key)}">${L.dossier}</button>`:""}<span class="small">${esc(L.source+(j.source||""))}</span></div></div>
+  <div class="tags">${tags.slice(0,6).map(t=>`<span class="tag${coreRx.test(t)?" core":""}">${esc(t)}</span>`).join("")}</div>
+  <div class="act">${apply?`<a class="btn primary" href="${apply}" target="_blank" rel="noopener">${L.apply}</a>`:""}
+   ${url(j.apply_url)&&url(j.url)?`<a class="btn" href="${url(j.url)}" target="_blank" rel="noopener">${L.posting}</a>`:""}
+   <select data-id="${esc(j.id)}" data-k="status" aria-label="${esc(L.status_lbl+": "+j.title)}">${["",...STATUSES].map(k=>`<option value="${k}"${k===s?" selected":""}>${esc(L.status[k])}</option>`).join("")}</select>
+   <textarea data-id="${esc(j.id)}" data-k="notes" rows="1" placeholder="${esc(L.note_ph)}" aria-label="${esc(L.note_ph)}">${esc(noteOf(j))}</textarea>
+   ${showR?`<input type="text" data-id="${esc(j.id)}" data-k="reasons" placeholder="${esc(L.reason_ph)}" aria-label="${esc(L.reason_ph)}" value="${esc(reasonOf(j))}">`:""}</div>
+ </article>`}
+const JBYID=Object.fromEntries(D.jobs.map(j=>[j.id,j]));
+function renderJobs(){
+ let r=D.jobs.filter(jobMatch);
+ const dt=j=>j.posted||"";
+ r.sort(S.sort==="date"?(a,b)=>dt(b).localeCompare(dt(a))||b.score-a.score:S.sort==="company"?(a,b)=>a.company.localeCompare(b.company)||b.score-a.score:(a,b)=>b.score-a.score||dt(b).localeCompare(dt(a)));
+ $("#count").textContent=L.count(r.length,D.jobs.length);
+ $("#cofilter").innerHTML=S.co?`<button type="button" class="cofilter" id="coclear">${esc(L.cofilter+((CO[S.co]||{}).name||S.co))} ×</button>`:"";
+ const shown=r.slice(0,S.limit);
+ $("#more").hidden=r.length<=S.limit;$("#more").textContent=L.more(Math.min(60,r.length-S.limit));
+ $("#list").innerHTML=shown.length?shown.map(rowHTML).join(""):`<div class="empty">${esc(L.empty)}</div>`;
+}
+$("#list").addEventListener("change",e=>{const t=e.target,id=t.dataset.id,k=t.dataset.k;if(!id||!k)return;const j=JBYID[id];if(!j)return;
+ setLocal(k,j,t.value);if(k==="status"){jobStats();renderJobs();const n=document.querySelector(`#list select[data-id="${CSS.escape(id)}"]`);if(n)n.focus()}});
+$("#list").addEventListener("click",e=>{const k=e.target.dataset&&e.target.dataset.co;if(k)openCo(k)});
+$("#cofilter").addEventListener("click",e=>{if(e.target.id==="coclear"){S.co="";rj()}});
+$("#more").onclick=()=>{S.limit+=60;renderJobs()};
+let qT;$("#q").addEventListener("input",e=>{clearTimeout(qT);qT=setTimeout(()=>{S.q=e.target.value;rj()},150)});
+$("#sort").addEventListener("change",e=>{S.sort=e.target.value;rj()});
+$("#fst").addEventListener("change",e=>{S.st=e.target.value;rj()});
+
+/* ---------- companies ---------- */
+const C={origin:new Set(),only:new Set(["doss"]),q:"",sort:"jobs",only1:null};
+chips($("#c-origin"),L.corigin,C.origin,renderCos);chips($("#c-only"),L.conly,C.only,renderCos);
+const isLocal=c=>(c.origin||"").toUpperCase()===((PS.location||{}).country||"").toUpperCase();
+const coText=c=>[c.name,c.segment,c.what,c.why_fit,c.ai,c.hq,(c.people||[]).map(p=>p.name+" "+p.title).join(" "),(c.stack||[]).join(" ")].join(" ").toLowerCase();
+function coCard(c,open){
+ const sec=(h,body,w)=>body?`<section${w?' class="wide"':""}><h4>${esc(h)}</h4>${body}</section>`:"";
+ const p=t=>t?`<p>${chk(t)}</p>`:"";
+ const chips=[c.n?`<span class="pill pf">${esc(L.co_jobs(c.n))}</span>`:"",c.n_ok?`<span class="pill v-good">${esc(L.co_ok(c.n_ok))}</span>`:"",
+  c.origin?`<span class="bd">${esc(c.origin)}</span>`:"",c.stack_presence?`<span class="bd ${c.stack_presence==="strong"?"ok":c.stack_presence==="some"?"w":""}">${esc(L.presence[c.stack_presence]||c.stack_presence)}</span>`:"",
+  c.confidence==="low"?`<span class="bd w">${esc(L.shallow)}</span>`:"",c.stub?`<span class="bd">${esc(L.nodoss)}</span>`:""].join("");
+ const js=D.jobs.filter(j=>j.company_key===c.key).sort((a,b)=>b.score-a.score);
+ return `<details class="co-card" id="co-${esc(c.key)}"${open?" open":""}>
+  <summary><div><div class="co-name">${esc(c.name)}</div><div class="co-seg">${esc(c.segment||"")}${c.hq?" · "+esc(c.hq):""}${c.size?" · "+esc(c.size):""}</div></div>
+   <div class="co-what">${esc(c.what||"")}</div><div class="co-chips">${chips}</div></summary>
+  <div class="co-body">
+   ${sec(L.sec.what,p(c.what))}${sec(L.sec.why_fit,p(c.why_fit))}${sec(L.sec.ai,p(c.ai))}${sec(L.sec.remote_policy,p(c.remote_policy))}
+   ${sec(L.sec.hiring_signal,p(c.hiring_signal))}${sec(L.sec.stack,(c.stack||[]).length?`<div class="tags">${c.stack.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:"")}
+   ${sec(L.sec.engineering_brand,p(c.engineering_brand))}${sec(L.sec.salary_signals,p(c.salary_signals))}
+   ${sec(L.sec.red_flags,(c.red_flags||[]).length?`<ul>${c.red_flags.map(x=>`<li>${chk(x)}</li>`).join("")}</ul>`:"")}
+   ${sec(L.sec.people,(c.people||[]).length?`<ul>${c.people.map(x=>`<li><b>${link(x.url,x.name)}</b>${x.title?", "+esc(x.title):""}${x.why?`<br><span class="small">${esc(x.why)}</span>`:""}</li>`).join("")}</ul>`:"")}
+   ${sec(L.sec.news,(c.news||[]).length?`<ul>${c.news.map(n=>`<li>${esc(n.date||"")} · ${url(n.url)?`<a href="${url(n.url)}" target="_blank" rel="noopener">${chk(n.title)}</a>`:chk(n.title)}</li>`).join("")}</ul>`:"",true)}
+   ${sec(L.sec.sources,(c.sources||[]).length?`<div class="links">${c.sources.map((s,i)=>link(s,(String(s).replace(/^https?:\/\/(www\.)?/,"").split("/")[0])||("#"+(i+1)))).join("")}</div>`:"",true)}
+   <section class="wide"><div class="links">${url(c.careers_url)?`<a href="${url(c.careers_url)}" target="_blank" rel="noopener">${L.careers}</a>`:""}${url(c.site)?`<a href="${url(c.site)}" target="_blank" rel="noopener">${L.site}</a>`:""}${js.length?`<button type="button" data-jobs="${esc(c.key)}">${esc(L.see_jobs(js.length))}</button>`:""}</div></section>
+  </div>
+  ${open&&js.length?`<div class="cojobs"><h4>${esc(L.jobs_here)}</h4><ul>${js.map(j=>`<li><b>${j.score}</b> · ${url(j.url)?`<a href="${url(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>`:esc(j.title)} · <span class="pill v-${j.verdict||"none"}">${esc(L.verdict[j.verdict||"none"])}</span>${stOf(j)?` · ${esc(L.status[stOf(j)])}`:""}${j.ok?"":" · <span class=\"small\">"+esc([j.below&&L.flag.below,j.far&&L.flag.far,j.lang_block&&L.flag.lang.replace("{l}",j.lang_block.join(", ")),j.level_low&&L.flag.level_low,j.eligible==="no"&&L.elig.no].filter(Boolean).join(" · "))+"</span>"}</li>`).join("")}</ul></div>`:""}
+ </details>`}
+function renderCos(){
+ const q=C.q.toLowerCase();
+ let r=D.companies.filter(c=>C.only1?c.key===C.only1:(!C.origin.size||C.origin.has(isLocal(c)?"local":"global"))&&(!C.only.has("doss")||!c.stub)&&(!C.only.has("jobs")||c.n>0)&&(!C.only.has("ok")||c.n_ok>0)&&(!q||coText(c).includes(q)));
+ r.sort(C.sort==="name"?(a,b)=>a.name.localeCompare(b.name):(a,b)=>(b.n_ok||0)-(a.n_ok||0)||(b.n||0)-(a.n||0)||(b.top||0)-(a.top||0)||a.name.localeCompare(b.name));
+ $("#ccount").textContent=L.count(r.length,D.companies.length);
+ const only=C.only1&&r[0]?`<div class="only">${esc(L.only_one)} <b>${esc(r[0].name)}</b>. <button type="button" data-all="1">${esc(L.all_cos)}</button></div>`:"";
+ $("#clist").innerHTML=only+(r.length?r.map(c=>coCard(c,C.only1===c.key)).join(""):`<div class="empty">${esc(L.cempty)}</div>`);
+ $("#n-companies").textContent=D.companies.filter(c=>!c.stub).length;
+}
+$("#clist").addEventListener("click",e=>{const t=e.target;if(t.dataset.all){go("#companies");return}
+ const k=t.dataset.jobs;if(k){S.co=k;S.fam.clear();S.wm.clear();S.verdict.clear();S.only.clear();S.q="";$("#q").value="";S.st="all";$("#fst").value="all";syncChips("#jfilters");go("#jobs");rj()}});
+let cT;$("#cq").addEventListener("input",e=>{clearTimeout(cT);cT=setTimeout(()=>{C.q=e.target.value;renderCos()},150)});
+$("#csort").addEventListener("change",e=>{C.sort=e.target.value;renderCos()});
+function openCo(k){go("#co-"+k)}
+
+/* ---------- method and profile ---------- */
+$("#method").innerHTML=D.method||"";
+function renderProfile(){const P=L.p,ps=PS,li=a=>(a||[]).length?`<ul>${a.map(x=>`<li>${esc(typeof x==="object"?Object.values(x).join(" · "):x)}</li>`).join("")}</ul>`:"<p>—</p>";
+ const kv=(k,v)=>v!==undefined&&v!==null&&v!==""?`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`:"";
+ const st=ps.stack||{},loc=ps.location||{};
+ $("#profile").innerHTML=`<h3>${esc(P.who)}: ${esc(ps.alias||"")}</h3><div class="tblwrap"><table>${kv(P.mode,ps.mode)}${kv(P.as_of,ps.as_of)}${kv(P.signed,ps.signed_off)}${kv(P.level,ps.min_level)}${kv(P.exc,(ps.level_exceptions||[]).join(", "))}${kv(P.loc,[loc.city,loc.region,loc.country].filter(Boolean).join(", "))}${kv(P.metro,(ps.metro_area||[]).join(", "))}${kv(P.wm,Object.entries(ps.work_model_points||{}).map(([k,v])=>(L.wm[k]||k)+" "+v).join(" · "))}${kv(P.floors,(ps.floors||[]).map(f=>f.currency+" "+f.amount+(f.period&&f.period!=="month"?"/"+f.period:"")).join(" · "))}${kv(P.regimes,(ps.regimes_accepted||[]).join(", "))}${kv(P.regions,(ps.hire_regions_ok||[]).join(", "))}${kv(P.ai,(ps.ai_accepted||[]).join(", "))}${kv(P.prefer,(ps.prefer||[]).join(", "))}${kv(P.hold,(ps.hold||[]).map(h=>h.company+(h.until?" ("+h.until+")":"")).join(", "))}</table></div>
+  <h3>${esc(P.fam)}</h3><div class="tblwrap"><table><tr>${P.fam_cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>${(ps.families||[]).map(f=>`<tr><td><code>${esc(f.id)}</code></td><td>${esc((f.titles||[]).join(", "))}${f.requires_core_stack?` <span class="bd w">${esc(P.req_core)}</span>`:""}</td><td>${f.weight}</td><td>${esc(P.purpose[f.purpose]||f.purpose||"")}</td></tr>`).join("")}</table></div>
+  <h3>${esc(P.stack)}</h3><p><b>${esc(P.core)}:</b> ${esc((st.core||[]).join(", "))} · <b>${esc(P.adjacent)}:</b> ${esc((st.adjacent||[]).join(", ")||"—")} · <b>${esc(P.not_primary)}:</b> ${esc((st.not_primary||[]).join(", ")||"—")}</p>
+  <h3>${esc(P.domains)}</h3>${li((ps.domains||[]).map(d=>d.name+" ("+d.level+")"))}
+  <h3>${esc(P.langs)}</h3>${li((ps.languages||[]).map(l=>((LANGN[l.lang]||{})[LG]||l.lang)+": "+l.level))}
+  <h3>${esc(P.conn)}</h3>${li(ps.connections)}<h3>${esc(P.dnh)}</h3>${li(ps.does_not_have)}`}
+renderProfile();
+
+/* ---------- export / import decisions ---------- */
+const dlg=$("#dlg");
+function exportObj(){const o={status:{},notes:{},reasons:{}};
+ for(const j of D.jobs){const s=stOf(j),n=noteOf(j),r=reasonOf(j);if(s)o.status[j.id]=s;if(n)o.notes[j.id]=n;if(r)o.reasons[j.id]=r}
+ for(const k of ["status","notes","reasons"])for(const[i,v]of Object.entries(ST[k]))if(v&&!(i in o[k])&&!JBYID[i])o[k][i]=v; /* decisions on jobs no longer in this build */
+ return o}
+function openDlg(h,p,text,actions){$("#dlg-h").textContent=h;$("#dlg-p").textContent=p;$("#dlg-t").value=text;$("#dlg-t").readOnly=false;
+ $("#dlg-actions").innerHTML=actions.map(([id,t,primary])=>id==="file"?`<input type="file" id="dlg-file" accept="application/json,.json" aria-label="${esc(t)}">`:`<button type="button" class="tbtn${primary?" primary":""}" id="${id}">${esc(t)}</button>`).join("")+`<span class="small" id="dlg-msg" aria-live="polite"></span>`;
+ if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");$("#dlg-t").focus()}
+function closeDlg(){if(dlg.close)dlg.close();else dlg.removeAttribute("open");$("#b-export").focus()}
+$("#b-export").onclick=()=>{const txt=JSON.stringify(exportObj(),null,2);
+ openDlg(L.exp_h,L.exp_p,txt,[["dlg-copy",L.copy,1],["dlg-dl",L.download],["dlg-close",L.close]])};
+$("#b-import").onclick=()=>openDlg(L.imp_h,L.imp_p,"",[["file",L.import],["dlg-imp",L.apply_imp,1],["dlg-close",L.close]]);
+function importText(t){let o;try{o=JSON.parse(t)}catch(e){return -1}if(!o||typeof o!=="object")return -1;let n=0;
+ for(const[i,v]of Object.entries(o.status||{}))if(STATUSES.includes(v)||v===""){ST.status[i]=v;n++}
+ for(const k of ["notes","reasons"])for(const[i,v]of Object.entries(o[k]||{}))if(typeof v==="string"){ST[k][i]=v;n++}
+ save();return n}
+dlg.addEventListener("click",async e=>{const id=e.target.id,msg=$("#dlg-msg");
+ if(e.target===dlg||id==="dlg-close")return closeDlg();
+ if(id==="dlg-copy"){const t=$("#dlg-t");try{await navigator.clipboard.writeText(t.value)}catch(err){t.select();try{document.execCommand("copy")}catch(e2){}}msg.textContent=L.copied}
+ if(id==="dlg-dl"){const b=new Blob([$("#dlg-t").value],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`decisions-${D.meta.alias||"radar"}-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+ if(id==="dlg-imp"){const n=importText($("#dlg-t").value);msg.textContent=n<0?L.imp_bad:L.imp_ok(n);if(n>=0){jobStats();renderJobs();renderCos()}}});
+dlg.addEventListener("change",e=>{if(e.target.id==="dlg-file"&&e.target.files[0]){const r=new FileReader();r.onload=()=>{$("#dlg-t").value=String(r.result)};r.readAsText(e.target.files[0])}});
+
+/* ---------- routing ---------- */
+/* The artifact viewer runs the page in a frame where hash links may not fire hashchange:
+   every in-page navigation goes through go(), which renders directly. */
+let CUR="";
+function go(h){CUR=h;try{location.hash=h}catch(e){}route()}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');
+ if(!a||a.id==="skip"||e.defaultPrevented)return;const h=a.getAttribute("href");if(h.length<2)return;e.preventDefault();go(h)});
+function route(){const h=decodeURIComponent((CUR||location.hash).slice(1));let v=VIEWS.includes(h)?h:"jobs";
+ if(h.startsWith("co-")){v="companies";C.only1=h.slice(3)}else C.only1=null;
+ renderCos();
+ VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
+ document.querySelectorAll("#tabs a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ if(C.only1){$("#tabs").scrollIntoView({block:"start"})}}
+addEventListener("hashchange",()=>{CUR=location.hash;route()});
+applyTheme();jobStats();renderJobs();route();
+</script>
+</body>
+</html>

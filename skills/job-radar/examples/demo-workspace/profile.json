@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "alias": "candidate-demo",
+    "language": "en",
+    "as_of": "2026-12-01",
+    "home_tz": "America/Sao_Paulo",
+    "mode": "mentee",
+    "signed_off": "2026-12-02"
+  },
+  "target": {
+    "role_families": [
+      {
+        "id": "staff",
+        "weight": 28,
+        "titles": [
+          "Staff Software Engineer",
+          "Staff Engineer",
+          "Senior Staff Engineer",
+          "Principal Engineer",
+          "Staff Backend Engineer"
+        ],
+        "search_terms": [
+          "Staff Engineer Python"
+        ]
+      },
+      {
+        "id": "devrel",
+        "weight": 30,
+        "titles": [
+          "Developer Advocate",
+          "Developer Relations Engineer"
+        ],
+        "requires_core_stack": true
+      },
+      {
+        "id": "fde",
+        "weight": 26,
+        "titles": [
+          "Forward Deployed Engineer",
+          "Applied AI Engineer"
+        ]
+      },
+      {
+        "id": "tech_lead",
+        "weight": 14,
+        "titles": [
+          "Tech Lead",
+          "Lead Software Engineer"
+        ]
+      },
+      {
+        "id": "practice_senior",
+        "weight": 6,
+        "titles": [
+          "Senior Backend Engineer"
+        ],
+        "purpose": "practice"
+      }
+    ],
+    "title_include_regex": [
+      "staff|principal|advocate|forward.?deployed|applied ai|tech lead"
+    ],
+    "title_exclude_regex": [
+      "front.?end|mobile|\\bios\\b|android|\\bqa\\b|data scientist"
+    ],
+    "min_level": "staff",
+    "level_exceptions": [
+      "devrel",
+      "tech_lead",
+      "fde"
+    ],
+    "off_scope": [
+      "data_engineering",
+      "ml_research",
+      "presales_quota",
+      "ai_training_gig",
+      "people_management"
+    ]
+  },
+  "compensation": {
+    "floors": [
+      {
+        "currency": "BRL",
+        "amount": 30000
+      },
+      {
+        "currency": "USD",
+        "amount": 7000
+      }
+    ],
+    "fx_to_usd": {
+      "BRL": 0.18,
+      "EUR": 1.08,
+      "GBP": 1.27,
+      "CAD": 0.72,
+      "USD": 1
+    },
+    "regimes_accepted": [
+      "clt",
+      "pj",
+      "contractor"
+    ]
+  },
+  "location": {
+    "city": "Belo Horizonte",
+    "region": "MG",
+    "country": "BR",
+    "metro_area": [
+      "belo horizonte",
+      "contagem",
+      "nova lima",
+      "betim"
+    ]
+  },
+  "work_model": {
+    "points": {
+      "remote": 18,
+      "hybrid": 10,
+      "onsite": 3,
+      "unknown": 9
+    },
+    "hybrid_onsite_only_in_metro": true,
+    "exceptions": [
+      {
+        "companies": [
+          "BigCo"
+        ],
+        "families": [
+          "fde"
+        ],
+        "allow": [
+          "hybrid"
+        ],
+        "floor": {
+          "currency": "BRL",
+          "amount": 45000
+        },
+        "points": 15,
+        "note": "Hybrid outside Belo Horizonte only counts from BRL 45k and if the company supports external talks."
+      }
+    ]
+  },
+  "eligibility": {
+    "hire_regions_ok": [
+      "BR",
+      "LATAM",
+      "Americas",
+      "Global"
+    ],
+    "needs_sponsorship": true
+  },
+  "stack": {
+    "core": [
+      "Python"
+    ],
+    "adjacent": [
+      "Go",
+      "TypeScript"
+    ],
+    "not_primary": [
+      ".NET",
+      "Ruby",
+      "PHP",
+      "Java"
+    ],
+    "no_core_rule": "other_connection"
+  },
+  "skills": [
+    {
+      "name": "Python",
+      "years": 10
+    },
+    {
+      "name": "Go",
+      "years": 3
+    },
+    {
+      "name": "LLM apps (APIs, RAG, agents)",
+      "years": 1
+    },
+    {
+      "name": "CI/CD and build systems",
+      "years": 8,
+      "hidden_from_cv": true
+    }
+  ],
+  "years_rules": [
+    {
+      "skill": "LLM apps (APIs, RAG, agents)",
+      "when_required": 2,
+      "cap": "good"
+    },
+    {
+      "skill": "LLM apps (APIs, RAG, agents)",
+      "when_required": 3,
+      "cap": "weak"
+    }
+  ],
+  "does_not_have": [
+    "model training or fine-tuning, ML research",
+    "heavy data engineering (Spark, warehouse pipelines)"
+  ],
+  "not_gaps": [
+    "bachelor's degree",
+    "specific cloud certification"
+  ],
+  "ai": {
+    "accepted": [
+      "applied"
+    ],
+    "rejected": [
+      "models",
+      "ml_platform",
+      "data"
+    ]
+  },
+  "domains": [
+    {
+      "name": "logistics",
+      "level": "deep",
+      "keywords": [
+        "logistics",
+        "logística",
+        "routing",
+        "fleet",
+        "last mile",
+        "warehouse"
+      ]
+    },
+    {
+      "name": "payments",
+      "level": "some",
+      "keywords": [
+        "payment",
+        "pagamento",
+        "acquiring",
+        "ledger"
+      ]
+    }
+  ],
+  "companies": {
+    "prefer": [
+      "ExemploAI"
+    ],
+    "avoid": [
+      "BadCo"
+    ],
+    "global_bonus": 8,
+    "consultancies": {
+      "list": [
+        "Consult A",
+        "Consult B",
+        "Strong Consult"
+      ],
+      "strong_brand": [
+        "Strong Consult"
+      ],
+      "strong_penalty": -8,
+      "other_penalty": -60
+    },
+    "gig_platforms": [
+      "GigCo"
+    ],
+    "hold": [
+      {
+        "company": "WaitCo",
+        "reason": "talking to an insider first"
+      },
+      {
+        "company": "OldHoldCo",
+        "reason": "6-month cooldown",
+        "until": "2026-10-01"
+      }
+    ],
+    "in_process": [
+      {
+        "company": "ProcCo",
+        "stage": "technical interview"
+      }
+    ]
+  },
+  "connections": [
+    "Python is the center of the work",
+    "deep domain: logistics",
+    "applied AI (agents, RAG, tool protocols)",
+    "public technical content on a topic the candidate masters",
+    "staff scope: cross-team architecture"
+  ],
+  "scoring": {},
+  "languages": [
+    {
+      "lang": "pt",
+      "level": "native"
+    },
+    {
+      "lang": "en",
+      "level": "C1"
+    },
+    {
+      "lang": "es",
+      "level": "none"
+    }
+  ],
+  "volume": {
+    "shortlist_size": 40,
+    "batch_size": 40
+  }
+}

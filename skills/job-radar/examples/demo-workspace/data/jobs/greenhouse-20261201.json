@@ -1,0 +1,275 @@
+{
+  "source": "greenhouse",
+  "collected_at": "2026-12-01T10:00:00-03:00",
+  "coverage": {
+    "companies_checked": [
+      {
+        "company": "ExemploAI",
+        "ats": "greenhouse",
+        "token": "exemploai",
+        "open": 14,
+        "matched": 2,
+        "note": ""
+      },
+      {
+        "company": "ExemploPay",
+        "ats": "greenhouse",
+        "token": "exemplopay",
+        "open": 9,
+        "matched": 2,
+        "note": ""
+      },
+      {
+        "company": "SPCorp",
+        "ats": "greenhouse",
+        "token": "spcorp",
+        "open": 5,
+        "matched": 1,
+        "note": ""
+      },
+      {
+        "company": "LowPayCo",
+        "ats": "greenhouse",
+        "token": "lowpayco",
+        "open": 3,
+        "matched": 1,
+        "note": ""
+      },
+      {
+        "company": "BigCo",
+        "ats": "greenhouse",
+        "token": "bigco",
+        "open": 40,
+        "matched": 1,
+        "note": ""
+      },
+      {
+        "company": "ClosedCo",
+        "ats": "greenhouse",
+        "token": "closedco",
+        "open": 0,
+        "matched": 0,
+        "note": ""
+      }
+    ],
+    "sources_checked": [],
+    "not_covered": [
+      "ExemploCargo: careers page has no public ATS"
+    ]
+  },
+  "jobs": [
+    {
+      "id": "gh-exemploai-1001",
+      "source": "Greenhouse",
+      "url": "https://boards.greenhouse.io/exemploai/jobs/1001",
+      "apply_url": "https://boards.greenhouse.io/exemploai/jobs/1001?gh_jid=1001",
+      "title": "Staff Software Engineer, Python",
+      "company": "ExemploAI",
+      "company_slug": null,
+      "location": "Remote - LATAM",
+      "country": null,
+      "work_model": "remote",
+      "eligible_regions": null,
+      "salary": {
+        "currency": "USD",
+        "min": 9000,
+        "max": 12000,
+        "period": "month",
+        "text": "USD 9000-12000/month"
+      },
+      "posted": "2026-11-28",
+      "jd_path": "data/jd/gh-exemploai-1001.md",
+      "jd_complete": true,
+      "ats": "greenhouse",
+      "tags": [
+        "Python",
+        "LLM",
+        "AWS"
+      ],
+      "applicants": null,
+      "closed": false
+    },
+    {
+      "id": "gh-exemploai-1002",
+      "source": "Greenhouse",
+      "url": "https://boards.greenhouse.io/exemploai/jobs/1002",
+      "apply_url": null,
+      "title": "Forward Deployed Engineer",
+      "company": "ExemploAI",
+      "company_slug": null,
+      "location": "Remote - Brazil",
+      "country": null,
+      "work_model": "remote",
+      "eligible_regions": null,
+      "salary": null,
+      "posted": "2026-11-20",
+      "jd_path": null,
+      "jd_complete": false,
+      "ats": "greenhouse",
+      "tags": [
+        "Python",
+        "LLM"
+      ],
+      "applicants": null,
+      "closed": false
+    },
+    {
+      "id": "gh-exemplopay-2001",
+      "source": "Greenhouse",
+      "url": "https://boards.greenhouse.io/exemplopay/jobs/2001",
+      "apply_url": null,
+      "title": "Staff Backend Engineer (Python)",
+      "company": "ExemploPay",
+      "company_slug": null,
+      "location": "Belo Horizonte, MG",
+      "country": "BR",
+      "work_model": "hybrid",
+      "eligible_regions": null,
+      "salary": {
+        "currency": "BRL",
+        "min": 35000,
+        "max": 42000,
+        "period": "month",
+        "text": "BRL 35000-42000/month"
+      },
+      "posted": "2026-12-01",
+      "jd_path": null,
+      "jd_complete": false,
+      "ats": "greenhouse",
+      "tags": [
+        "Python",
+        "Kafka",
+        "Payments"
+      ],
+      "applicants": null,
+      "closed": false
+    },
+    {
+      "id": "gh-exemplopay-2002",
+      "source": "Greenhouse",
+      "url": "https://boards.greenhouse.io/exemplopay/jobs/2002",
+      "apply_url": null,
+      "title": "Senior Backend Engineer",
+      "company": "ExemploPay",
+      "company_slug": null,
+      "location": "Belo Horizonte, MG",
+      "country": "BR",
+      "work_model": "hybrid",
+      "eligible_regions": null,
+      "salary": null,
+      "posted": "2026-11-10",
+      "jd_path": null,
+      "jd_complete": false,
+      "ats": "greenhouse",
+      "tags": [
+        "Python"
+      ],
+      "applicants": null,
+      "closed": false
+    },
+    {
+      "id": "gh-spcorp-3001",
+      "source": "Greenhouse",
+      "url": "https://boards.greenhouse.io/spcorp/jobs/3001",
+      "apply_url": null,
+      "title": "Staff Engineer",
+      "company": "SPCorp",
+      "company_slug": null,
+      "location": "São Paulo, SP",
+      "country": "BR",
+      "work_model": "hybrid",
+      "eligible_regions": null,
+      "salary": null,
+      "posted": "2026-11-30",
+      "jd_path": null,
+      "jd_complete": false,
+      "ats": "greenhouse",
+      "tags": [
+        "Python",
+        "Go"
+      ],
+      "applicants": null,
+      "closed": false
+    },
+    {
+      "id": "gh-lowpayco-4001",
+      "source": "Greenhouse",
+      "url": "https://boards.greenhouse.io/lowpayco/jobs/4001",
+      "apply_url": null,
+      "title": "Staff Software Engineer",
+      "company": "LowPayCo",
+      "company_slug": null,
+      "location": "Remote - Brazil",
+      "country": null,
+      "work_model": "remote",
+      "eligible_regions": null,
+      "salary": {
+        "currency": "BRL",
+        "min": 18000,
+        "max": 22000,
+        "period": "month",
+        "text": "BRL 18000-22000/month"
+      },
+      "posted": "2026-11-25",
+      "jd_path": null,
+      "jd_complete": false,
+      "ats": "greenhouse",
+      "tags": [
+        "Python"
+      ],
+      "applicants": null,
+      "closed": false
+    },
+    {
+      "id": "gh-bigco-5001",
+      "source": "Greenhouse",
+      "url": "https://boards.greenhouse.io/bigco/jobs/5001",
+      "apply_url": null,
+      "title": "Forward Deployed Engineer",
+      "company": "BigCo",
+      "company_slug": null,
+      "location": "São Paulo, SP",
+      "country": "BR",
+      "work_model": "hybrid",
+      "eligible_regions": null,
+      "salary": {
+        "currency": "BRL",
+        "min": 48000,
+        "max": 55000,
+        "period": "month",
+        "text": "BRL 48000-55000/month"
+      },
+      "posted": "2026-11-29",
+      "jd_path": null,
+      "jd_complete": false,
+      "ats": "greenhouse",
+      "tags": [
+        "Python",
+        "LLM"
+      ],
+      "applicants": null,
+      "closed": false
+    },
+    {
+      "id": "gh-closedco-6001",
+      "source": "Greenhouse",
+      "url": "https://boards.greenhouse.io/closedco/jobs/6001",
+      "apply_url": null,
+      "title": "Staff Engineer",
+      "company": "ClosedCo",
+      "company_slug": null,
+      "location": "Remote - Brazil",
+      "country": null,
+      "work_model": "remote",
+      "eligible_regions": null,
+      "salary": null,
+      "posted": "2026-10-01",
+      "jd_path": null,
+      "jd_complete": false,
+      "ats": "greenhouse",
+      "tags": [],
+      "applicants": null,
+      "closed": true
+    }
+  ]
+}

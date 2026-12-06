@@ -1,0 +1,39 @@
+{
+  "batch": "02",
+  "rubric": "rubric.md",
+  "jobs": [
+    {
+      "id": "hm-cargonet-92",
+      "title": "Staff Platform Engineer",
+      "company": "CargoNet",
+      "url": "https://himalayas.app/x/92",
+      "location": "Remote - Brazil",
+      "work_model": "remote",
+      "salary": null,
+      "jd_path": "data/jd/hm-cargonet-92.md",
+      "jd_complete": true
+    },
+    {
+      "id": "hm-exemplopay-32",
+      "title": "Staff Engineer, Ledger (Contagem)",
+      "company": "ExemploPay",
+      "url": "https://himalayas.app/x/32",
+      "location": "Contagem, MG",
+      "work_model": "hybrid",
+      "salary": null,
+      "jd_path": "data/jd/hm-exemplopay-32.md",
+      "jd_complete": true
+    },
+    {
+      "id": "hm-openroles-94",
+      "title": "Staff Engineer",
+      "company": "OpenRoles",
+      "url": "https://himalayas.app/x/94",
+      "location": "Remote - LATAM",
+      "work_model": "remote",
+      "salary": null,
+      "jd_path": "data/jd/hm-openroles-94.md",
+      "jd_complete": true
+    }
+  ]
+}

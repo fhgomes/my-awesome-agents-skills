@@ -1,0 +1,221 @@
+{
+  "source": "himalayas",
+  "collected_at": "2026-12-03T18:00:00-03:00",
+  "coverage": {
+    "companies_checked": [],
+    "sources_checked": [
+      {
+        "source": "Himalayas",
+        "url": "https://himalayas.app/jobs",
+        "verdict": "worth",
+        "note": "country filter works"
+      },
+      {
+        "source": "Exemplo Board",
+        "url": "https://board.example/jobs",
+        "verdict": "blocked",
+        "note": "bot challenge"
+      }
+    ],
+    "not_covered": [
+      "Exemplo Board (challenge page)"
+    ]
+  },
+  "jobs": [
+    {
+      "id": "hm-nuvemdev-77",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/companies/nuvemdev/jobs/77",
+      "apply_url": "https://jobs.lever.co/nuvemdev/abc-123?lever-source=linkedin&utm_source=himalayas",
+      "title": "Developer Advocate, Python Ecosystem",
+      "company": "NuvemDev",
+      "company_slug": null,
+      "location": "Worldwide",
+      "country": null,
+      "work_model": "remote",
+      "eligible_regions": null,
+      "salary": {
+        "currency": "USD",
+        "min": 110000,
+        "max": 140000,
+        "period": "year",
+        "text": "USD 110000-140000/year"
+      },
+      "posted": "2026-11-26",
+      "jd_path": null,
+      "jd_complete": false,
+      "ats": null,
+      "tags": [
+        "Python",
+        "DevRel"
+      ],
+      "applicants": null,
+      "closed": false
+    },
+    {
+      "id": "hm-exemplopay-31",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/x/31",
+      "apply_url": "https://careers.exemplopay.example/vaga?id=31",
+      "title": "Staff Engineer, Ledger",
+      "company": "ExemploPay",
+      "company_slug": null,
+      "location": "Brazil",
+      "country": null,
+      "work_model": "remote",
+      "eligible_regions": null,
+      "salary": null,
+      "posted": "2026-11-12",
+      "jd_path": null,
+      "jd_complete": false,
+      "ats": null,
+      "tags": [
+        "Python",
+        "Payments"
+      ],
+      "applicants": null,
+      "closed": false
+    },
+    {
+      "id": "hm-exemplopay-32",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/x/32",
+      "apply_url": "https://careers.exemplopay.example/vaga?id=32",
+      "title": "Staff Engineer, Ledger (Contagem)",
+      "company": "ExemploPay",
+      "company_slug": null,
+      "location": "Contagem, MG",
+      "country": null,
+      "work_model": "hybrid",
+      "eligible_regions": null,
+      "salary": null,
+      "posted": "2026-12-04",
+      "jd_path": "data/jd/hm-exemplopay-32.md",
+      "jd_complete": true,
+      "ats": null,
+      "tags": [
+        "Payments"
+      ],
+      "applicants": null,
+      "closed": false
+    },
+    {
+      "id": "hm-poolco-91",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/x/91",
+      "apply_url": null,
+      "title": "Staff Python Engineer",
+      "company": "PoolCo",
+      "company_slug": null,
+      "location": "LATAM",
+      "country": null,
+      "work_model": "remote",
+      "eligible_regions": null,
+      "salary": null,
+      "posted": "2026-12-01",
+      "jd_path": null,
+      "jd_complete": false,
+      "ats": null,
+      "tags": [
+        "Python",
+        "talent-pool",
+        "via:Jobgether"
+      ],
+      "applicants": null,
+      "closed": false
+    },
+    {
+      "id": "hm-cargonet-92",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/x/92",
+      "apply_url": null,
+      "title": "Staff Platform Engineer",
+      "company": "CargoNet",
+      "company_slug": null,
+      "location": "Remote - Brazil",
+      "country": null,
+      "work_model": "remote",
+      "eligible_regions": null,
+      "salary": null,
+      "posted": "2026-12-05",
+      "jd_path": "data/jd/hm-cargonet-92.md",
+      "jd_complete": true,
+      "ats": null,
+      "tags": [],
+      "applicants": null,
+      "closed": false
+    },
+    {
+      "id": "hm-rotalog-93",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/x/93",
+      "apply_url": null,
+      "title": "Principal Engineer",
+      "company": "RotaLog",
+      "company_slug": null,
+      "location": "Remote - Brazil",
+      "country": null,
+      "work_model": "remote",
+      "eligible_regions": null,
+      "salary": {
+        "currency": "BRL",
+        "min": 38000,
+        "max": 46000,
+        "period": "month",
+        "text": "BRL 38000-46000/month"
+      },
+      "posted": "2026-12-02",
+      "jd_path": null,
+      "jd_complete": false,
+      "ats": null,
+      "tags": [
+        "Python",
+        "Go"
+      ],
+      "applicants": null,
+      "closed": false
+    },
+    {
+      "id": "hm-openroles-94",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/x/94",
+      "apply_url": null,
+      "title": "Staff Engineer",
+      "company": "OpenRoles",
+      "company_slug": null,
+      "location": "Remote - LATAM",
+      "country": null,
+      "work_model": "remote",
+      "eligible_regions": null,
+      "salary": null,
+      "posted": "2026-11-19",
+      "jd_path": "data/jd/hm-openroles-94.md",
+      "jd_complete": true,
+      "ats": null,
+      "tags": [],
+      "applicants": null,
+      "closed": false
+    },
+    {
+      "id": "hm-goneco-95",
+      "source": "Himalayas",
+      "url": "https://himalayas.app/x/95",
+      "apply_url": null,
+      "title": "Staff Engineer",
+      "company": "GoneCo",
+      "company_slug": null,
+      "location": "Remote - Brazil",
+      "country": null,
+      "work_model": "remote",
+      "eligible_regions": null,
+      "salary": null,
+      "posted": "2026-11-02",
+      "jd_path": null,
+      "jd_complete": false,
+      "ats": null,
+      "tags": [],
+      "applicants": null,
+      "closed": false
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+[
+  {
+    "id": "gh-exemploai-1001",
+    "read": true,
+    "open": true,
+    "verdict": "strong",
+    "stack": "central",
+    "ai": "applied",
+    "level": "staff+",
+    "work_model": "remote",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "Python is the main language",
+      "applied AI (agents, RAG, MCP)",
+      "products for logistics"
+    ],
+    "gaps": [
+      "Bachelor's degree in Computer Science"
+    ],
+    "requirements": "Python, agents/RAG, cross-team architecture",
+    "why": "The job puts Python at the center, with applied AI for logistics, your domain. The staff level and cross-team scope match what you do today.",
+    "beyond_rubric": null,
+    "recommendation": "apply_now",
+    "unread_reason": null
+  },
+  {
+    "id": "gh-exemploai-1002",
+    "read": true,
+    "open": true,
+    "verdict": "strong",
+    "stack": "central",
+    "ai": "applied",
+    "level": "staff+",
+    "work_model": "remote",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "applied AI at the customer",
+      "Python"
+    ],
+    "gaps": [
+      "3+ years building LLM apps in production"
+    ],
+    "requirements": "3+ years LLM apps",
+    "why": "FDE role with Python and applied AI. The posting asks for 3 years of LLMs in production.",
+    "beyond_rubric": null,
+    "recommendation": "adjust_then_apply",
+    "unread_reason": null
+  },
+  {
+    "id": "gh-exemplopay-2001",
+    "read": true,
+    "open": true,
+    "verdict": "good",
+    "stack": "central",
+    "ai": "none",
+    "level": "staff+",
+    "work_model": "hybrid",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "Python at the center",
+      "payments domain"
+    ],
+    "gaps": [
+      "Kafka in production (nice to have)"
+    ],
+    "requirements": "Python, Kafka, payments",
+    "why": "Python at the center and payments, with an office in Belo Horizonte. Kafka is listed as nice to have.",
+    "beyond_rubric": null,
+    "recommendation": "apply_now",
+    "unread_reason": null
+  },
+  {
+    "id": "gh-exemplopay-2002",
+    "read": true,
+    "open": true,
+    "verdict": "good",
+    "stack": "central",
+    "ai": "none",
+    "level": "senior",
+    "work_model": "hybrid",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "Python at the center"
+    ],
+    "gaps": [],
+    "requirements": "Python backend",
+    "why": "Senior Python job, good practice for the same company's interview loop.",
+    "beyond_rubric": null,
+    "recommendation": "practice",
+    "unread_reason": null
+  },
+  {
+    "id": "gh-spcorp-3001",
+    "read": true,
+    "open": true,
+    "verdict": "strong",
+    "stack": "central",
+    "ai": "none",
+    "level": "staff+",
+    "work_model": "hybrid",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "Python at the center",
+      "staff scope"
+    ],
+    "gaps": [],
+    "requirements": "Python, Go",
+    "why": "Strong match on content, but it is hybrid in São Paulo.",
+    "beyond_rubric": null,
+    "recommendation": "skip",
+    "unread_reason": null
+  },
+  {
+    "id": "gh-lowpayco-4001",
+    "read": true,
+    "open": true,
+    "verdict": "good",
+    "stack": "central",
+    "ai": "none",
+    "level": "staff+",
+    "work_model": "remote",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "Python at the center"
+    ],
+    "gaps": [],
+    "requirements": "Python",
+    "why": "Remote Python, but the posted range is below your floor.",
+    "beyond_rubric": null,
+    "recommendation": "skip",
+    "unread_reason": null
+  },
+  {
+    "id": "gh-bigco-5001",
+    "read": true,
+    "open": true,
+    "verdict": "good",
+    "stack": "accepted",
+    "ai": "applied",
+    "level": "staff+",
+    "work_model": "hybrid",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "applied AI",
+      "talks are valued"
+    ],
+    "gaps": [
+      "TypeScript on the customer's front end"
+    ],
+    "requirements": "Python or TypeScript, LLM APIs",
+    "why": "FDE with applied AI at a company on your exception list. Worth it if the floor and talks conditions are met.",
+    "beyond_rubric": null,
+    "recommendation": "adjust_then_apply",
+    "unread_reason": null
+  },
+  {
+    "id": "li-0000000102",
+    "read": true,
+    "open": true,
+    "verdict": "strong",
+    "stack": "central",
+    "ai": "applied",
+    "level": "other",
+    "work_model": "remote",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "Python technical advocacy",
+      "applied AI"
+    ],
+    "gaps": [],
+    "requirements": "Python, talks, writing",
+    "why": "DevRel for the Python ecosystem, with talks and technical writing, which you already do.",
+    "beyond_rubric": null,
+    "recommendation": "apply_now",
+    "unread_reason": null
+  },
+  {
+    "id": "li-0000000103",
+    "read": true,
+    "open": true,
+    "verdict": "good",
+    "stack": "no",
+    "ai": "none",
+    "level": "other",
+    "work_model": "remote",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "technical advocacy"
+    ],
+    "gaps": [
+      ".NET as the main stack"
+    ],
+    "requirements": ".NET, C#",
+    "why": "DevRel in a stack that is not yours.",
+    "beyond_rubric": null,
+    "recommendation": "skip",
+    "unread_reason": null
+  },
+  {
+    "id": "li-0000000104",
+    "read": true,
+    "open": true,
+    "verdict": "good",
+    "stack": "central",
+    "ai": "none",
+    "level": "staff+",
+    "work_model": "remote",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "Python at the center"
+    ],
+    "gaps": [],
+    "requirements": "Python",
+    "why": "Remote Python, staffed at a client.",
+    "beyond_rubric": null,
+    "recommendation": null,
+    "unread_reason": null
+  },
+  {
+    "id": "li-0000000105",
+    "read": true,
+    "open": true,
+    "verdict": "good",
+    "stack": "central",
+    "ai": "none",
+    "level": "staff+",
+    "work_model": "remote",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "Python at the center",
+      "staff scope"
+    ],
+    "gaps": [],
+    "requirements": "Python",
+    "why": "Strong-brand consultancy, Python and staff scope.",
+    "beyond_rubric": null,
+    "recommendation": "apply_now",
+    "unread_reason": null
+  },
+  {
+    "id": "li-0000000106",
+    "read": true,
+    "open": true,
+    "verdict": "good",
+    "stack": "central",
+    "ai": "none",
+    "level": "staff+",
+    "work_model": "remote",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "Python at the center"
+    ],
+    "gaps": [],
+    "requirements": "Python",
+    "why": "Intermediary platform.",
+    "beyond_rubric": null,
+    "recommendation": "skip",
+    "unread_reason": null
+  },
+  {
+    "id": "li-0000000108",
+    "read": true,
+    "open": true,
+    "verdict": "strong",
+    "stack": "central",
+    "ai": "applied",
+    "level": "staff+",
+    "work_model": "remote",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "Python at the center",
+      "applied AI"
+    ],
+    "gaps": [],
+    "requirements": "Python, LLM",
+    "why": "Strong match; you asked to wait for an insider contact first.",
+    "beyond_rubric": null,
+    "recommendation": "apply_now",
+    "unread_reason": null
+  },
+  {
+    "id": "li-0000000109",
+    "read": true,
+    "open": true,
+    "verdict": "good",
+    "stack": "central",
+    "ai": "none",
+    "level": "staff+",
+    "work_model": "remote",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "Python at the center"
+    ],
+    "gaps": [],
+    "requirements": "Python",
+    "why": "You are already in process here.",
+    "beyond_rubric": null,
+    "recommendation": null,
+    "unread_reason": null
+  },
+  {
+    "id": "li-0000000110",
+    "read": true,
+    "open": true,
+    "verdict": "good",
+    "stack": "central",
+    "ai": "none",
+    "level": "staff+",
+    "work_model": "remote",
+    "eligible": "yes",
+    "languages_required": [
+      "es"
+    ],
+    "salary": null,
+    "connects": [
+      "Python at the center",
+      "payments"
+    ],
+    "gaps": [
+      "fluent Spanish required"
+    ],
+    "requirements": "Python, Go, fluent Spanish",
+    "why": "Python and payments, but it requires fluent Spanish.",
+    "beyond_rubric": null,
+    "recommendation": "skip",
+    "unread_reason": null
+  },
+  {
+    "id": "li-0000000112",
+    "read": true,
+    "open": true,
+    "verdict": "good",
+    "stack": "central",
+    "ai": "none",
+    "level": "senior",
+    "work_model": "onsite",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "Python at the center",
+      "logistics"
+    ],
+    "gaps": [],
+    "requirements": "Python, leadership",
+    "why": "Python tech lead in logistics, on-site in Contagem, inside your metro area.",
+    "beyond_rubric": "downgraded from strong to good because it is on-site",
+    "recommendation": "apply_now",
+    "unread_reason": null
+  },
+  {
+    "id": "li-0000000113",
+    "read": true,
+    "open": true,
+    "verdict": "good",
+    "stack": "central",
+    "ai": "none",
+    "level": "staff+",
+    "work_model": "remote",
+    "eligible": "no",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "Python at the center"
+    ],
+    "gaps": [
+      "US work authorization"
+    ],
+    "requirements": "Python, US only",
+    "why": "Hires in the US only.",
+    "beyond_rubric": null,
+    "recommendation": "skip",
+    "unread_reason": null
+  },
+  {
+    "id": "li-0000000114",
+    "read": false,
+    "open": null,
+    "verdict": "unread",
+    "stack": null,
+    "ai": null,
+    "level": null,
+    "work_model": null,
+    "eligible": null,
+    "languages_required": null,
+    "salary": null,
+    "connects": [],
+    "gaps": [],
+    "requirements": null,
+    "why": null,
+    "beyond_rubric": null,
+    "recommendation": null,
+    "unread_reason": "challenge: verification page on the first request; no original posting found"
+  },
+  {
+    "id": "hm-exemplopay-31",
+    "read": true,
+    "open": true,
+    "verdict": "weak",
+    "stack": "accepted",
+    "ai": "none",
+    "level": "staff+",
+    "work_model": "remote",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "payments"
+    ],
+    "gaps": [
+      "5+ years of ledger accounting"
+    ],
+    "requirements": "ledger accounting",
+    "why": "Payments, but the center of the job is ledger accounting.",
+    "beyond_rubric": null,
+    "recommendation": "skip",
+    "unread_reason": null
+  },
+  {
+    "id": "hm-rotalog-93",
+    "read": true,
+    "open": true,
+    "verdict": "strong",
+    "stack": "central",
+    "ai": "applied",
+    "level": "staff+",
+    "work_model": "remote",
+    "eligible": "yes",
+    "languages_required": [],
+    "salary": null,
+    "connects": [
+      "Python at the center",
+      "deep domain: logistics",
+      "applied AI for routing"
+    ],
+    "gaps": [],
+    "requirements": "Python, logistics, LLM routing assistants",
+    "why": "Principal role in logistics with Python and applied AI: the center of your profile.",
+    "beyond_rubric": null,
+    "recommendation": "apply_now",
+    "unread_reason": null
+  },
+  {
+    "id": "hm-goneco-95",
+    "read": true,
+    "open": false,
+    "verdict": "no",
+    "stack": null,
+    "ai": null,
+    "level": null,
+    "work_model": null,
+    "eligible": null,
+    "languages_required": [],
+    "salary": null,
+    "connects": [],
+    "gaps": [],
+    "requirements": null,
+    "why": null,
+    "beyond_rubric": null,
+    "recommendation": null,
+    "unread_reason": null
+  }
+]

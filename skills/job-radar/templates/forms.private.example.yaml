@@ -1,0 +1,118 @@
+# private/forms.yaml — job-radar PRIVATE form data (FICTITIOUS example)
+# Read only by the agent filling an application form. Never sent to analyst subagents, never copied into
+# rubric.md, briefs, the radar, the shortlist or profile-summary.md, never sent to any service other than
+# the form being filled, never committed (put `*` in private/.gitignore).
+# Money is MONTHLY unless `period` says otherwise.
+
+schema_version: 1
+privacy: private
+
+name:                               # legal name, exactly as in documents
+  first: "Ana"
+  middle: ""
+  last: "Example"
+  full: "Ana Example"
+  preferred: "Ana"
+pronouns: null                      # only if the candidate declared them
+
+contact:
+  email: "ana.example@example.com"  # the one used in ATS accounts
+  phone: "+55 31 9XXXX-XXXX"
+  city: "Belo Horizonte"
+  region: MG
+  country: BR
+  postal_code: "30000-000"
+  timezone: America/Sao_Paulo
+
+address:                            # only if a form requires it
+  only_if_required: true
+  street: "Rua Exemplo"
+  number: "100"
+  complement: ""
+  district: "Centro"
+  postal_code: "30000-000"
+
+birth_date: { value: 1990-01-01, only_if_required: true }
+
+links:
+  linkedin: "https://www.linkedin.com/in/ana-example"
+  github: "https://github.com/ana-example"
+  site: "https://ana.example.dev"
+  talks: "https://ana.example.dev/talks"
+cv: "cv/cv.pdf"                     # the CV file to upload; the version named in profile.canonical_sources.cv
+
+never_stored: [government_id, passwords, otp, card_data]   # the candidate types these, always
+
+current:                            # current job, for "current employer/title" fields
+  company: "ExemploCorp"
+  title: "Staff Software Engineer"
+  regime: clt
+  since: 2022-03
+
+current_package:                    # ONLY when the question is explicitly about current pay; never alone
+  base: { currency: BRL, amount: 26000 }
+  bonus: "1 monthly salary per year"
+  profit_sharing: "variable, about 1 salary"
+  benefits: ["meal voucher", "health plan", "dental"]
+  pto_days: 30
+  equity: null
+
+ask:                                # what goes into "expected compensation" fields
+  rule: "A compensation field takes the ASK range (or the single number). Current pay only when the question is about current pay, and then with the full package."
+  by_regime:
+    clt:        { currency: BRL, min: 38000, max: 46000, single_number: 42000 }
+    pj:         { currency: BRL, min: 45000, max: 55000, single_number: 50000 }
+    contractor: { currency: USD, min: 8500, max: 10500, single_number: 9500 }
+  annual:                           # for fields that want a yearly number
+    contractor: { currency: USD, period: year, min: 102000, max: 126000, single_number: 114000 }
+  annualization: { clt: 13.33, pj: 12, contractor: 12 }   # BR employee packages include 13th salary + vacation bonus
+  never_below_floor: true
+
+work_authorization:
+  citizenship: [BR]
+  authorized_to_work_in: [BR]
+  needs_sponsorship: { US: true, PT: true }
+  permanent_resident_elsewhere: false
+
+education_exact:
+  institution: "Instituto Federal Exemplo"
+  institution_fallback: "Other"
+  degree: "Technologist"
+  field: "Systems Analysis and Development"
+  start: 2010
+  end: 2012
+
+certifications: []
+
+previous_jobs:                      # for ATS that ask for full history (dates MM/YYYY)
+  - { company: "ExemploCorp", title: "Staff Software Engineer", regime: clt, from: 2022-03, to: null, location: "Remote" }
+  - { company: "ScaleCo", title: "Tech Lead", regime: pj, from: 2018-07, to: 2022-02, location: "Belo Horizonte" }
+  - { company: "FirstCo", title: "Software Engineer", regime: clt, from: 2014-03, to: 2018-06, location: "Belo Horizonte" }
+
+answers:                            # standard answers bank
+  how_found_default: "LinkedIn"
+  referral: false
+  ex_employee: ask                  # ask | true | false (per company: check applications history)
+  relatives_at_company: false
+  public_office_last_5y: false
+  notice_period: "30 days"
+  ai_disclosure: "I prepared this application with the help of an AI assistant; all facts are mine and verified."
+  free_text_default_links: [talks]  # keys of `links`
+  sources: ["cv/stories.md", "cv/cv.md"]   # where open answers come from
+
+consents:
+  privacy_terms_required: accept
+  marketing_opt_in: decline
+  share_with_third_parties: decline
+  talent_pool: ask
+  data_processing:                  # mentor mode: the mentee's recorded consent
+    given: true
+    date: 2026-12-01
+    scope: "CV, LinkedIn export and intake read by the mentor's agent; analysts see only profile.yaml"
+    retention: "until the search ends or the candidate asks for deletion"
+
+diversity:
+  policy: "asked live, never persisted in shared files"
+  ask_live: true
+  fallback_when_unavailable: "Prefer not to say"
+  values: null                      # never stored

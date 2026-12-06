@@ -1,0 +1,28 @@
+{
+  "drop": [
+    "li-0000000115"
+  ],
+  "patch": {
+    "gh-exemplopay-2002": {
+      "posted": "2026-12-05"
+    }
+  },
+  "status": {
+    "li-0000000109": "applied",
+    "gh-spcorp-3001": "discarded",
+    "gh-exemploai-1001": "saved"
+  },
+  "notes": {
+    "gh-exemploai-1001": "talk to the recruiter first"
+  },
+  "reasons": {
+    "gh-spcorp-3001": "hybrid in São Paulo, too far"
+  },
+  "fit": {
+    "hm-exemplopay-31": {
+      "verdict": "good",
+      "why": "I know the ledger team; worth a conversation.",
+      "gaps": []
+    }
+  }
+}

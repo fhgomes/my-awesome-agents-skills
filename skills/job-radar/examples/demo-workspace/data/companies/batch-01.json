@@ -1,0 +1,123 @@
+{
+  "companies": [
+    {
+      "name": "ExemploAI",
+      "key": "exemploai",
+      "site": "https://exemploai.example",
+      "careers_url": "https://exemploai.example/careers",
+      "ats": "greenhouse",
+      "ats_token": "exemploai",
+      "hq": "Lisboa, PT",
+      "size": "200-500",
+      "origin": "global",
+      "segment": "Applied AI for logistics",
+      "what": "Agents and RAG for logistics operations.",
+      "why_fit": "Python at the center, applied AI and your domain.",
+      "stack": [
+        "Python",
+        "Go",
+        "AWS"
+      ],
+      "stack_presence": "strong",
+      "ai": "Agents in production since 2025.",
+      "remote_policy": "Remote; hires in Latin America through an EOR.",
+      "hiring_signal": "14 open jobs on 2026-12-01",
+      "news": [
+        {
+          "date": "2026-11-10",
+          "title": "ExemploAI announces a Series B round [check before citing]",
+          "url": "https://news.example/exemploai-b"
+        }
+      ],
+      "engineering_brand": "Engineering blog and talks at Python conferences.",
+      "people": [
+        {
+          "name": "Pat Example",
+          "title": "VP of Engineering",
+          "why": "leads the area these jobs are in",
+          "url": "https://exemploai.example/team"
+        }
+      ],
+      "salary_signals": "USD ranges in the posting.",
+      "red_flags": [],
+      "confidence": "high",
+      "sources": [
+        "https://exemploai.example/careers",
+        "https://news.example/exemploai-b"
+      ]
+    },
+    {
+      "name": "ExemploPay",
+      "key": "exemplopay",
+      "site": "https://exemplopay.example",
+      "careers_url": "https://careers.exemplopay.example",
+      "ats": "greenhouse",
+      "hq": "Belo Horizonte, BR",
+      "size": "1000+",
+      "origin": "BR",
+      "segment": "Payments",
+      "what": "Acquiring and ledger for retail.",
+      "why_fit": "Python and payments, with an office in Belo Horizonte.",
+      "stack": [
+        "Python",
+        "Kafka"
+      ],
+      "stack_presence": "strong",
+      "remote_policy": "Hybrid in Belo Horizonte, 2 days a week.",
+      "hiring_signal": "9 open jobs on 2026-12-01",
+      "news": [],
+      "people": [],
+      "red_flags": [
+        "Risk team restructuring in 2026-09 [check before citing]"
+      ],
+      "confidence": "medium",
+      "sources": []
+    },
+    {
+      "name": "RotaLog",
+      "key": "rotalog",
+      "origin": "BR",
+      "segment": "Logistics",
+      "what": "Fleet routing.",
+      "stack": [
+        "Python",
+        "Go"
+      ],
+      "stack_presence": "some",
+      "confidence": "low",
+      "news": [],
+      "people": []
+    },
+    {
+      "name": "NuvemDev",
+      "key": "nuvemdev",
+      "origin": "global",
+      "segment": "Developer tools",
+      "what": "Deployment platform for Python apps.",
+      "stack": [
+        "Python"
+      ],
+      "stack_presence": "strong",
+      "engineering_brand": "DevRel program with 6 people.",
+      "confidence": "medium",
+      "news": [],
+      "people": []
+    }
+  ],
+  "coverage": {
+    "websearch_calls": 3,
+    "not_covered": [
+      "RotaLog: newsroom 404, no news found"
+    ],
+    "browser_queue": [
+      {
+        "company": "RotaLog",
+        "url": "https://reviews.example/rotalog",
+        "why": "403 Security check"
+      }
+    ],
+    "shallow": [
+      "RotaLog"
+    ]
+  }
+}

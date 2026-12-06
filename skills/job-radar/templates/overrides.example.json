@@ -1,0 +1,21 @@
+{
+  "_comment": "Copy to <ws>/overrides.json. The candidate's decisions; they always win over collectors and analysts. Keys are job ids (any id of a merged duplicate works). The radar's Export button produces status/notes/reasons in this shape: paste them here and rebuild. Keys starting with _ are ignored.",
+  "drop": ["li-0000000999"],
+  "patch": {
+    "gh-acme-1234": { "work_model": "remote", "posted": "2026-12-01" }
+  },
+  "status": {
+    "gh-acme-1234": "saved",
+    "li-0000000888": "applied",
+    "lever-globex-77": "discarded"
+  },
+  "notes": {
+    "gh-acme-1234": "ask the recruiter about the level before applying"
+  },
+  "reasons": {
+    "lever-globex-77": "on-site 5 days, outside my metro"
+  },
+  "fit": {
+    "li-0000000888": { "verdict": "good", "why": "I know this team's work; worth a conversation.", "gaps": [] }
+  }
+}

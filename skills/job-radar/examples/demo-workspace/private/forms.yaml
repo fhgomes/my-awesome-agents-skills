@@ -1,0 +1,11 @@
+# FICTITIOUS private form data for the demo. build_radar.py never reads this folder;
+# selftest.py checks that none of these values leak into out/ or rubric.md.
+contact:
+  full_name: "Ana Example"
+  email: "ana.example@example.com"
+  phone: "+55 31 9XXXX-XXXX"
+address:
+  street: "123 Example Street"
+  postal_code: "30000-000"
+birth_date: 1990-01-01
+compensation_current: { currency: BRL, monthly: 27500 }

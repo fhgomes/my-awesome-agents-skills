@@ -1,0 +1,234 @@
+# profile.yaml — job-radar candidate profile (FICTITIOUS example, complete)
+# Shareable with analyst subagents and build_radar.py. NO contact, legal name, address, birth date,
+# diversity data, current pay or ask ranges here: those live in private/forms.yaml.
+# Field reference: references/profile-schema.md. Money is MONTHLY unless `period` says otherwise.
+
+schema_version: 1
+
+meta:
+  alias: "candidate-a"              # never the real name; used in briefs, radar and file names
+  language: pt-BR                   # pt-BR | en  -> radar UI, why/summary texts
+  as_of: 2026-12-01                 # bump on every revision
+  home_tz: America/Sao_Paulo
+  mode: self                        # self | mentee  (mentor mode: see profile-intake.md section 4)
+  signed_off: 2026-12-02            # date the candidate approved profile-summary.md, or null
+
+# ---------- A. Target ----------
+target:
+  role_families:                    # id: free text; weight: points in the score (0-30)
+    - id: staff
+      weight: 28
+      titles: ["Staff Software Engineer", "Senior Staff Engineer", "Principal Engineer"]
+      search_terms: ["Staff Engineer Python", "Principal Engineer Python", "Staff Backend Engineer"]
+    - id: devrel
+      weight: 30
+      titles: ["Developer Advocate", "Developer Relations Engineer"]
+      search_terms: ["Developer Advocate Python"]
+      requires_core_stack: true     # DevRel only counts when the advocated stack is the core stack
+    - id: fde
+      weight: 26
+      titles: ["Forward Deployed Engineer", "Applied AI Engineer"]
+      search_terms: ["Forward Deployed Engineer", "Applied AI Engineer"]
+    - id: tech_lead
+      weight: 14
+      titles: ["Tech Lead", "Lead Software Engineer"]
+      search_terms: ["Tech Lead Python"]
+    - id: practice_senior
+      weight: 6
+      titles: ["Senior Backend Engineer"]
+      search_terms: ["Senior Python Engineer remote"]
+      purpose: practice             # target | practice (practice = interview training, light kit)
+  title_include_regex: ['staff|principal|advocate|forward.?deployed|applied ai|tech lead']
+  title_exclude_regex: ['front.?end|mobile|\bios\b|android|\bqa\b|data scientist']
+  min_level: staff                  # staff+ | staff | senior | mid
+  level_exceptions: [devrel, tech_lead, fde]   # pass even if the posting says "senior"
+  off_scope: [data_engineering, ml_research, presales_quota, ai_training_gig, people_management]
+  proposed_titles:                  # agent proposes, candidate approves -> copied into titles
+    - { family: fde, title: "AI Deployment Engineer", status: approved }
+    - { family: staff, title: "Solutions Architect", status: rejected }
+  reference_jobs:                   # seeds: find sister roles at peer companies
+    - { url: "https://jobs.example.com/exemploai/123", note: "dream role; US only, keep as reference" }
+  differentiator: { what: "conference talks and technical writing", importance: bonus }   # requirement | bonus
+
+# ---------- B. Compensation (floors only; ask ranges and current pay are private) ----------
+compensation:
+  floors:                           # hard: top of posted range < floor -> flag `below`
+    - { currency: BRL, amount: 30000 }
+    - { currency: USD, amount: 7000 }
+  fx_to_usd: { BRL: 0.18, EUR: 1.08, GBP: 1.27, CAD: 0.72, USD: 1 }
+  regimes_accepted: [clt, pj, contractor]
+
+# ---------- C. Location, work model, eligibility, mobility ----------
+location:                           # asked, never inferred
+  city: "Belo Horizonte"
+  region: MG
+  country: BR
+  metro_area: ["belo horizonte", "contagem", "nova lima", "betim"]   # lowercase substrings
+
+work_model:
+  points: { remote: 18, hybrid: 10, onsite: 3, unknown: 9 }
+  hybrid_onsite_only_in_metro: true # hybrid/onsite outside metro_area -> flag `far`
+  max_office_days_per_week: 3
+  exceptions:
+    - companies: ["BigCo"]
+      families: [fde]
+      allow: [hybrid]
+      floor: { currency: BRL, amount: 45000 }
+      points: 15
+      note: "only if the company supports external talks"
+
+eligibility:
+  hire_regions_ok: [BR, LATAM, Americas, Global]
+  needs_sponsorship: true           # for any country other than the ones in work_authorization
+  sponsorship_by_country: { US: true, PT: true }
+  work_authorization: [BR]
+
+mobility:
+  relocate_domestic: false
+  relocate_international: true
+  relocate_to: ["PT", "ES", "CA"]
+  travel_ok: "up to 20%"
+
+availability:
+  notice_period_days: 30
+  earliest_start: 2027-02-01
+  planned_time_off: ["2027-03-10..2027-03-14"]
+
+# ---------- D. Stack and skills ----------
+stack:
+  core: ["Python"]                  # the job must be centered on it (polyglot including it is fine)
+  adjacent: ["Go", "TypeScript"]    # counts as similar
+  not_primary: [".NET", "Ruby", "PHP", "Java"]   # main stack like this -> no
+  accept_learnable_primary: false   # true: "X or willingness to learn" can still reach good
+  no_core_rule: other_connection    # other_connection | drop
+
+skills:
+  - { name: "Python", years: 10, distance: daily, evidence: cv }
+  - { name: "Go", years: 3, distance: daily, evidence: cv }
+  - { name: "LLM apps (APIs, RAG, agents)", years: 1, distance: daily, evidence: artifact }
+  - { name: "Kafka", years: 4, distance: used_not_operated, wants_to_learn: true, evidence: cv }
+  - { name: "CI/CD and build systems", years: 8, distance: deep, hidden_from_cv: true, evidence: candidate_said }
+  - { name: "Incident leadership", years: 5, distance: deep, hidden_from_cv: true, evidence: candidate_said }
+
+years_rules:                        # applied when a posting asks "N+ years of <skill>"
+  - { skill: "LLM apps (APIs, RAG, agents)", when_required: 2, cap: good }
+  - { skill: "LLM apps (APIs, RAG, agents)", when_required: 3, cap: weak }
+
+does_not_have:                      # never assume these
+  - "model training or fine-tuning, ML research"
+  - "heavy data engineering (Spark, warehouse pipelines)"
+  - "mobile development"
+  - "sales with quota"
+
+not_gaps: ["bachelor's degree", "specific cloud certification"]
+
+ai:
+  accepted: [applied]               # values match the fit file `ai` enum
+  rejected: [models, ml_platform, data]
+  accepted_detail: ["LLM APIs", "agents", "RAG", "tool protocols", "AI developer productivity"]
+
+topic_stances:                      # optional, other broad themes
+  security: { accepted: ["secure coding", "auth"], rejected: ["offensive security", "SOC analyst"] }
+
+# ---------- E. Domain ----------
+domains:
+  - { name: logistics, level: deep, keywords: ["logistics", "routing", "fleet", "last mile", "warehouse"] }
+  - { name: payments, level: some, keywords: ["payment", "acquiring", "ledger"] }
+  - { name: open_finance, level: knowledge_only, keywords: ["open finance", "open banking"] }
+domain_preferences: { prefer: [logistics, health], avoid: [gambling] }
+product_relationships:              # forms ask "are you a customer?" -> never guess "no"
+  - { company: "ExemploBank", customer: true, kinds: [personal, business] }
+
+# ---------- F. Companies ----------
+companies:
+  prefer: ["ExemploAI"]
+  avoid: ["BadCo"]
+  global_bonus: 8
+  local_only_if: [tech_relevant, target_domain, large]
+  consultancies:
+    list: ["Consult A", "Consult B", "Strong Consult"]
+    strong_brand: ["Strong Consult"]
+    strong_penalty: -8
+    other_penalty: -60
+  gig_platforms: ["GigCo"]
+  hold:                             # shown, never pushed
+    - { company: "WaitCo", reason: "talking to an insider first" }
+    - { company: "RejectCo", reason: "rejected 2026-10; reapply window 6 months", until: 2027-04-15 }
+  in_process:                       # shown as `hist`
+    - { company: "ProcCo", stage: "technical interview" }
+  stage_ok: [scaleup, bigtech]
+  culture_must_have: ["supports external talks", "English at work"]
+  network: [ { company: "NetCo", relation: "former colleague" } ]   # type of contact only, no names
+
+connections:                        # the rubric's "connections that count"
+  - "Python is the center of the work"
+  - "deep domain: logistics"
+  - "applied AI (agents, RAG, tool protocols)"
+  - "public technical content on a mastered topic"
+  - "staff scope: cross-team architecture"
+
+scoring: {}                         # optional overrides of any default weight in scoring.md (same keys)
+
+# ---------- G. Languages and education ----------
+languages:
+  - { lang: pt, level: native }
+  - { lang: en, level: C1, speaking: B2, reading: C2 }
+  - { lang: es, level: none }       # required -> lang_block; preferred -> does not cut
+
+education:                          # exact institution and year: private/forms.yaml
+  degree_type: technologist         # bachelor | technologist | master | phd | none | other
+  field: "Systems Analysis and Development"
+  degree_requirement_is_gap: false
+certifications: []
+
+# ---------- H. Proof and narrative ----------
+canonical_sources:
+  cv: { pdf: "cv/cv.pdf", text: "cv/cv.md", version: "v4", date: 2026-11-20 }
+  linkedin: { snapshot: "cv/linkedin.md", source: export, date: 2026-11-20, goal: recruiting, open_to_work: recruiters_only }
+  story_bank: "cv/stories.md"
+  voice_samples: []
+  portfolio: "proof links live in private/forms.yaml (links)"
+
+narrative:
+  headline: "Staff Software Engineer | Python, Logistics & Applied AI"   # the candidate's decision
+  current_title: "Staff Software Engineer"
+  order: ["first product company (built from zero)", "scale-up (tech lead)", "current (international team)"]
+  skip: ["internship"]
+  voice: "full sentences in the candidate's words; no number boxes"
+  free_text_links: [talks]          # keys of private/forms.yaml `links` added to "tell us about you" fields
+
+key_numbers:                        # one sheet of numbers; bucket = personal | company_scale | projected | needs_confirmation
+  - { fact: "years of career", value: 12, base_year: 2014, bucket: personal, source: cv }
+  - { fact: "critical incidents reduced", value: "~80%", bucket: personal, source: cv }
+  - { fact: "platform volume", value: "1M orders/day", bucket: company_scale, source: cv }
+  - { fact: "designed capacity", value: "50k concurrent users", bucket: projected, source: candidate_said }
+
+# ---------- I. Agent policy ----------
+agent_policy:
+  submit: no_captcha                # never | no_captcha  (default never: the candidate clicks every submit)
+  captcha_login_account_attestation: candidate   # always the candidate
+  never_type: [government_id, password, otp, card_data]
+  review_texts_before_submit: false # false = agent decides texts from the material
+  pasted_recruiter_message: context_only
+  unknown_answer: "search the material; without evidence leave it to the candidate, never deny by guessing"
+
+# ---------- J. Search and volume ----------
+search:
+  linkedin: { geo_ids: { BR: 106057199, LATAM: 91000011, WORLD: 92000000 }, max_pages: 5 }
+  terms:
+    - { q: "Staff Engineer Python", scopes: [BR, LATAM, WORLD] }
+    - { q: "Developer Advocate Python", scopes: [LATAM, WORLD] }
+    - { q: "Forward Deployed Engineer", scopes: [BR, LATAM, WORLD] }
+  boards: [himalayas, hn, remotive, wwr]
+
+volume: { shortlist_size: 40, batch_size: 40, weekly_applications_max: 15 }
+
+tracking: { inbound_per_week_baseline: 2, inbound_level_seen: "mostly senior" }
+
+# ---------- Living sections ----------
+assumptions:
+  - { field: "work_model.max_office_days_per_week", value: 3, why: "not answered; typical hybrid", confirm_by: "first calibration round" }
+open_questions:
+  - { id: Q1, block: F, question: "Do equity-heavy early-stage offers interest you?", why: "companies.stage_ok", blocks: none }
+calibration_log:
+  - { date: 2026-12-04, round: 1, job_id: "li-0000000001", candidate_said: "no core stack, nothing connects me", rule: "devrel requires core stack", field: "target.role_families[devrel].requires_core_stack", old: false, new: true }

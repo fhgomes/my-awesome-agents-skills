@@ -1,0 +1,267 @@
+{
+  "batch": "01",
+  "rubric": "rubric.md",
+  "jobs": [
+    {
+      "id": "gh-exemploai-1001",
+      "title": "Staff Software Engineer, Python",
+      "company": "ExemploAI",
+      "url": "https://boards.greenhouse.io/exemploai/jobs/1001",
+      "location": "Remote - LATAM",
+      "work_model": "remote",
+      "salary": {
+        "currency": "USD",
+        "min": 9000,
+        "max": 12000,
+        "period": "month",
+        "text": "USD 9000-12000/month"
+      },
+      "jd_path": "data/jd/gh-exemploai-1001.md",
+      "jd_complete": true
+    },
+    {
+      "id": "gh-exemploai-1002",
+      "title": "Forward Deployed Engineer",
+      "company": "ExemploAI",
+      "url": "https://boards.greenhouse.io/exemploai/jobs/1002",
+      "location": "Remote - Brazil",
+      "work_model": "remote",
+      "salary": null,
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "gh-exemplopay-2001",
+      "title": "Staff Backend Engineer (Python)",
+      "company": "ExemploPay",
+      "url": "https://boards.greenhouse.io/exemplopay/jobs/2001",
+      "location": "Belo Horizonte, MG",
+      "work_model": "hybrid",
+      "salary": {
+        "currency": "BRL",
+        "min": 35000,
+        "max": 42000,
+        "period": "month",
+        "text": "BRL 35000-42000/month"
+      },
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "gh-exemplopay-2002",
+      "title": "Senior Backend Engineer",
+      "company": "ExemploPay",
+      "url": "https://boards.greenhouse.io/exemplopay/jobs/2002",
+      "location": "Belo Horizonte, MG",
+      "work_model": "hybrid",
+      "salary": null,
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "gh-spcorp-3001",
+      "title": "Staff Engineer",
+      "company": "SPCorp",
+      "url": "https://boards.greenhouse.io/spcorp/jobs/3001",
+      "location": "São Paulo, SP",
+      "work_model": "hybrid",
+      "salary": null,
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "gh-lowpayco-4001",
+      "title": "Staff Software Engineer",
+      "company": "LowPayCo",
+      "url": "https://boards.greenhouse.io/lowpayco/jobs/4001",
+      "location": "Remote - Brazil",
+      "work_model": "remote",
+      "salary": {
+        "currency": "BRL",
+        "min": 18000,
+        "max": 22000,
+        "period": "month",
+        "text": "BRL 18000-22000/month"
+      },
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "gh-bigco-5001",
+      "title": "Forward Deployed Engineer",
+      "company": "BigCo",
+      "url": "https://boards.greenhouse.io/bigco/jobs/5001",
+      "location": "São Paulo, SP",
+      "work_model": "hybrid",
+      "salary": {
+        "currency": "BRL",
+        "min": 48000,
+        "max": 55000,
+        "period": "month",
+        "text": "BRL 48000-55000/month"
+      },
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "li-0000000102",
+      "title": "Developer Advocate",
+      "company": "NuvemDev",
+      "url": "https://www.linkedin.com/jobs/view/0000000102/",
+      "location": "Remote - Global",
+      "work_model": "remote",
+      "salary": null,
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "li-0000000103",
+      "title": "Developer Advocate (.NET)",
+      "company": "DotNetCo",
+      "url": "https://www.linkedin.com/jobs/view/0000000103/",
+      "location": "Remote - Brazil",
+      "work_model": "remote",
+      "salary": null,
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "li-0000000104",
+      "title": "Staff Engineer",
+      "company": "Consult A",
+      "url": "https://www.linkedin.com/jobs/view/0000000104/",
+      "location": "Remote - Brazil",
+      "work_model": "remote",
+      "salary": null,
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "li-0000000105",
+      "title": "Staff Engineer",
+      "company": "Strong Consult",
+      "url": "https://www.linkedin.com/jobs/view/0000000105/",
+      "location": "Brazil",
+      "work_model": "remote",
+      "salary": null,
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "li-0000000106",
+      "title": "Staff Python Engineer",
+      "company": "GigCo",
+      "url": "https://www.linkedin.com/jobs/view/0000000106/",
+      "location": "Remote",
+      "work_model": "remote",
+      "salary": null,
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "li-0000000108",
+      "title": "Principal Engineer",
+      "company": "WaitCo",
+      "url": "https://www.linkedin.com/jobs/view/0000000108/",
+      "location": "Remote - Brazil",
+      "work_model": "remote",
+      "salary": null,
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "li-0000000109",
+      "title": "Staff Software Engineer",
+      "company": "ProcCo",
+      "url": "https://www.linkedin.com/jobs/view/0000000109/",
+      "location": "Brazil",
+      "work_model": "remote",
+      "salary": null,
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "li-0000000110",
+      "title": "Staff Engineer, Platform",
+      "company": "LatamTech",
+      "url": "https://www.linkedin.com/jobs/view/0000000110/",
+      "location": "Remote - LATAM",
+      "work_model": "remote",
+      "salary": null,
+      "jd_path": "data/jd/li-0000000110.md",
+      "jd_complete": true
+    },
+    {
+      "id": "li-0000000112",
+      "title": "Tech Lead Python",
+      "company": "RotaLog",
+      "url": "https://www.linkedin.com/jobs/view/0000000112/",
+      "location": "Contagem, MG",
+      "work_model": "onsite",
+      "salary": null,
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "li-0000000113",
+      "title": "Staff Engineer",
+      "company": "RemoteUS Co",
+      "url": "https://www.linkedin.com/jobs/view/0000000113/",
+      "location": "Remote - United States",
+      "work_model": "remote",
+      "salary": null,
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "li-0000000114",
+      "title": "Applied AI Engineer",
+      "company": "CargoNet",
+      "url": "https://www.linkedin.com/jobs/view/0000000114/",
+      "location": "Remote - Brazil",
+      "work_model": "remote",
+      "salary": null,
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "hm-exemplopay-31",
+      "title": "Staff Engineer, Ledger",
+      "company": "ExemploPay",
+      "url": "https://himalayas.app/x/31",
+      "location": "Brazil",
+      "work_model": "remote",
+      "salary": null,
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "hm-rotalog-93",
+      "title": "Principal Engineer",
+      "company": "RotaLog",
+      "url": "https://himalayas.app/x/93",
+      "location": "Remote - Brazil",
+      "work_model": "remote",
+      "salary": {
+        "currency": "BRL",
+        "min": 38000,
+        "max": 46000,
+        "period": "month",
+        "text": "BRL 38000-46000/month"
+      },
+      "jd_path": null,
+      "jd_complete": false
+    },
+    {
+      "id": "hm-goneco-95",
+      "title": "Staff Engineer",
+      "company": "GoneCo",
+      "url": "https://himalayas.app/x/95",
+      "location": "Remote - Brazil",
+      "work_model": "remote",
+      "salary": null,
+      "jd_path": null,
+      "jd_complete": false
+    }
+  ]
+}
